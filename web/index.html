@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src SCRIPT_HASHES; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Signal Buddio · Knowledge Graph</title>
+  <style>/* style.css */</style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 36 36" aria-hidden="true" width="37" height="37">
+        <rect width="36" height="36" rx="11" fill="#315bde"/>
+        <path d="M10 18 23 9M10 18l13 9M23 9v18" stroke="#fff" stroke-width="2" fill="none"/>
+        <circle cx="10" cy="18" r="4.4" fill="white"/><circle cx="23" cy="9.5" r="3.7" fill="white"/>
+        <circle cx="23" cy="26.5" r="3.7" fill="#89f4df"/>
+      </svg>
+      Signal Buddio <span>Knowledge Graph</span>
+    </div>
+    <div id="searchbox">
+      <label class="input"><span data-icon="search"></span>
+        <input id="search" autocomplete="off" type="search" placeholder="Search signals, concepts, categories…" aria-label="Search graph" aria-controls="results">
+        <kbd>/</kbd>
+      </label>
+      <div id="results" class="menu" hidden></div>
+    </div>
+    <div class="actions">
+      <button class="icon" data-action="help" title="How the graph works" aria-label="How the graph works" data-icon="help"></button>
+      <button class="btn" data-action="export" aria-label="Export graph JSON"><span data-icon="download"></span><span>Export JSON</span></button>
+    </div>
+  </header>
+  <main>
+    <section id="canvas" aria-label="Interactive graph">
+      <div id="stage">
+        <div id="world"><svg id="links" aria-hidden="true"></svg><div id="nodes"></div></div>
+      </div>
+      <div id="toolbar">
+        <nav class="floating" aria-label="Graph view">
+          <button data-mode="focus"><span data-icon="target"></span>Focus</button>
+          <button data-mode="network"><span data-icon="network"></span>Network</button>
+          <button data-mode="sessions"><span data-icon="layers"></span>Sessions</button>
+        </nav>
+        <button id="filters" class="btn floating" data-action="filters" aria-expanded="false" aria-controls="settings"><span data-icon="sliders"></span><span>Display</span></button>
+        <div id="settings" class="menu" hidden>
+          <strong>Graph display</strong>
+          <label><input type="checkbox" id="weights" checked> Show weights</label>
+          <label><input type="checkbox" id="labels" checked> Show labels</label>
+          <label id="amount-label">Top concepts <output id="amount-value">7</output></label>
+          <input type="range" min="3" max="10" value="7" id="amount" aria-label="Top concepts">
+          <p id="display-hint"></p>
+        </div>
+      </div>
+      <div id="graph-bottom">
+        <div id="legend"></div>
+        <div class="floating zoom">
+          <button data-action="minus" class="icon" aria-label="Zoom out" data-icon="minus"></button>
+          <button data-action="reset" title="Reset zoom and positions" id="zoom">100%</button>
+          <button data-action="plus" class="icon" aria-label="Zoom in" data-icon="plus"></button>
+          <button data-action="reset" class="icon" aria-label="Fit graph" data-icon="fit"></button>
+        </div>
+      </div>
+      <div id="tooltip" hidden></div>
+    </section>
+    <aside id="inspector" aria-label="Selection details"></aside>
+  </main>
+  <footer><div id="stats"></div><span class="local">Local dataset</span></footer>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <script type="application/json" id="data">/* dataset */</script>
+  <script>/* engine.js */</script>
+  <script>/* layout.js */</script>
+  <script>/* app.js */</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0",
+  "weightingVersion": "1.0",
+  "signalId": "signal-001",
+  "title": "Rooftop stargazing",
+  "primaryCategory": {
+    "categoryId": "astronomy",
+    "weight": 0.95
+  },
+  "secondaryCategories": [],
+  "keywords": [
+    {
+      "conceptId": "concept.stars",
+      "keyword": "Stars",
+      "aliases": [
+        "星空"
+      ],
+      "types": [
+        "concept"
+      ],
+      "signalWeight": 0.98,
+      "globalDistinctiveness": 0.6,
+      "distinctivenessMethod": "estimated",
+      "categoryAffinity": {
+        "astronomy": 0.98
+      },
+      "sourceConfidence": null,
+      "evidence": [
+        "Synthetic example for Rooftop stargazing."
+      ],
+      "reasoningSummary": "Illustrative weight for this example."
+    },
+    {
+      "conceptId": "concept.telescope",
+      "keyword": "Telescope",
+      "aliases": [
+        "望遠鏡"
+      ],
+      "types": [
+        "concept"
+      ],
+      "signalWeight": 0.94,
+      "globalDistinctiveness": 0.6,
+      "distinctivenessMethod": "estimated",
+      "categoryAffinity": {
+        "astronomy": 0.94
+      },
+      "sourceConfidence": null,
+      "evidence": [
+        "Synthetic example for Rooftop stargazing."
+      ],
+      "reasoningSummary": "Illustrative weight for this example."
+    },
+    {
+      "conceptId": "concept.rooftop",
+      "keyword": "Rooftop",
+      "aliases": [
+        "天台"
+      ],
+      "types": [
+        "concept"
+      ],
+      "signalWeight": 0.63,
+      "globalDistinctiveness": 0.6,
+      "distinctivenessMethod": "estimated",
+      "categoryAffinity": {
+        "astronomy": 0.63
+      },
+      "sourceConfidence": null,
+      "evidence": [
+        "Synthetic example for Rooftop stargazing."
+      ],
+      "reasoningSummary": "Illustrative weight for this example."
+    }
+  ],
+  "potentialSessions": [
+    {
+      "sessionName": "Observe the sky",
+      "estimatedAffinity": 0.9,
+      "matchingConcepts": [
+        "Stars",
+        "Telescope"
+      ]
+    }
+  ],
+  "unverifiedInformation": []
+}
