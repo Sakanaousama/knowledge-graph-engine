@@ -2,6 +2,8 @@
 
 A local proof of concept for exploring weighted relationships in Signal Buddio exports. The Python builder turns structured records into a graph and a standalone HTML viewer. The JavaScript engine searches labels and aliases, explains links, and reranks signals as session interests change.
 
+![The Observe the sky session ranks three fictional signals using weighted links to Telescope, Stars and Camera. Rooftop stargazing ranks first.](docs/session-ranking.png)
+
 ## Try the examples
 
 Run from the repository root with Python 3.10 or newer. The builder uses only the standard library.
