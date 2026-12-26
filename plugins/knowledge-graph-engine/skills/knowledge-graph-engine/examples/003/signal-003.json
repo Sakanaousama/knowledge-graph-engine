@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0",
+  "weightingVersion": "1.0",
+  "signalId": "signal-003",
+  "title": "Studio portraits",
+  "primaryCategory": {
+    "categoryId": "photography",
+    "weight": 0.95
+  },
+  "secondaryCategories": [],
+  "keywords": [
+    {
+      "conceptId": "concept.camera",
+      "keyword": "Camera",
+      "aliases": [
+        "相機"
+      ],
+      "types": [
+        "concept"
+      ],
+      "signalWeight": 0.79,
+      "globalDistinctiveness": 0.6,
+      "distinctivenessMethod": "estimated",
+      "categoryAffinity": {
+        "photography": 0.79
+      },
+      "sourceConfidence": null,
+      "evidence": [
+        "Synthetic example for Studio portraits."
+      ],
+      "reasoningSummary": "Illustrative weight for this example."
+    },
+    {
+      "conceptId": "concept.portrait",
+      "keyword": "Portrait",
+      "aliases": [
+        "人像"
+      ],
+      "types": [
+        "concept"
+      ],
+      "signalWeight": 0.99,
+      "globalDistinctiveness": 0.6,
+      "distinctivenessMethod": "estimated",
+      "categoryAffinity": {
+        "photography": 0.99
+      },
+      "sourceConfidence": null,
+      "evidence": [
+        "Synthetic example for Studio portraits."
+      ],
+      "reasoningSummary": "Illustrative weight for this example."
+    },
+    {
+      "conceptId": "concept.lighting",
+      "keyword": "Lighting",
+      "aliases": [
+        "燈光"
+      ],
+      "types": [
+        "concept"
+      ],
+      "signalWeight": 0.94,
+      "globalDistinctiveness": 0.6,
+      "distinctivenessMethod": "estimated",
+      "categoryAffinity": {
+        "photography": 0.94
+      },
+      "sourceConfidence": null,
+      "evidence": [
+        "Synthetic example for Studio portraits."
+      ],
+      "reasoningSummary": "Illustrative weight for this example."
+    }
+  ],
+  "potentialSessions": [
+    {
+      "sessionName": "Plan a portrait",
+      "estimatedAffinity": 0.9,
+      "matchingConcepts": [
+        "Portrait",
+        "Lighting"
+      ]
+    }
+  ],
+  "unverifiedInformation": []
+}

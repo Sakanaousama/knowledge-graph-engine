@@ -1,0 +1,12 @@
+{
+  "name": "knowledge-graphs",
+  "interface": { "displayName": "Knowledge Graph Engine" },
+  "plugins": [
+    {
+      "name": "knowledge-graph-engine",
+      "source": { "source": "local", "path": "./plugins/knowledge-graph-engine" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

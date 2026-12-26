@@ -271,6 +271,7 @@ function signalPanel(s) {
       ${hero(s)}<h1 lang="zh-HK">${esc(s.label)}</h1>
       <div class="inline source">${esc(s.id)}${s.platform?"<span>·</span>":""}
         ${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(s.platform||"Original source")}${icon("external",13)}</a>`:esc(s.platform)}</div>
+      ${s.warnings?.length?`<div class="notice review" role="note"><b>Source review · ${esc(s.id)}</b>${s.warnings.map(w=>`<p>${esc(w)}</p>`).join("")}</div>`:""}
       <p lang="zh-HK" class="summary">${esc(s.summary)}</p>
       <div class="line">${s.note?`<button class="link" data-action="note">${icon("book",16)} Read full note</button>`:""}
       ${state.mode==="network"?`<button class="link" data-action="focus">Focus here ${icon("right",15)}</button>`:""}</div>

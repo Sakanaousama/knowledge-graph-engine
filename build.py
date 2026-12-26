@@ -20,18 +20,33 @@ MAX_FILE_BYTES = 32 * 1024 * 1024
 MAX_TOTAL_BYTES = 128 * 1024 * 1024
 
 
-def read_files(source: Path):
+def resource_path(path: Path):
+    """Allow long resource names inside deeply nested Windows plugin caches."""
+    if sys.platform == "win32" and len(str(path)) >= 200:
+        absolute = str(path.absolute())
+        if not absolute.startswith("\\\\"):
+            return Path("\\\\?\\" + absolute)
+    return path
+
+
+def read_files(source: Path, *, text=False):
     """Read matching members in place. Archive paths are never used as disk paths."""
     files = {}
     total = 0
 
+    extensions = {".md", ".json", *IMAGE_TYPES}
+    if text:
+        extensions.update({".txt", ".html", ".htm", ".markdown"})
+
     def include(name, size, open_file):
         nonlocal total
         path = PurePosixPath(name.replace("\\", "/"))
-        if "__MACOSX" in path.parts or path.suffix.lower() not in {".md", ".json", *IMAGE_TYPES}:
+        if "__MACOSX" in path.parts or path.suffix.lower() not in extensions:
             return
         if path.is_absolute() or ".." in path.parts or ":" in str(path):
             raise ValueError("Expected a relative path inside the input folder")
+        if text and any(part.startswith(".") for part in path.parts):
+            return
         if path in files:
             raise ValueError(f"Duplicate file {path}")
         limit = min(MAX_FILE_BYTES, MAX_TOTAL_BYTES - total)
@@ -44,11 +59,14 @@ def read_files(source: Path):
         files[path] = content
         total += len(content)
 
+    source = resource_path(source)
     if source.is_dir():
         root = source.resolve()
         for file in source.rglob("*"):
             if file.is_file() and not file.is_symlink() and file.resolve().is_relative_to(root):
                 include(file.relative_to(source).as_posix(), file.stat().st_size, lambda: file.open("rb"))
+    elif text and source.suffix.lower() in extensions:
+        include(source.name, source.stat().st_size, lambda: source.open("rb"))
     else:
         with zipfile.ZipFile(source) as archive:
             if len(archive.filelist) > MAX_ENTRIES:
@@ -142,6 +160,8 @@ class Graph:
             key = categories[name] = "category:" + name
             if key not in self.nodes:
                 self.add(key, "category", name)
+            elif self.nodes[key]["kind"] != "category":
+                raise ValueError(f"ID collision {key}")
             self.link(sid, key, "belongs_to", cat["weight"], primary=i == 0)
 
         # Resolve names within the authoring signal only. Never merge two IDs on spelling.
@@ -219,10 +239,11 @@ def build(source):
 def render(graph, media):
     def inline(value):
         return json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
-    page = (ROOT / "web/index.html").read_text(encoding="utf-8")
+    web = resource_path(ROOT / "web")
+    page = (web / "index.html").read_text(encoding="utf-8")
     scripts = []
     for file in ["style.css", "engine.js", "layout.js", "app.js"]:
-        content = (ROOT / "web" / file).read_text(encoding="utf-8")
+        content = (web / file).read_text(encoding="utf-8")
         if file.endswith(".js"):
             digest = base64.b64encode(hashlib.sha256(content.encode("utf-8")).digest()).decode("ascii")
             scripts.append(f"'sha256-{digest}'")

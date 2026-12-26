@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0",
+  "weightingVersion": "1.0",
+  "signalId": "signal-002",
+  "title": "Night landscape workshop",
+  "primaryCategory": {
+    "categoryId": "photography",
+    "weight": 0.95
+  },
+  "secondaryCategories": [],
+  "keywords": [
+    {
+      "conceptId": "concept.stars",
+      "keyword": "Starry sky",
+      "aliases": [
+        "星空"
+      ],
+      "types": [
+        "concept"
+      ],
+      "signalWeight": 0.86,
+      "globalDistinctiveness": 0.6,
+      "distinctivenessMethod": "estimated",
+      "categoryAffinity": {
+        "photography": 0.86
+      },
+      "sourceConfidence": null,
+      "evidence": [
+        "Synthetic example for Night landscape workshop."
+      ],
+      "reasoningSummary": "Illustrative weight for this example."
+    },
+    {
+      "conceptId": "concept.camera",
+      "keyword": "Camera",
+      "aliases": [
+        "相機"
+      ],
+      "types": [
+        "concept"
+      ],
+      "signalWeight": 0.96,
+      "globalDistinctiveness": 0.6,
+      "distinctivenessMethod": "estimated",
+      "categoryAffinity": {
+        "photography": 0.96
+      },
+      "sourceConfidence": null,
+      "evidence": [
+        "Synthetic example for Night landscape workshop."
+      ],
+      "reasoningSummary": "Illustrative weight for this example."
+    },
+    {
+      "conceptId": "concept.exposure",
+      "keyword": "Long exposure",
+      "aliases": [
+        "長時間曝光"
+      ],
+      "types": [
+        "concept"
+      ],
+      "signalWeight": 0.8,
+      "globalDistinctiveness": 0.6,
+      "distinctivenessMethod": "estimated",
+      "categoryAffinity": {
+        "photography": 0.8
+      },
+      "sourceConfidence": null,
+      "evidence": [
+        "Synthetic example for Night landscape workshop."
+      ],
+      "reasoningSummary": "Illustrative weight for this example."
+    }
+  ],
+  "potentialSessions": [
+    {
+      "sessionName": "Photograph the sky",
+      "estimatedAffinity": 0.9,
+      "matchingConcepts": [
+        "concept.stars",
+        "concept.camera"
+      ]
+    }
+  ],
+  "unverifiedInformation": []
+}

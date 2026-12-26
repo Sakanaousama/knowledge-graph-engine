@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "knowledge-graph-engine",
+  "version": "0.1.0",
+  "description": "Build offline knowledge graphs from local notes and records, explore links and explain rankings.",
+  "repository": "https://github.com/Sakanaousama/knowledge-graph-engine",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "Knowledge Graph Engine",
+        "shortDescription": "Build, explore and query local knowledge graphs"
+      }
+    }
+  }
+}

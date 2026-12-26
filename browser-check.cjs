@@ -18,6 +18,28 @@ async function check(browser) {
     if (/^https?:/.test(request.url())) failures.push(request.url());
   });
   page.setDefaultTimeout(5000);
+  if (process.argv[2]) {
+    await page.goto(pathToFileURL(path.resolve(process.argv[2])).href);
+    assert.equal(await page.locator(".node.current").getAttribute("data-node"),"signal-001");
+    if (process.argv.includes("--conflict")) {
+      assert.match(await page.locator(".review").textContent(),/signal-001.*Conflict.*0\.98/s);
+    }
+    await page.fill("#search","星空");
+    await page.keyboard.press("Enter");
+    assert.equal(await page.locator(".detail").count(),2);
+    await page.click("[data-mode=network]");
+    assert.equal(await page.locator("#nodes .signal").count(),3);
+    await page.click("[data-mode=sessions]");
+    for (const [id, title] of [["001","Rooftop stargazing"],["002","Night landscape workshop"]]) {
+      await page.selectOption("#session-select","session:signal-"+id+":1");
+      assert.ok((await page.locator("#ranking button").first().textContent()).includes(title));
+    }
+    await page.locator("#ranking summary").first().click();
+    assert.match(await page.locator("#ranking details").first().textContent(),/Distinctiveness/);
+    assert.deepEqual(failures,[]);
+    console.log("Offline example checks passed, including alias search and both rankings");
+    return;
+  }
   await page.goto(pathToFileURL(path.join(__dirname,"graph.html")).href);
   const sample = JSON.parse(readFileSync(path.join(__dirname,"graph.json"),"utf8"));
   const index = require("./web/engine.js").createEngine(sample);

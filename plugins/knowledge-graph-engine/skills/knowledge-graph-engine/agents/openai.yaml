@@ -1,0 +1,4 @@
+interface:
+  display_name: "Knowledge Graph Engine"
+  short_description: "Build, visualize and query local knowledge graphs"
+  default_prompt: "Use $knowledge-graph-engine to build and explore my local graph."

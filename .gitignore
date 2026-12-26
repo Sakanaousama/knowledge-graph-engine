@@ -15,6 +15,12 @@ signal-*.json
 !/examples/*/signal-*.json
 *.md
 !README.md
+!/plugins/knowledge-graph-engine/skills/knowledge-graph-engine/SKILL.md
+!/plugins/knowledge-graph-engine/skills/knowledge-graph-engine/examples/*/signal-*.json
+requests.json
+answers.json
+run-report.json
+.kge-state.json
 /data/
 /input/
 /output/
