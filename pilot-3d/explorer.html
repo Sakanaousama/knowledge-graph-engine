@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Signal Buddio · 日本旅行知識圖譜</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="rings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/><circle cx="19" cy="6" r="2.4" fill="currentColor"/></symbol>
+  <symbol id="network" viewBox="0 0 24 24"><path d="m6 6 12 4-7 9z"/><g fill="currentColor"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="10" r="2.4"/><circle cx="11" cy="19" r="2"/></g></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+  <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="move" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3m-6 14 3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+</svg>
+<header><div class="bar">
+  <a class="brand" href="#home" aria-label="Signal Buddio 全部群組">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="10" fill="currentColor" stroke="none"/>
+      <ellipse cx="20" cy="20" rx="21" ry="9" transform="rotate(-36 20 20)"/><circle cx="30" cy="5.8" r="3.5" fill="#dc8650" stroke="none"/></svg>
+    Signal Buddio</a>
+  <span class="dev">3D 開發版</span>
+  <nav id="nav" aria-label="主題"><a href="#home">全部群組</a><a href="#sights">觀賞</a><a href="#food">美食</a><a href="#tokyo">東京</a></nav>
+  <label class="search"><svg><use href="#magnify"/></svg><input type="search" id="query" aria-label="搜尋目前範圍" placeholder="搜尋地區、景點、菜式"></label>
+</div></header>
+<main>
+  <nav id="crumbs" aria-label="目前範圍"></nav>
+  <div class="head">
+    <div class="intro"><h1></h1><p id="stats" aria-live="polite"></p></div>
+    <div class="controls">
+      <div class="toggle" role="group" aria-label="圖譜排列">
+        <button data-layout="rings"><svg><use href="#rings"/></svg>雙層圓環</button>
+        <button data-layout="galaxy"><svg><use href="#network"/></svg>星系</button>
+      </div>
+      <button id="restore" title="還原所有球體位置"><svg><use href="#reset"/></svg>重設位置</button>
+    </div>
+  </div>
+  <div class="workspace">
+    <figure>
+      <div id="legend"></div>
+      <div id="space" role="group" aria-label="立體關係圖" aria-describedby="help">
+        <svg id="curves" aria-hidden="true"></svg>
+        <canvas aria-hidden="true"></canvas>
+        <div id="buttons"></div>
+      </div>
+      <figcaption>
+        <span id="help"><svg><use href="#move"/></svg>拖動球體調整位置，輕按探索關係</span>
+        <span id="pages"></span><span id="mode"></span>
+      </figcaption>
+    </figure>
+    <aside id="details" aria-label="群組及項目詳情" tabindex="-1"></aside>
+  </div>
+  <footer>
+    <span>日本旅行知識圖譜　·　同一項目可屬於多個群組，總數按項目計算。</span>
+    <details><summary>圖譜點樣運作？</summary>
+      <p>圓環用嚟分層，星系用連線拉近有關係嘅球體。球體位置唔代表地理距離。連線越粗，兩邊共用嘅項目越多。</p>
+      <p>每個節點都有一組座標。拖動時，Three.js 更新球體位置，連線同文字亦會跟住移動。你亦可以用 Tab 揀球，方向鍵移動，Enter 開啟。重設位置會還原目前畫面。</p>
+      <p>開發版沿用公開摘要，主題交集根據內容推斷。出發前請核對餐廳地址同餐牌。</p>
+    </details>
+    <details><summary>開源授權</summary><pre><!--LICENSE--></pre></details>
+  </footer>
+</main>
+<script>/*APP*/</script>
+</body>
+</html>

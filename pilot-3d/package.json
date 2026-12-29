@@ -3,7 +3,11 @@
   "version": "0.7.0",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.mjs" },
+  "scripts": {
+    "build": "node build.mjs && node build-explorer.mjs",
+    "explorer": "node build-explorer.mjs",
+    "check": "node check.cjs && node check-explorer.cjs"
+  },
   "dependencies": {
     "d3-force-3d": "3.0.9",
     "three": "0.188.0"

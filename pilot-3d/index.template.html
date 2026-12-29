@@ -28,6 +28,9 @@ figure,aside,.tutorial{margin:0;border-radius:22px;background:#fffefb;border:1px
 figure{min-width:0;overflow:hidden;display:grid;grid-template-rows:1fr auto;background:radial-gradient(#cbdcd185 1px,transparent 1.2px) 0 0/23px 23px,radial-gradient(ellipse at 50% 40%,#ffffff,#ecf2ec)}
 #stage{position:relative;min-height:clamp(390px,54vh,610px)}
 canvas,#stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+header a{color:#155346;font-weight:650}
+#stage button{position:absolute;z-index:1;transform:translate(-50%,-50%);border-radius:50%;padding:0;border:none;background:none;cursor:grab;touch-action:none}
+#stage button:active{cursor:grabbing;outline:2px solid #175f51;outline-offset:4px}
 figcaption{font-size:13px;padding:10px 18px;color:#46695e;display:flex;gap:9px;align-items:center;background:#ffffff85}
 figcaption:before{content:'';width:8px;height:8px;border-radius:50%;background:#1a7866}
 aside{padding:21px;display:flex;flex-direction:column;gap:14px}
@@ -51,11 +54,11 @@ pre{font:13px/1.6 Consolas,monospace;background:#112d2a;color:#dbf4ea;padding:16
 </style>
 </head>
 <body><main>
-<header><b>日本旅行知識圖譜</b><mark>01　節點與連線</mark></header>
+<header><b>日本旅行知識圖譜</b><a href="../3d-explorer/index.html">開啟 3D 開發版 ↗</a><mark>01　節點與連線</mark></header>
 <div class="head"><div><h1 id="title"></h1><p id="status" aria-live="polite"></p></div>
-<nav aria-label="切換範例"><button data-scene="home">全覽</button><button data-scene="tokyo">東京</button><button data-scene="osaka">大阪美食</button></nav></div>
+<nav aria-label="切換範例"><button data-scene="home">全覽</button><button data-scene="tokyo">東京</button><button data-scene="osaka">大阪美食</button><button id="reset">重設位置</button></nav></div>
 <div class="grid"><figure>
-<div id="stage" role="img" aria-labelledby="title" aria-describedby="status legend pairs"><canvas aria-hidden="true"></canvas></div>
+<div id="stage" role="group" aria-labelledby="title" aria-describedby="status legend pairs"><canvas aria-hidden="true"></canvas></div>
 <figcaption id="mode"></figcaption>
 </figure>
 <aside><h2>點樣讀圖</h2><p id="hint"></p><div id="legend"></div><div id="pairs"></div><div id="sample"></div></aside></div>

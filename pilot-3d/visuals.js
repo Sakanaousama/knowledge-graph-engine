@@ -20,7 +20,13 @@ export function drawLink(scene,edge,key){
   const path=curve(edge);
   const tube=new THREE.TubeGeometry(path,32,thickness(edge.weight),8,false);
   const ink=new THREE.MeshBasicMaterial({color:key==='tokyo'?0x527c76:0x83a9a4});
-  scene.add(new THREE.Mesh(tube,ink));
+  const mesh=new THREE.Mesh(tube,ink);
+  scene.add(mesh);
+  return mesh;
+}
+export function moveLink(mesh,edge){
+  mesh.geometry.dispose();
+  mesh.geometry=new THREE.TubeGeometry(curve(edge),32,thickness(edge.weight),8,false);
 }
 
 // An orthographic camera preserves the apparent size of objects at different depths.

@@ -28,7 +28,7 @@ export function updateGuide(key,graph,usingGL){
   el('title').textContent=title;
   el('status').textContent=graph.nodes.length+' 個節點　·　'+graph.links.length+' 條連線';
   el('hint').textContent=hint;
-  el('mode').textContent=(usingGL?'Three.js · WebGL 2':'SVG 平面預覽（瀏覽器未能啟動 WebGL 2）')+'　/　固定視角';
+  el('mode').textContent=(usingGL?'Three.js · WebGL 2':'SVG 平面預覽（瀏覽器未能啟動 WebGL 2）')+'　/　拖動球體或用方向鍵移動';
   const legend=el('legend');
   legend.replaceChildren();
   if(key==='tokyo'){
