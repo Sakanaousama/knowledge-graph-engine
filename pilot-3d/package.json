@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node build.mjs && node build-explorer.mjs",
     "explorer": "node build-explorer.mjs",
-    "check": "node check.cjs && node check-explorer.cjs && node check-camera.cjs"
+    "check": "node check.cjs && node check-explorer.cjs && node check-camera.cjs && node check-navigation.cjs"
   },
   "dependencies": {
     "d3-force-3d": "3.0.9",

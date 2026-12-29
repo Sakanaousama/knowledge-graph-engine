@@ -36,9 +36,14 @@ function go(params){
 function readRoute(){
   const hash=location.hash.slice(1)||'sights';
   const p=Object.hasOwn(shortcuts,hash)?shortcuts[hash]:Object.fromEntries(new URLSearchParams(hash));
-  scope={topic:p.topic||'',region:p.region||'',dish:p.dish||''};
+  const next={topic:p.topic||'',region:p.region||'',dish:p.dish||''};
+  const target=shown?.nodes.find(n=>next[n.kind]===n.label&&scope[n.kind]!==n.label);
+  const previous=scope;
+  scope=next;
   query.value='';
-  render();window.scrollTo(0,0);
+  const commit=arrival=>{render(arrival);window.scrollTo(0,0)};
+  if(previous&&Object.keys(next).some(k=>next[k]!==previous[k]))scene.navigate(target,commit);
+  else commit();
 }
 for(const a of document.querySelectorAll('#nav a,.brand')){
   a.onclick=()=>{if(location.hash===a.hash)readRoute()};
@@ -184,7 +189,9 @@ function panel(autoSelect=true){
   element(aside,'h3','項目詳情');
   for(const n of graph.places)entry(n);
 }
-function draw(animate=false){
+function draw(animate=false,fromRoute=false){
+  // A resize or layout click during departure must use the latest URL.
+  if(!fromRoute&&stage.classList.contains('departing'))return render();
   shown=pageOf(graph,stage.clientWidth,page);
   page=shown.page;
   scene.show(shown,layout,animate);
@@ -210,7 +217,7 @@ function draw(animate=false){
     element(line,'span',label+' '+(visible===total?total:visible+' / '+total));
   }
 }
-function render(){
+function render(arrival=false){
   const {topic,region,dish}=scope;
   graph=graphFor({...scope,query:query.value});selected=null;page=0;
   document.querySelector('h1').textContent=[region,topic,dish].filter(Boolean).join(' · ')||
@@ -229,14 +236,14 @@ function render(){
     if(region||dish)button(crumbs,'清除篩選',()=>go({topic}));
     if(query.value)button(crumbs,'清除搜尋',()=>{query.value='';render()});
   }
-  draw();panel();
+  draw(arrival,true);panel();
 }
 
 $('restore').onclick=()=>draw();
 for(const b of document.querySelectorAll('[data-layout]'))b.onclick=()=>{
   if(layout!==b.dataset.layout){layout=b.dataset.layout;draw(true)}
 };
-query.oninput=render;
+query.oninput=()=>render();
 window.addEventListener('hashchange',readRoute);
 readRoute();
 let size=[stage.clientWidth,stage.clientHeight].join();

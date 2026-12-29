@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import {position,captions,tint} from './orbits.js';
+import {position,tint} from './orbits.js';
+import {separate,captions} from './spacing.js';
 import {GraphCamera,gestures} from './camera.js';
 
 const svg=(type,attrs)=>{
@@ -33,8 +34,8 @@ export function createScene(stage,onOpen,onClear){
   const materials=new Map(),calm=matchMedia('(prefers-reduced-motion: reduce)');
   const spin=document.getElementById('spin'),zoomText=document.getElementById('zoom');
   const less=document.getElementById('less'),more=document.getElementById('more');
-  let graph,w,h,held,selected,hovered,orbits,stars;
-  let autoplay=false,spinChoice=null,transition=null,frame=0,last=0;
+  let graph,w,h,held,selected,hovered,orbits,stars,pinned;
+  let autoplay=false,spinChoice=null,transition=null,flight=null,frame=0,last=0;
 
   function material(n,dim){
     const key=tint(n)+(dim?'D':'');
@@ -45,7 +46,7 @@ export function createScene(stage,onOpen,onClear){
     }
     return materials.get(key);
   }
-  function paint(){
+  function paint(continuous=false){
     for(const star of stars){
       const p=view.project(star.world);
       star.dot.setAttribute('cx',p.x);star.dot.setAttribute('cy',p.y);
@@ -59,15 +60,22 @@ export function createScene(stage,onOpen,onClear){
     }
     for(const n of graph.nodes){
       const p=view.project(n.world);
-      n.x=p.x;n.y=p.y;n.depth=p.depth;n.radius=n.size*p.scale;
+      n.x=p.x;n.y=p.y;n.depth=p.depth;n.radius=n.size*p.scale;n.scale=p.scale;
+    }
+    if(flight){
+      const {node,dx,dy,k}=flight;
+      node.x+=dx*(1-k);node.y+=dy*(1-k);
+    }
+    separate(graph.nodes,w,h,held||pinned,view.camera.zoom<=1,continuous);
+    for(const n of graph.nodes){
       const b=n.button;
       b.style.left=n.x+'px';b.style.top=n.y+'px';
       b.style.setProperty('--diam',2*n.radius+'px');
-      b.style.zIndex=held===n?10000:Math.round(1000*p.scale);
+      b.style.zIndex=held===n?10000:Math.round(1000*n.scale);
       const off=n.x<0||n.x>w||n.y<0||n.y>h;
       b.classList.toggle('offstage',off);
       if(n.ball){
-        n.ball.position.copy(n.world);
+        view.unproject(n.ball.position,n.x,n.y,n.depth);
         n.ball.scale.setScalar(n.size);
       }
     }
@@ -78,7 +86,7 @@ export function createScene(stage,onOpen,onClear){
       edge.path.setAttribute('d',arc);
       edge.flow.setAttribute('d',arc);
     }
-    captions(graph.nodes,w,h);
+    captions(graph.nodes,w,h,held||selected);
     renderer?.render(scene,view.camera);
   }
   function highlight(){
@@ -112,22 +120,49 @@ export function createScene(stage,onOpen,onClear){
     spin.setAttribute('aria-label',spin.title);
   }
   function schedule(){
-    if(!frame&&(transition||(autoplay&&!selected&&!hovered&&!held))&&!document.hidden)
+    if(!frame&&(flight||transition||(autoplay&&!selected&&!hovered&&!held))&&!document.hidden)
       frame=requestAnimationFrame(tick);
+  }
+  function navigate(node,commit){
+    if(calm.matches||flight||!graph?.nodes.length||document.hidden){commit(false);return}
+    const shared=()=>new Map(graph.nodes.map(n=>[n.id,{x:n.x,y:n.y,r:n.radius}]));
+    if(!node||node.button.classList.contains('offstage')){commit({shared:shared()});return}
+    input.reset();transition=null;selected=pinned=node;hovered=null;
+    stage.classList.remove('arriving','changing');
+    stage.classList.add('departing');
+    stage.inert=true;
+    flight={node,commit,start:performance.now(),approach:view.approach(node),shared,
+      k:0,dx:node.offsetX,dy:node.offsetY};
+    highlight();
+  }
+  function travel(t){
+    const f=flight,u=Math.max(0,Math.min(1,(t-f.start)/350));
+    const k=f.k=u*u*(3-2*u);
+    f.approach(k);
+    stage.style.setProperty('--leave',1-k);
+    stage.style.opacity=1-.92*k**4;
+    paint(true);
+    if(u===1){
+      const shared=f.shared();
+      flight=null;
+      f.commit({shared,focus:f.node.id});
+    }else schedule();
   }
   function tick(t){
     frame=0;
     const dt=Math.min(50,Math.max(0,t-last));
+    if(flight){travel(t);return}
     if(transition){
-      const u=Math.min(1,Math.max(0,(t-transition.start)/480));
+      const u=Math.min(1,Math.max(0,(t-transition.start)/transition.duration));
       const k=u*u*(3-2*u);
+      if(transition.arriving)stage.style.setProperty('--enter',.08+.92*Math.min(1,u*2.3));
       for(const {n,from,to,r0,r1} of transition.frames){
         n.world.lerpVectors(from,to,k);n.size=r0+(r1-r0)*k;
       }
-      if(u>=1){transition=null;stage.classList.remove('changing')}
-      paint();
+      if(u>=1){transition=null;stage.classList.remove('changing','arriving')}
+      paint(!!transition);
     }else if(autoplay&&!selected&&!hovered&&!held&&!input.busy()&&t>=last+30){
-      view.turn(dt*.018,0,graph.nodes);paint();
+      pinned=null;view.turn(dt*.018,0,graph.nodes);paint(true);
     }else{schedule();return}
     last=t;schedule();
   }
@@ -135,13 +170,13 @@ export function createScene(stage,onOpen,onClear){
     autoplay=false;spinChoice=false;controls();
   }
   function rotate(dx,dy){
-    stopSpin();view.turn(dx,dy,graph.nodes);paint();
+    stopSpin();pinned=null;view.turn(dx,dy,graph.nodes);paint(true);
   }
   function zoom(factor,x,y){
-    stopSpin();view.scale(factor,x,y);controls();paint();
+    stopSpin();pinned=null;view.scale(factor,x,y);controls();paint();
   }
   function home(){
-    stopSpin();view.home();controls();paint();
+    stopSpin();pinned=null;view.home();controls();paint();
   }
   spin.onclick=()=>{
     spinChoice=autoplay=!autoplay;
@@ -149,8 +184,12 @@ export function createScene(stage,onOpen,onClear){
     last=performance.now();controls();schedule();
   };
   less.onclick=()=>zoom(1/1.2);more.onclick=()=>zoom(1.2);zoomText.onclick=home;
-  calm.addEventListener('change',()=>{if(calm.matches)stopSpin()});
-  document.addEventListener('visibilitychange',schedule);
+  function finishMotion(){
+    if(flight)flight.commit(false);
+    if(transition){transition.start=-1000;schedule()}
+  }
+  calm.addEventListener('change',()=>{if(calm.matches){stopSpin();finishMotion()}});
+  document.addEventListener('visibilitychange',()=>document.hidden?finishMotion():schedule());
 
   function makeButton(n){
     const b=n.button=document.createElement('button');
@@ -182,29 +221,30 @@ export function createScene(stage,onOpen,onClear){
       if(!dir)return;
       e.preventDefault();
       const step=e.shiftKey?24:6;
-      stopSpin();view.move(n,n.x+step*dir[0],n.y+step*dir[1]);paint();
+      stopSpin();pinned=n;view.move(n,n.x+step*dir[0],n.y+step*dir[1]);paint();
     };
     buttons.append(b);
   }
 
   function show(g,layout,animate=false){
     input.reset();
+    flight=null;stage.inert=false;stage.style.opacity='';
     const previous=graph;
     buttons.replaceChildren();
-    graph=g;held=selected=hovered=null;
-    stage.classList.remove('moving','changing');
+    graph=g;held=selected=hovered=pinned=null;
+    stage.classList.remove('moving','changing','departing','arriving');
     w=stage.clientWidth;h=stage.clientHeight;
-    const tween=animate&&!calm.matches&&g.nodes.length&&g.nodes.every(n=>previous?.nodes.includes(n));
+    const arriving=!!animate?.shared&&!calm.matches&&g.nodes.length>0;
+    const tween=arriving||(animate&&!calm.matches&&g.nodes.length&&g.nodes.every(n=>previous?.nodes.includes(n)));
     // Start in the user's current projection, even after orbiting or zooming.
-    const start=tween&&g.nodes.map(n=>({x:n.x,y:n.y,r:n.radius}));
+    const start=tween&&g.nodes.map(n=>arriving?animate.shared.get(n.id):{x:n.x,y:n.y,r:n.radius});
     const rings=position(g,w,h,layout);
     // Spin the layered rings about their shared tilted axis. A horizontal
     // drag then circles the rings without turning them edge-on halfway through.
     const slope=.74;
     if(layout==='rings')view.axis.set(0,slope,-1).normalize();
     else view.axis.set(0,1,0);
-    if(!animate)view.resize(w,h);
-    else view.home();
+    view.resize(w,h);
     autoplay=spinChoice??(layout==='galaxy'&&!calm.matches);
     controls();
     if(renderer){
@@ -238,7 +278,11 @@ export function createScene(stage,onOpen,onClear){
       const z=layout==='rings'?layer(n.y,n.core):extent*.32*Math.sin((i+1)*2.4)+n.z;
       const to=view.fromLayout(n.x,n.y,z),r1=n.radius*(1-z/view.distance);
       if(tween){
-        n.world=view.fromLayout(start[i].x,start[i].y,0);n.size=start[i].r;
+        // Shared concepts continue from their previous positions. New
+        // neighbours fan out from the focus, keeping their destination order.
+        const amount=animate.focus ? .16 : .58;
+        const origin=start[i]||{x:w/2+(n.x-w/2)*amount,y:h/2+(n.y-h/2)*amount,r:Math.min(14,r1*.48)};
+        n.world=view.fromLayout(origin.x,origin.y,0);n.size=origin.r;
         frames.push({n,from:n.world.clone(),to,r0:n.size,r1});
       }
       else{n.world=to;n.size=r1}
@@ -247,13 +291,17 @@ export function createScene(stage,onOpen,onClear){
         scene.add(n.ball);
       }
       makeButton(n);
+      n.labelSlot=null;
+      n.leader=svg('path',{class:'leader',stroke:'#86a298',fill:'none','stroke-dasharray':'2 2'});
+      curves.append(n.leader);
     }
     if(!g.nodes.length){
       const empty=document.createElement('div');empty.className='empty';
       empty.textContent='搵唔到相符嘅項目';buttons.append(empty);
     }
-    transition=tween?{frames,start:performance.now()}:null;
+    transition=tween?{frames,start:performance.now(),arriving,duration:arriving?390:480}:null;
     stage.classList.toggle('changing',!!transition);
+    if(arriving){stage.classList.add('arriving');stage.style.setProperty('--enter',.08)}
     last=performance.now();
     paint();schedule();
   }
@@ -264,11 +312,12 @@ export function createScene(stage,onOpen,onClear){
       if(transition)transition.frames=transition.frames.filter(f=>f.n!==n);
       stage.classList.add('moving');highlight();
     },
-    drag(n,x,y){view.move(n,x,y);paint()},
+    drag(n,x,y){view.move(n,x,y);paint(true)},
     release({node,from},cancelled){
       if(cancelled)node.world.copy(from);
+      pinned=cancelled?null:node;
       held=hovered=null;stage.classList.remove('moving');highlight();paint();
     }
   });
-  return {show,select(n){selected=n;highlight()}};
+  return {show,navigate,select(n){selected=n;highlight()}};
 }

@@ -16,17 +16,25 @@
 
 ## 點樣令標籤同連線跟住球體？
 
-`explorer-data.js` 用同一個項目嘅群組成員資格建立關係。`orbits.js` 計算初始位置同標籤位置。`camera.js` 用透視相機將立體座標投影到畫面。拖背景會轉動相機，拖球就會將新畫面位置按原有深度換返做立體座標。兩種操作都唔會更改項目嘅關係。
+`explorer-data.js` 用同一個項目嘅群組成員資格建立關係。`orbits.js` 計算初始位置。`camera.js` 用透視相機將立體座標投影到畫面。拖背景會轉動相機，拖球就會將新畫面位置按原有深度換返做立體座標。兩種操作都唔會更改項目嘅關係。
 
 ```js
-// 由球體嘅立體位置計出畫面位置，標籤同 SVG 曲線端點都沿用呢組數字。
-const p = view.project(n.world)
-n.button.style.left = p.x + 'px'
-n.button.style.top = p.y + 'px'
-n.ball.position.copy(n.world)
+// spacing.js 分開投影後重疊嘅球。標籤、SVG 曲線同球體共用調整後嘅位置。
+separate(graph.nodes, w, h, held, view.camera.zoom <= 1, true)
+for (const n of graph.nodes) {
+  n.button.style.left = n.x + 'px'
+  n.button.style.top = n.y + 'px'
+  view.unproject(n.ball.position, n.x, n.y, n.depth)
+}
 ```
 
-`scene.js` 嘅 `tick()` 按經過時間計算自轉角度，將 `dt*.018` 嘅係數減半就會慢一倍。排列轉換用 480 毫秒。球體大小同顏色可以喺 `orbits.js` 嘅 `place()` 同 `colors` 調整。執行 `pnpm run check` 會測試第一步、開發版同相機手勢。
+`spacing.js` 會預留每粒球同標籤嘅位置。拖緊嘅球會跟住手指，附近嘅球會讓開。標籤會盡量留喺之前嗰一邊，需要移遠時會加引線。極度擠迫時可能暫時收起放唔落嘅標籤。球體名稱仍可以用鍵盤或輔助技術讀取。
+
+## 由一個群組飛入下一層
+
+關閉「關係模式」，由「全部群組」撳「東京」再撳「美食」。`camera.js` 嘅 `approach()` 用 350 毫秒移近所揀嘅球。`scene.js` 再用 390 毫秒排好下一幅圖，共用節點由剛才嘅位置移過去，新節點由中心散開。用瀏覽器返回可以回到上一層。開啟減少動態效果會直接展示結果。
+
+`scene.js` 嘅 `tick()` 按經過時間計算自轉角度，將 `dt*.018` 嘅係數減半就會慢一倍。排列轉換用 480 毫秒。球體大小同顏色可以喺 `orbits.js` 嘅 `place()` 同 `colors` 調整。執行 `pnpm run check` 會測試第一步、開發版、相機手勢、遮擋同導覽。
 
 ## 第一步 · 用球體同連線畫出旅行圖譜
 

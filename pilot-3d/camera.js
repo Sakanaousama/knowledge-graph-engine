@@ -57,6 +57,19 @@ export class GraphCamera {
     this.panY=offset(this.panY,y,this.h);
     c.zoom=next;this.update();
   }
+  // Interpolate the lens and its screen offset together. This is independent
+  // of a user's wheel zoom, and also works for an already rotated scene.
+  approach(node){
+    const start=this.project(node.world),zoom=this.camera.zoom;
+    const x=this.panX,y=this.panY;
+    const amount=clamp(Math.min(this.w,this.h)*.22/node.radius-1,.45,1.25);
+    return t=>{
+      this.camera.zoom=zoom*(1+t*amount);
+      this.panX=x*(1+t*amount)+(this.w/2-start.x)*(1+amount)*t;
+      this.panY=y*(1+t*amount)+(this.h/2-start.y)*(1+amount)*t;
+      this.update();
+    };
+  }
   // Preserve the readable starting layout while assigning physical depth.
   fromLayout(x,y,z){
     const s=1-z/this.distance;
@@ -70,8 +83,10 @@ export class GraphCamera {
   }
   move(n,x,y){
     const xPad=Math.min(n.radius+5,this.w/2),yPad=Math.min(n.radius+5,this.h/2);
-    n.world.set(2*clamp(x,xPad,this.w-xPad)/this.w-1,
-      1-2*clamp(y,yPad,this.h-yPad)/this.h,n.depth).unproject(this.camera);
+    this.unproject(n.world,clamp(x,xPad,this.w-xPad),clamp(y,yPad,this.h-yPad),n.depth);
+  }
+  unproject(target,x,y,depth){
+    target.set(2*x/this.w-1,1-2*y/this.h,depth).unproject(this.camera);
   }
 }
 

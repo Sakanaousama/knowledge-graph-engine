@@ -56,59 +56,10 @@ export function position(graph,w,h,layout){
       .force('z',forceZ(n=>n.anchor.z).strength(.35)).tick(145);
     for(const n of nodes)confine(n,n.x,n.y,w,h);
   }
-  // Separated depths may still overlap on screen, especially on narrow phones.
-  for(let pass=0;pass<18;pass++){
-    let settled=true;
-    for(let i=0;i<nodes.length;i++)for(const b of nodes.slice(i+1)){
-      const a=nodes[i],dx=b.x-a.x,dy=b.y-a.y;
-      const d=Math.hypot(dx,dy);
-      const gap=Math.max(19,a.radius)+Math.max(19,b.radius)+6-d;
-      if(gap<=.01)continue;
-      const sx=d?dx*gap/(2*d):gap/2,sy=d?dy*gap/(2*d):0;
-      confine(a,a.x-sx,a.y-sy,w,h);confine(b,b.x+sx,b.y+sy,w,h);
-      settled=false;
-    }
-    if(settled)break;
-  }
   return guide;
 }
 
-export function confine(n,x,y,w,h){
+function confine(n,x,y,w,h){
   n.x=clamp(x,n.radius+7,w-n.radius-7);
   n.y=clamp(y,n.radius+7,h-n.radius-7);
-}
-
-// A label may sit inside a large sphere or next to it. Reserve the other
-// spheres first, then score candidate positions against already placed text.
-export function captions(nodes,w,h){
-  const occupied=nodes.map(n=>({x:n.x,y:n.y,w:2*n.radius+4,h:2*n.radius+4}));
-  const overlap=(a,b)=>Math.max(0,Math.min((a.w+b.w)/2-Math.abs(a.x-b.x),a.w,b.w))*
-    Math.max(0,Math.min((a.h+b.h)/2-Math.abs(a.y-b.y),a.h,b.h));
-  for(const n of nodes){
-    const inside=n.kind!=='item'&&((n.radius>=23&&n.label.length<=2&&(n.core||n.kind==='topic'))||
-      (n.radius>=31&&n.label.length<=3)||(n.radius>=36&&n.label.length<=5));
-    if(n.metrics?.inside===inside)continue;
-    n.text.classList.toggle('inside',inside);
-    n.text.style.fontSize=inside&&n.label.length>3?'12px':'';
-    n.metrics={inside,width:n.text.offsetWidth,height:n.text.offsetHeight};
-  }
-  for(const n of nodes.slice().reverse()){
-    const {text}=n;
-    const {inside,width,height}=n.metrics;
-    if(inside){text.style.left='';text.style.top='';continue}
-    const rx=width/2+n.radius+6,ry=height/2+n.radius+6;
-    const sign=n.y<h*.37?-1:1,side=n.x<w/2?-1:1;
-    const spots=[[0,sign*ry],[0,-sign*ry],[side*rx,0],[-side*rx,0],
-      [side*rx*.8,sign*ry*.84],[-side*rx*.8,sign*ry*.84],[side*rx*.8,-sign*ry*.84],[-side*rx*.8,-sign*ry*.84]];
-    let best=Infinity,box;
-    for(const [dx,dy] of spots){
-      const b={x:clamp(n.x+dx,width/2+5,w-width/2-5),y:clamp(n.y+dy,height/2+4,h-height/2-4),w:width+6,h:height+6};
-      const cost=occupied.reduce((s,o)=>s+overlap(b,o),0)+Math.abs(dx)*.001;
-      if(cost<best){best=cost;box=b}
-      if(best===0)break;
-    }
-    text.style.left='calc(50% + '+(box.x-n.x-width/2)+'px)';
-    text.style.top='calc(50% + '+(box.y-n.y-height/2)+'px)';
-    occupied.push(box);
-  }
 }

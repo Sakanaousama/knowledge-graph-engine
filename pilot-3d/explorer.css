@@ -109,6 +109,9 @@ pre{white-space:pre-wrap;word-break:break-word}
 #space:focus-visible{outline-offset:-3px}
 #space.moving,#space.turning{cursor:grabbing}
 #space.turning .node{pointer-events:none}
+#space.departing .node:not(.active),#space.departing .orbit{opacity:var(--leave)}
+#space.departing .edge:not(.hot){opacity:calc(var(--leave) * .45)}
+#space.arriving{opacity:var(--enter)}
 .node.offstage .caption{visibility:hidden}
 .fallback .node.dim:before{opacity:.3}
 .tools{min-height:48px}
