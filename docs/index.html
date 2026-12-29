@@ -1,0 +1,444 @@
+<!doctype html><html lang="zh-HK"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>日本旅行知識圖譜 · Signal Buddio</title><meta name="description" content="探索 65 個日本旅行項目，從東京文化與觀賞的交集，到京都的拉麵和甜品。">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#18372f;font:16px/1.65 system-ui,sans-serif}main{max-width:1120px;padding:22px;margin:auto}header,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;padding-bottom:18px;border-bottom:1px solid #c5cec5}b{letter-spacing:.04em}input,button{font:inherit;color:inherit;border:none;border-radius:8px;padding:8px 12px;background:white}input{max-width:100%;border:1px solid #bbc9c0}button,summary{cursor:pointer}button:hover{filter:brightness(.91)}nav{margin:20px 0}h1{font-size:clamp(26px,5vw,44px);margin:8px 0}h2,h3,p{margin:6px 0}small{color:#50655c}#map{display:flex;height:400px;margin:18px 0;gap:4px}#map div{display:flex;gap:4px;min-height:0;min-width:0}#map button{flex:1;min-width:0;min-height:0;overflow:hidden;padding:5px;line-height:1.3;color:white;font-weight:650;overflow-wrap:anywhere}#map span{display:block;font-size:14px;font-weight:400;margin-top:4px}#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:start;margin-top:16px}article{border:1px solid #dbe1da;border-radius:14px;background:white;padding:18px;overflow-wrap:anywhere}summary,a{color:#006656}details{margin-top:12px;border-top:1px solid #dde5df;padding-top:9px}pre{font:inherit;white-space:pre-wrap}em{display:block;color:#924310;font-style:normal;background:#fff2df;padding:8px}#map:empty{display:none}.line button{border:1px solid #d6ded7}footer{margin-top:30px} @media(max-width:580px){main{padding:14px}#map{height:680px}#map button{font-size:12px;line-height:1.12;padding:2px}#map span{font-size:11px}}
+#map.network{display:block;position:relative;height:clamp(410px,52vh,580px);background:radial-gradient(#d8ded5 1px,transparent 1px) 0 0/18px 18px;border:1px solid #dde3d8;border-radius:24px}
+#map.network svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#map.network button{position:absolute;display:grid;align-content:center;justify-items:center;border-radius:50%;padding:4px;line-height:1.24;box-shadow:inset 0 0 0 3px #ffffff26,0 4px 10px #18372f14;transition:opacity .15s}
+#map.network button:focus-visible{outline:3px solid #1f2832;outline-offset:3px}
+#map.network span{font-size:clamp(11px,1vw,14px)}
+#map.network .dim{opacity:.35}
+#path:empty{display:none}
+#hint{min-height:2em;color:#375b50}
+#choices{gap:7px}
+#choices button{font-size:14px}
+#choices .tag{color:#fff}
+@media(max-width:580px){#map.network{height:480px}#map:not(.network){height:360px}}
+#map.food{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(280px,1fr);height:auto;gap:16px;align-items:start}
+#map.food .plot{display:block;position:relative;background:radial-gradient(#d2dfda 1px,transparent 1px) 0 0/17px 17px,#fcfdf9;border:1px solid #dae1db;border-radius:18px;overflow:hidden}
+.plot svg{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+#map.food .plot button{position:absolute;border-radius:32px;background:#21665b;font-size:14px;line-height:1.2;padding:4px 9px;box-shadow:0 2px 4px #132f2812}
+#map.food .plot button[data-kind=region]{background:#46558c}
+#map.food .plot button[data-kind=item]{color:#1b413d;background:white;border:1px solid #91bdb5}
+#map.food .plot button[aria-pressed=true]{outline:3px solid #ce8735;outline-offset:2px}
+.plot .muted{opacity:.28}
+.plot label{position:absolute;top:10px;text-align:center;font-size:12px;color:#4f6862}
+#map.food aside{position:sticky;top:12px;border:1px solid #dadfd7;background:white;border-radius:18px;padding:16px;max-height:78vh;overflow:auto;overflow-wrap:anywhere}
+#map.food aside button{color:#22544c;font-size:14px;text-align:left;display:block;width:100%;background:#eff5f1;margin:6px 0;padding:9px}
+#map.food aside article{border:0;padding:8px 0}
+#map.food aside h3{font-size:19px}
+@media(max-width:780px){#map.food{grid-template-columns:minmax(0,1fr)}#map.food aside{position:static;max-height:none}#map.food .plot button{font-size:12px;padding:3px}}
+#query{width: min(300px,100%)}
+/* The circles overlap only for topics sharing an item. Their areas are illustrative. */
+#map.atlas{display:grid;height:auto;grid-template-columns:minmax(0,2.15fr) minmax(305px,1fr);gap:18px;align-items:start;--chart:clamp(420px,55vh,580px)}
+.atlas .sky,.atlas aside{border:1px solid #d6dfd9;border-radius:24px;background:#fffefa}
+.atlas .sky{overflow:hidden;background:radial-gradient(circle at 50% 40%,#ffffff50,#f0f4ed88),radial-gradient(#c5d4ca 1px,transparent 1px) 0 0/19px 19px,#fcfdf9}
+.atlas .sky p{text-align:center;font-size:14px;color:#49665d;margin:0;padding:10px 14px 16px}
+#map.atlas .orbits{position:relative;isolation:isolate;display:block;height:var(--chart)}
+#map.atlas .orb,#map.atlas .lens{position:absolute;transform:translate(-50%,-50%);border-radius:50%;padding:0;overflow:visible;transition:filter .18s,box-shadow .18s}
+#map.atlas .orb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18em;
+ background:radial-gradient(ellipse 65% 44% at 35% 9%,#ffffff5e,transparent 82%),
+ radial-gradient(circle at 35% 29%,var(--light),var(--mid) 52%,var(--deep) 82%,var(--mid) 100%);
+ box-shadow:inset 1px 2px 4px #ffffff8c,inset -6px -10px 22px #001f3124,0 10px 20px -8px color-mix(in srgb,var(--mid) 48%,transparent);
+ mix-blend-mode:multiply;opacity:.94;line-height:1.12;letter-spacing:.04em;text-shadow:0 1px 5px #092b4399}
+.orb:after{content:'';position:absolute;inset:6%;border-radius:50%;border:1px solid #ffffff47;border-right-color:transparent;border-bottom-color:#ffffff16}
+.orb svg{width:1.28em;height:1.28em;order:-1;filter:drop-shadow(0 1px 2px #15364d75)}
+#map.atlas .orb span{font-size:max(12px,.6em);margin:0;font-weight:600}
+.orb.tiny svg{display:none}
+#map.atlas .orb:hover,#map.atlas .orb:focus-visible{filter:saturate(1.18) brightness(1.09)}
+#map.atlas .orb[aria-pressed=true]{outline:1.5px solid var(--mid);outline-offset:4px}
+#map.atlas .lens{width:40px;height:40px;font-size:17px;font-weight:750;background:linear-gradient(white,white) padding-box,linear-gradient(130deg,var(--a) 50%,var(--b) 50%) border-box;border:3px solid transparent;color:#18372f;box-shadow:0 0 0 2px #ffffffce,0 5px 13px #102e4350;z-index:2}
+#map.atlas .lens[aria-pressed=true],#map.atlas .lens:hover{box-shadow:0 0 0 3px #fff,0 0 0 8px #ffffff66,0 5px 15px #001f33a0;transform:translate(-50%,-50%) scale(1.12)}
+#map.atlas button:focus-visible{outline:3px solid #192736;outline-offset:4px}
+.atlas aside{max-height:calc(var(--chart) + 51px);overflow:auto;padding:22px 20px;position:relative}
+.atlas aside:before{content:'';position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--start),var(--end))}
+.atlas aside>small,.atlas aside h3{font-size:13px;letter-spacing:.08em;color:#53736b}
+.atlas aside h2{font-size:25px;margin:0 0 12px}
+.atlas aside h3{margin:20px 0 9px}
+.atlas aside section>details{margin:0;padding:0}
+.atlas aside section>details>summary{padding:12px 23px 12px 0;list-style:none;position:relative;line-height:1.5}
+.atlas aside section>details>summary:after{content:'+';position:absolute;right:2px;top:12px;font-size:19px}
+.atlas aside section>details[open]>summary:after{content:'−'}
+.atlas aside section>details>summary small{display:block;margin-top:3px}
+.atlas aside blockquote{margin:2px 0 10px;background:#f0f4ec;border-radius:10px;padding:12px;font-size:14px}
+#map.atlas aside button{font-size:14px;color:#26433b;padding:8px 11px;line-height:1.45;font-weight:550;margin:0 4px 6px 0}
+#map.atlas aside .pairChoice{border:1px solid #d9e1dd;border-radius:30px}
+.pairChoice:before{display:inline-block;content:'';width:10px;height:10px;border-radius:50%;background:var(--a);box-shadow:6px 0 var(--b);margin-right:12px}
+#map.atlas aside .pairChoice[aria-pressed=true]{background:#e8f1ed;border-color:#789f91}
+#map.atlas aside .openFood{background:#17574c;color:white}
+.atlas aside article{padding:0 0 12px;border:0;font-size:14px}
+.atlas aside article h3{display:none}
+@media(max-width:780px){
+ #map.atlas{grid-template-columns:1fr;--chart:clamp(335px,103vw,440px)}
+ #map.atlas .lens{height:31px;width:31px;font-size:14px}
+ .atlas aside{max-height:none;scroll-margin:14px}
+ .atlas .sky p{font-size:12px}
+}
+
+</style><main><header><b>日本旅行知識圖譜</b><a href="/">項目首頁</a><button onclick="go('東京')">探索東京</button><input id="query" type="search" placeholder="搜尋地區、餐廳、菜式或編號" aria-label="搜尋"></header>
+<nav id="path"></nav><h1 id="title"></h1><small id="stats"></small><section id="map"></section><div id="choices" class="line"></div><section id="list"></section>
+<footer><small>公開示範版只展示整理後嘅簡介。主題交集係按內容推斷。同一項目可以屬於多個主題，總數按項目去重。合集拆開後逐項計，未拆細嘅合集只計一項。地址同餐牌可能更改，出發前請再核對。</small></footer></main>
+<script>
+const {items,src}={"items":[{"region":"東京","topic":"美食","topics":["美食"],"name":"新宿西口美食樓層","address":"東京都新宿区西新宿1-9-1（待確認）","refs":["P01"],"connections":[],"facets":[{"label":"拉麵"},{"label":"燒肉"}]},{"region":"東京","topic":"美食","topics":["美食","文化"],"name":"蒲田羽根餃子與月島文字燒","refs":["P02"],"connections":[{"topic":"文化","reason":"月島文字燒老街嘅飲食文化"}],"facets":[{"label":"文字燒"},{"label":"餃子"}]},{"region":"東京","topic":"購物","topics":["購物","文化"],"name":"神保町古書與高圓寺古著","refs":["P02"],"connections":[{"topic":"文化","reason":"古書街同二手書文化"}]},{"region":"東京","topic":"文化","topics":["文化"],"name":"谷中、根津、千駄木老街","refs":["P02"],"connections":[]},{"region":"東京","topic":"文化","topics":["文化","觀賞"],"name":"根津美術館與東京慢旅行","refs":["P06"],"connections":[{"topic":"觀賞","reason":"展覽同建築都係參觀重點"}]},{"region":"東京","topic":"觀賞","topics":["觀賞","文化"],"name":"淺草雷門至地下街散步","refs":["P15"],"connections":[{"topic":"文化","reason":"街景或地標承載地方歷史同文化"}]},{"region":"東京","topic":"美食","topics":["美食","觀賞"],"name":"WILLER 夜景餐廳巴士","address":"丸之內大廈附近（以預訂安排為準）","refs":["P17"],"connections":[{"topic":"觀賞","reason":"沿途觀景亦係用餐體驗一部分"}],"facets":[{"label":"特色餐飲"}]},{"region":"東京","topic":"美食","topics":["美食"],"name":"白金和牛燒肉","address":"東京都港区白金2-2-2","refs":["P25"],"connections":[],"facets":[{"label":"燒肉"},{"label":"牛扒"}]},{"region":"東京","topic":"文化","topics":["文化","購物"],"name":"駒形萬代總部","refs":["P26"],"connections":[{"topic":"購物","reason":"參觀玩具品牌總部同附近購物路線"}]},{"region":"東京","topic":"美食","topics":["美食","文化"],"name":"新橋雞繁總本店","address":"東京都港区新橋2-9-17 竹本ビル1F","refs":["P30"],"connections":[{"topic":"文化","reason":"昭和時期開業嘅燒鳥老店"}],"facets":[{"label":"燒鳥"}]},{"region":"東京","topic":"美食","topics":["美食"],"name":"池袋魚定食（店名未明）","refs":["P32"],"connections":[],"facets":[{"label":"海鮮"}]},{"region":"東京","topic":"美食","topics":["美食"],"name":"新宿厚切牛舌午餐","address":"東京都新宿区西新宿8-14-18 若菜ビル","refs":["P35"],"connections":[],"facets":[{"label":"牛舌"}]},{"region":"大阪","topic":"住宿","topics":["住宿","體驗"],"name":"阪神飯店房內溫泉","refs":["P03"],"connections":[{"topic":"體驗","reason":"住宿期間可以體驗天然溫泉"}]},{"region":"大阪","topic":"體驗","topics":["體驗","美食"],"name":"柏原市たかさ園摘葡萄","address":"大阪府柏原市安堂町405","refs":["P04"],"connections":[{"topic":"美食","reason":"採摘同品嚐水果"}],"facets":[{"label":"放題"},{"label":"水果"}]},{"region":"大阪","topic":"美食","topics":["美食"],"name":"梅田ニクサカナ燒肉海鮮放題","refs":["P05"],"connections":[],"facets":[{"label":"燒肉"},{"label":"海鮮"},{"label":"放題"}]},{"region":"大阪","topic":"美食","topics":["美食"],"name":"CR3° 炸三文治","address":"大阪市西成区萩ノ茶屋3-8-24","refs":["P24"],"connections":[],"facets":[{"label":"甜品・咖啡"},{"label":"三文治"}]},{"region":"大阪","topic":"住宿","topics":["住宿"],"name":"大阪雷本飯店","refs":["P33"],"connections":[]},{"region":"大阪","topic":"住宿","topics":["住宿"],"name":"艾思利德酒店難波大國町","refs":["P34"],"connections":[]},{"region":"大阪","topic":"文化","topics":["文化","體驗"],"name":"勝尾寺達摩集印","refs":["P39"],"connections":[{"topic":"體驗","reason":"寺院參觀同集印活動"}]},{"region":"大阪","topic":"美食","topics":["美食"],"name":"叙々苑ルクア大阪店","address":"大阪市北区梅田3-1-3 LUCUA 10F","refs":["P43"],"connections":[],"facets":[{"label":"燒肉"}]},{"region":"大阪","topic":"美食","topics":["美食"],"name":"らぁめん涼虎醬油拉麵","address":"大阪市旭区大宮1-17-13","refs":["P46"],"connections":[],"facets":[{"label":"拉麵"}]},{"region":"大阪","topic":"購物","topics":["購物","美食"],"name":"剛田商店三色草莓","address":"大阪市北区天神橋3-7-26","refs":["P47"],"connections":[{"topic":"美食","reason":"以購買當地食品為主題"}],"facets":[{"label":"水果"}]},{"region":"大阪","topic":"美食","topics":["美食"],"name":"十三ら～めん担担豚骨拉麵","refs":["P49"],"connections":[],"facets":[{"label":"拉麵"}]},{"region":"全國與跨區","topic":"觀賞","topics":["觀賞"],"name":"日本花火大會","refs":["P07"],"connections":[]},{"region":"北海道・東北","topic":"交通","topics":["交通"],"name":"雪地防滑鞋底","refs":["P08"],"connections":[]},{"region":"全國與跨區","topic":"購物","topics":["購物","美食"],"name":"明太子豉油","refs":["P09"],"connections":[{"topic":"美食","reason":"以購買當地食品為主題"}],"facets":[{"label":"調味料"}]},{"region":"全國與跨區","topic":"交通","topics":["交通"],"name":"平遊日本交通貼士","refs":["P10"],"connections":[]},{"region":"富士山周邊","topic":"體驗","topics":["體驗","購物"],"name":"富士急樂園木葉隱村","refs":["P11"],"connections":[{"topic":"購物","reason":"主題樂園內嘅動漫商品"}]},{"region":"全國與跨區","topic":"購物","topics":["購物"],"name":"PotatoShip 日本寄加拿大","refs":["P12","P18"],"connections":[]},{"region":"網購與用品","topic":"購物","topics":["購物"],"name":"ReFa 心形摺梳","refs":["P13"],"connections":[]},{"region":"網購與用品","topic":"購物","topics":["購物"],"name":"養髮產品（品牌未明）","refs":["P14"],"connections":[]},{"region":"網購與用品","topic":"購物","topics":["購物"],"name":"せんねん灸 太陽","refs":["P16"],"connections":[]},{"region":"全國與跨區","topic":"美食","topics":["美食"],"name":"しゃぶ葉松葉蟹放題","refs":["P19"],"connections":[],"facets":[{"label":"蟹料理"},{"label":"甜品・咖啡"},{"label":"放題"}]},{"region":"地區待核實","topic":"文化","topics":["文化"],"name":"寺廟內部（原帖無法讀取）","refs":["P20"],"connections":[]},{"region":"全國與跨區","topic":"美食","topics":["美食"],"name":"かにざんまい蟹與壽司放題","refs":["P21"],"connections":[],"facets":[{"label":"蟹料理"},{"label":"海鮮"},{"label":"放題"}]},{"region":"地區待核實","topic":"美食","topics":["美食"],"name":"預約制蟹飯盒","refs":["P23"],"connections":[],"facets":[{"label":"蟹料理"}]},{"region":"地區待核實","topic":"美食","topics":["美食"],"name":"車站限定厚切牛舌便當","refs":["P27"],"connections":[],"facets":[{"label":"牛舌"}]},{"region":"關東近郊","topic":"體驗","topics":["體驗","交通"],"name":"群馬吾妻峽鐵道單車","refs":["P28"],"connections":[{"topic":"交通","reason":"由鐵道路線改建成體驗項目"}]},{"region":"中國・四國","topic":"觀賞","topics":["觀賞","文化"],"name":"岡山倉敷美觀散步","refs":["P29"],"connections":[{"topic":"文化","reason":"街景或地標承載地方歷史同文化"}]},{"region":"九州","topic":"體驗","topics":["體驗","交通"],"name":"高千穗觀光列車","refs":["P31"],"connections":[{"topic":"交通","reason":"由鐵道路線改建成體驗項目"}]},{"region":"網購與用品","topic":"購物","topics":["購物"],"name":"蜂巢網枕頭","refs":["P36"],"connections":[]},{"region":"全國與跨區","topic":"住宿","topics":["住宿"],"name":"日本連鎖商務旅館比較","refs":["P37"],"connections":[]},{"region":"關東近郊","topic":"觀賞","topics":["觀賞","交通"],"name":"橫濱港未來夜景纜車","refs":["P38"],"connections":[{"topic":"交通","reason":"搭纜車觀賞夜景"}]},{"region":"富士山周邊","topic":"住宿","topics":["住宿","觀賞"],"name":"虹夕諾雅富士","refs":["P40"],"connections":[{"topic":"觀賞","reason":"住宿本身提供觀景位置"}]},{"region":"地區待核實","topic":"美食","topics":["美食"],"name":"帝王蟹腳放題","refs":["P41"],"connections":[],"facets":[{"label":"蟹料理"},{"label":"放題"}]},{"region":"地區待核實","topic":"美食","topics":["美食"],"name":"食蟹表演體驗","refs":["P44"],"connections":[],"facets":[{"label":"蟹料理"}]},{"region":"關西其他","topic":"觀賞","topics":["觀賞","文化"],"name":"和歌山那智瀑布","refs":["P45"],"connections":[{"topic":"文化","reason":"街景或地標承載地方歷史同文化"}]},{"region":"富士山周邊","topic":"觀賞","topics":["觀賞"],"name":"富士山攝影（拍攝點未明）","refs":["P48"],"connections":[]},{"region":"九州","topic":"美食","topics":["美食","觀賞"],"name":"西鐵美食觀光列車","address":"西鉄福岡（天神）駅","refs":["P50"],"connections":[{"topic":"觀賞","reason":"沿途觀景亦係用餐體驗一部分"}],"facets":[{"label":"特色餐飲"}]},{"region":"京都","topic":"美食","topics":["美食"],"name":"糖太朗 TOTARO","dish":"甜品、抹茶","extra":"黑糖拿鐵","address":"京都市下京区塗師屋町六条通間之町西入101-2","link":"https://mahou-contents.mbs.jp/shops/a9710c8b-2438-4484-ba47-5cd440e655c9","warning":"摘要記錄原帖寫 101-22，外部資料為 101-2","refs":["P22"],"connections":[],"facets":[{"label":"甜品・咖啡"}]},{"region":"京都","topic":"美食","topics":["美食"],"name":"旬菜 よし田","dish":"","extra":"京料理","address":"京都市東山区祇園町北側281-1-1 祇園ファーストビル B1F","link":"https://gion-yoshida.jp/","refs":["P22"],"connections":[],"facets":[{"label":"京料理"}]},{"region":"京都","topic":"美食","topics":["美食"],"name":"和醸良麺 すがり","dish":"拉麵","extra":"","address":"京都市中京区観音堂町471-1","link":"https://tabelog.com/kyoto/A2601/A260201/26006820","refs":["P22"],"connections":[],"facets":[{"label":"拉麵"}]},{"region":"京都","topic":"美食","topics":["美食"],"name":"Panel Cafe 京都店","dish":"","extra":"班戟","address":"京都市東山区常盤町165 みかくビル1F","link":"https://kefg600.gorp.jp/","refs":["P22"],"connections":[],"facets":[{"label":"甜品・咖啡"}]},{"region":"京都","topic":"美食","topics":["美食"],"name":"ぎをん 小森","dish":"日式甜品","extra":"蕨餅芭菲","address":"京都市東山区新橋通大和大路東入元吉町61","link":"https://r.gnavi.co.jp/3e1bvkkg0000/map/","refs":["P22"],"connections":[],"facets":[{"label":"甜品・咖啡"}]},{"region":"京都","topic":"美食","topics":["美食"],"name":"こま井亭","dish":"","extra":"近江牛壽喜燒","address":"京都市中京区木屋町通三条上ル上大阪町532","link":"https://www.kyoto-yuka.com/shop/shop-20.php","refs":["P22"],"connections":[],"facets":[{"label":"壽喜燒"}]},{"region":"京都","topic":"美食","topics":["美食"],"name":"五木茶屋 伏見稲荷店","dish":"","extra":"五款京丼套餐","address":"京都市伏見区深草開土口町20","link":"https://www.itsukichaya.com/","refs":["P22"],"connections":[],"facets":[{"label":"丼飯"}]},{"region":"京都","topic":"美食","topics":["美食"],"name":"焼肉やまちゃん","dish":"燒肉","extra":"燒肉","address":"京都市中京区蛸屋町157-11","link":"https://www.tominokoji-yamagishi.com/shoplist/yakinikuyamachan/","refs":["P22"],"connections":[],"facets":[{"label":"燒肉"}]},{"region":"京都","topic":"美食","topics":["美食"],"name":"麺屋 練之助","dish":"拉麵","extra":"拉麵","address":"京都市上京区東竪町116-2","link":"https://tabelog.com/kyoto/A2601/A260501/26045576/","warning":"摘要指北區，食べログ列舊址北区紫野下柏野町56-32，已搬遷","refs":["P22"],"connections":[],"facets":[{"label":"拉麵"}]},{"region":"京都","topic":"美食","topics":["美食"],"name":"草喰なかひがし","dish":"","extra":"京料理","address":"京都市左京区浄土寺石橋町32-3","link":"https://soujiki-nakahigashi.jp/access/","refs":["P22"],"connections":[],"facets":[{"label":"京料理"}]},{"region":"京都","topic":"美食","topics":["美食"],"name":"鳥岩楼","dish":"家常菜","extra":"親子丼、雞肉水炊鍋","address":"京都市上京区五辻智恵光院西入ル五辻町75","link":"https://www.kyoto-navi.com/detail/10120703/","refs":["P22"],"connections":[],"facets":[{"label":"丼飯"}]},{"region":"京都","topic":"美食","topics":["美食"],"name":"Botanic Coffee Kyoto","dish":"咖啡","extra":"食客提及法式多士","address":"京都市左京区鹿ケ谷上宮ノ前町54-7 M House 1F","link":"https://tabelog.com/kyoto/A2601/A260301/26035307/","refs":["P22"],"connections":[],"facets":[{"label":"甜品・咖啡"}]},{"region":"京都","topic":"美食","topics":["美食"],"name":"西院焼肉 KINOE","dish":"燒肉","extra":"牛扒、ユッケ","address":"京都市右京区西院西三蔵町24-1 1F","link":"https://kinoe-yd.com/saiin/","refs":["P22"],"connections":[],"facets":[{"label":"燒肉"},{"label":"牛扒"}]},{"region":"東京","topic":"美食","topics":["美食"],"name":"マグロマート（候選）","dish":"吞拿魚八道菜、拖羅、面頰肉","extra":"","address":"東京都中野区新井1-10-12 久栄第二ビル1F","link":"https://nakanocchi.com/shop/maguromart","warning":"留言推測，地址只屬候選店，未證實片中店舖","refs":["P42"],"connections":[],"facets":[{"label":"海鮮"}]},{"region":"東京","topic":"美食","topics":["美食"],"name":"いきなり！ステーキ","dish":"厚切炭燒牛扒","extra":"","address":"","link":"","warning":"分店未明","refs":["P42"],"connections":[],"facets":[{"label":"牛扒"}]},{"region":"東京","topic":"美食","topics":["美食"],"name":"牛たん炭焼 利久","dish":"鹽味牛舌定食、麥飯、綠茶雪糕","extra":"","address":"","link":"","warning":"分店未明","refs":["P42"],"connections":[],"facets":[{"label":"牛舌"},{"label":"甜品・咖啡"}]}],"src":{"P01":{"summary":"新宿站西口一帶嘅美食樓層，有拉麵、燒肉同烘焙店。地址有不同說法，請先確認。"},"P02":{"summary":"東京街區散步路線，穿過月島文字燒老街、神保町古書街同谷根千老街。"},"P03":{"summary":"大阪福島站附近嘅住宿選擇，特色係客房內可浸天然溫泉。"},"P04":{"summary":"柏原市安堂町嘅葡萄園，可體驗採摘同品嚐葡萄。開放期視乎收成。"},"P05":{"summary":"大阪梅田嘅放題餐廳，提供黑毛和牛、海鮮同壽司。"},"P06":{"summary":"東京慢遊路線，包括根津美術館、墨田北齋美術館同明治神宮博物館，沿途睇展覽同建築。"},"P07":{"summary":"日本各地花火大會嘅旅行靈感，實際舉行日期請查當年公告。"},"P08":{"summary":"北海道冬季行李清單，留意雪地鞋底嘅防滑設計。"},"P09":{"summary":"日本食品手信靈感，明太子豉油可以配飯。"},"P10":{"summary":"日本旅行交通比較，包括普通列車、特急同夜船。"},"P11":{"summary":"富士急樂園內嘅動漫主題區，有遊樂設施同主題商品。"},"P12":{"summary":"日本網購轉運往加拿大，涉及代收同合箱服務。"},"P13":{"summary":"旅行購物小物，ReFa Aira Heart 心形摺梳。"},"P14":{"summary":"日本個人護理產品，品牌資料未能確認。"},"P15":{"summary":"由雷門沿仲見世通行到淺草地下街，睇商店街保留下來嘅昭和時代裝潢。"},"P16":{"summary":"日本藥妝購物項目，せんねん灸 太陽。"},"P17":{"summary":"乘坐雙層開篷餐廳巴士，沿途享用和風晚餐同欣賞東京夜景。出發點以訂位資料為準。"},"P18":{"summary":"日本至加拿大集運服務，運費同包裝安排請向服務商確認。"},"P19":{"summary":"しゃぶ葉嘅季節限定松葉蟹放題，供應視乎分店同時期。"},"P20":{"summary":"日本寺廟參觀線索，未能確認寺名同地點。"},"P21":{"summary":"かにざんまい係主打蟹料理同壽司放題嘅連鎖餐廳。"},"P22":{"summary":"京都美食選集，涵蓋祇園、伏見稻荷等地嘅甜品、拉麵、咖啡同京料理。"},"P23":{"summary":"預約制蟹飯盒，店名同地點待確認。"},"P24":{"summary":"大阪西成區嘅炸三文治，以熱脆麵包配凍忌廉同水果。"},"P25":{"summary":"東京白金嘅和牛燒肉，特色有山形牛、炸牛排同鍋飯。"},"P26":{"summary":"駒形萬代總部嘅玩具文化展覽，可以連同淺草同秋葉原嘅玩具店一齊探索。"},"P27":{"summary":"車站限定厚切牛舌便當，車站同品牌未明。"},"P28":{"summary":"群馬吾妻峽嘅鐵道單車，沿舊鐵路線體驗踩車。"},"P29":{"summary":"岡山倉敷美觀地區保留江戶街景，可以沿運河散步，參觀神社同美術館。"},"P30":{"summary":"新橋雞繁總本店於昭和初年開業，以炭燒雞串聞名。"},"P31":{"summary":"沿高千穗舊鐵路路線乘坐觀光列車，途經鐵橋。"},"P32":{"summary":"池袋魚定食線索，店名同地址待確認。"},"P33":{"summary":"大阪心齋橋附近嘅酒店，有空間較寬敞嘅客房。"},"P34":{"summary":"大阪難波大國町一帶嘅公寓式住宿，有廚房同洗衣設施。"},"P35":{"summary":"西新宿嘅厚切牛舌午餐，配熱石同烤蔥。"},"P36":{"summary":"蜂巢網狀枕頭，特點係回彈力高。"},"P37":{"summary":"日本連鎖商務旅館比較，留意車站距離、房間設備同會員價格。"},"P38":{"summary":"橫濱港未來都市纜車，沿途可以欣賞運河、摩天輪同海濱夜景。"},"P39":{"summary":"大阪勝尾寺以達摩聞名，可以沿途收集印章製作明信片。"},"P40":{"summary":"河口湖畔嘅露營度假村，部分客房可眺望富士山。"},"P41":{"summary":"帝王蟹腳放題線索，店名同地點未明。"},"P42":{"summary":"東京餐飲選集，包含炭燒牛扒、牛舌同吞拿魚料理。分店仍待確認。"},"P43":{"summary":"大阪梅田 LUCUA 嘅叙々苑分店，提供燒肉午餐。"},"P44":{"summary":"以表演形式享用蟹料理嘅線索，餐廳未確認。"},"P45":{"summary":"和歌山那智瀑布，兼具自然景觀同飛瀧神社信仰文化。"},"P46":{"summary":"大阪旭區拉麵店，主打醬油拉麵。"},"P47":{"summary":"大阪天神橋筋商店街嘅青果店，可以搵到奈良草莓。"},"P48":{"summary":"富士山觀景同攝影靈感，確實拍攝位置未明。"},"P49":{"summary":"大阪十三嘅豚骨拉麵老店，店址有新舊版本，請先核對。"},"P50":{"summary":"西鐵觀光餐車由福岡天神出發，沿途欣賞風景同品嚐九州食材。"}}};
+const el=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+
+let region=(location.hash==='#tokyo'?'東京':''),topic='';
+function go(r='',t=''){region=r;topic=t;el('query').value='';render();scrollTo(0,0)}
+function button(parent,label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;parent.append(b);return b}
+// Sets are based on item identity. The same post can describe unrelated items.
+const themeInk={
+ '美食':['#087864','#50ceae','#00473e','M3 11h18a9 9 0 0 1-18 0ZM8 21h8M7 8l13-6M9 8l13-2'],
+ '文化':['#b95329','#ffb679','#8c301c','M2 9 12 3l10 6H2Zm3 3v6m5-6v6m4-6v6m5-6v6M3 21h18'],
+ '觀賞':['#375cb5','#93caff','#1c3777','M2 19 9 8l7 11H2Zm13-2 3-5 4 7h-6M18 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0'],
+ '購物':['#865396','#e1acec','#58296d','M5 8h14l2 13H3L5 8Zm3 2V6a4 4 0 0 1 8 0v4'],
+ '體驗':['#96611b','#f7c25c','#693c0e','M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z'],
+ '住宿':['#247483','#7cd2e5','#104254','M2 5v16m0-8h20v8m-20-4h20M6 9h2v4H6zM12 13V8h7l3 2v3'],
+ '交通':['#70644c','#d7c59c','#473f32','M5 16V5q0-3 7-3t7 3v11q0 2-2 2H7q-2 0-2-2Zm0-6h14M8 14h1m6 0h1m-7 4-4 4m10-4 4 4']
+};
+
+function sharedRows(a,b){return a.rows.filter(x=>b.rows.includes(x))}
+
+// Place connected themes at a controlled penetration depth. Unconnected
+// themes repel. Rotate the whole arrangement for narrow displays.
+function packThemes(hubs,width,height){
+ const portrait=width<height;
+ const aspect=portrait?height/width:width/height;
+ const todo=hubs.slice(),placed=[];
+ function bounds(nodes){
+   const lo=k=>Math.min(...nodes.map(n=>n[k]-n.r)),hi=k=>Math.max(...nodes.map(n=>n[k]+n.r));
+   return {x:lo('x'),y:lo('y'),w:hi('x')-lo('x'),h:hi('y')-lo('y')};
+ }
+ const strength=n=>placed.reduce((s,p)=>s+sharedRows(n,p).length,0);
+ while(todo.length){
+   todo.sort((a,b)=>strength(b)-strength(a)||b.rows.length-a.rows.length);
+   const n=todo.shift();
+   n.r=47+32*Math.sqrt(n.rows.length);
+   if(!placed.length){n.x=n.y=0;placed.push(n);continue}
+   const constraints=placed.map(p=>{
+     const k=sharedRows(n,p).length;
+     // Leave the centre of three pairwise intersections open so that they
+     // don't suggest a third membership that isn't in the data.
+     const depth=Math.min(n.r,p.r)*(.15+.055*Math.min(k,3));
+     return {p,k,target:p.r+n.r+(k?-depth:17)};
+   });
+   let best=Infinity;
+   for(const {p,k,target} of constraints){
+     if(!k&&strength(n))continue;
+     for(let i=0;i<360;i+=2){
+       const angle=i*Math.PI/180;
+       const x=p.x+Math.cos(angle)*target,y=p.y+Math.sin(angle)*target;
+       const b=bounds([...placed,{x,y,r:n.r}]);
+       let cost=Math.max(b.w/aspect,b.h)+b.w*.08+Math.abs(y)*.03;
+       for(const c of constraints){
+         const delta=Math.hypot(x-c.p.x,y-c.p.y)-c.target;
+         cost+=c.k?Math.abs(delta)*15:Math.max(0,-delta)*50;
+       }
+       if(cost<best){best=cost;n.x=x;n.y=y}
+     }
+   }
+   placed.push(n);
+ }
+ const b=bounds(placed);
+ const scale=Math.min((width-28)/(portrait?b.h:b.w),(height-32)/(portrait?b.w:b.h),210/placed[0].r);
+ for(const n of hubs){
+   const dx=n.x-b.x-b.w/2,dy=n.y-b.y-b.h/2;
+   n.x=width/2+(portrait?dy:dx)*scale;
+   n.y=height/2+(portrait?dx:dy)*scale;
+   n.r*=scale;
+ }
+}
+
+function regionGraph(rows,focus){
+ const map=el('map'),hubs=[...new Set(rows.flatMap(x=>x.topics))].map(name=>({
+   name,rows:rows.filter(x=>x.topics.includes(name)),ink:themeInk[name]
+ })).sort((a,b)=>b.rows.length-a.rows.length);
+ const diversity=p=>new Set(p.rows.map(x=>x.topic)).size;
+ const pairs=hubs.flatMap((a,i)=>hubs.slice(i+1).map(b=>({a,b,rows:sharedRows(a,b)})))
+   .filter(p=>p.rows.length).sort((a,b)=>b.rows.length-a.rows.length||diversity(b)-diversity(a));
+ const count=rows.filter(x=>x.topics.length>1).length;
+ el('title').textContent=region;
+ el('stats').textContent=rows.length+' 個項目　·　'+new Set(rows.flatMap(x=>x.refs)).size+' 份來源　·　'+count+' 個跨主題項目';
+ map.className='atlas';
+ map.innerHTML='<section class="sky"><div class="orbits" role="group" aria-label="主題交集圖"></div><p></p></section><aside aria-live="polite"></aside>';
+ const plot=map.querySelector('.orbits'),panel=map.querySelector('aside');
+ map.querySelector('.sky p').textContent=pairs.length?'撳圓球探索主題，撳交界數字睇共用項目。':'撳圓球探索主題。呢區暫時未有跨主題項目。';
+ const related=p=>p.a.name+' × '+p.b.name;
+ let current;
+ function select(group,move=false){
+   current=group;
+   const isPair=!!group.a;
+   for(const h of hubs)h.btn.setAttribute('aria-pressed',String(h===group||h===group.a||h===group.b));
+   for(const p of pairs)p.btn.setAttribute('aria-pressed',String(p===group));
+   panel.innerHTML='<small>'+(isPair?'主題交集':'主題項目')+'　/　'+group.rows.length+' 項</small><h2>'+
+     esc(isPair?related(group):group.name)+'</h2>';
+   if(isPair){
+     panel.style.setProperty('--start',group.a.ink[0]);panel.style.setProperty('--end',group.b.ink[0]);
+   }else{
+     panel.style.setProperty('--start',group.ink[0]);panel.style.setProperty('--end',group.ink[1]);
+   }
+   if(!isPair&&group.name==='美食')button(panel,'打開菜式圖譜 →',()=>go(region,'美食')).className='openFood';
+   const wrap=document.createElement('section');panel.append(wrap);
+   for(const x of group.rows){
+     const entry=document.createElement('details');wrap.append(entry);
+     const c=x.connections.find(c=>isPair?[group.a.name,group.b.name].includes(c.topic):c.topic===group.name)||x.connections[0];
+     const reason=c?c.reason:x.dish||x.extra||'查看來源';
+     entry.innerHTML='<summary><b>'+esc(x.name)+'</b><small>'+esc(reason)+'</small></summary>';
+     entry.ontoggle=()=>{
+       if(!entry.open||entry.children.length>1)return;
+
+       entry.insertAdjacentHTML('beforeend',card(x));
+       if(x.facets)button(entry,'睇區內美食圖譜 →',()=>go(region,'美食')).className='openFood';
+     };
+   }
+   if(pairs.length){
+     const more=document.createElement('section');panel.append(more);
+     more.innerHTML='<h3>區內交集</h3>';
+     for(const p of pairs){
+       const link=button(more,related(p)+'　'+p.rows.length,()=>select(p));
+       link.className='pairChoice';link.setAttribute('aria-pressed',String(p===current));
+       link.style.setProperty('--a',p.a.ink[0]);link.style.setProperty('--b',p.b.ink[0]);
+     }
+   }
+   panel.scrollTop=0;
+   if(move&&innerWidth<=780)panel.scrollIntoView({block:'start'});
+ }
+ for(const h of hubs){
+   const btn=h.btn=button(plot,'',()=>h.name==='美食'?go(region,h.name):select(h,true));
+   btn.className='orb';btn.dataset.topic=h.name;
+   btn.style.cssText='--mid:'+h.ink[0]+';--light:'+h.ink[1]+';--deep:'+h.ink[2];
+   btn.append(document.createTextNode(h.name));
+   btn.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"><path d="'+h.ink[3]+'"/></svg><span>'+h.rows.length+' 項</span>');
+ }
+ for(const p of pairs){
+   const b=p.btn=button(plot,String(p.rows.length),()=>select(p,true));
+   b.className='lens';b.title=related(p)+' · '+p.rows.length+' 個共用項目';
+   b.setAttribute('aria-label',b.title);
+   b.style.cssText='--a:'+p.a.ink[0]+';--b:'+p.b.ink[0];
+ }
+ function layout(){
+   packThemes(hubs,plot.clientWidth,plot.clientHeight);
+   for(const h of hubs){
+     Object.assign(h.btn.style,{left:h.x+'px',top:h.y+'px',width:2*h.r+'px',height:2*h.r+'px',
+       fontSize:Math.min(32,Math.max(13,h.r*.235))+'px'});
+     h.btn.classList.toggle('tiny',h.r<55);
+   }
+   for(const {a,b,btn} of pairs){
+     const d=Math.hypot(b.x-a.x,b.y-a.y);
+     const t=(d+a.r-b.r)/(2*d);
+     btn.style.left=a.x+(b.x-a.x)*t+'px';btn.style.top=a.y+(b.y-a.y)*t+'px';
+   }
+ }
+ layout();
+ const observer=new ResizeObserver(layout);observer.observe(plot);
+ map.disconnectLayout=()=>observer.disconnect();
+ select(hubs.find(h=>h.name===focus)||pairs[0]||hubs[0]);
+}
+
+function card(x){
+ const mapOK=x.address&&!x.name.includes('候選')&&!x.address.includes('待確認');
+ const parts=[...new Set([x.dish,x.extra].filter(Boolean))];
+ return '<article><small>'+esc([x.region,...x.topics].join(' / '))+'</small><h3>'+esc(x.name)+'</h3>'+
+ (parts.length?'<p>菜式　'+esc(parts.join('、'))+'</p>':'')+
+ (x.address?'<p>'+esc(x.address)+'</p>':'')+(x.warning?'<em>'+esc(x.warning)+'</em>':'')+
+ (x.link?'<a target="_blank" rel="noopener" href="'+esc(x.link)+'">查閱餐廳資料 ↗</a>':'')+
+ (mapOK?'　<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.name+' '+x.address)+'">地圖 ↗</a>':'')+
+ x.refs.map(id=>'<p><small>'+esc(id)+'</small>　'+esc(src[id].summary)+'</p>').join('')+'</article>';
+}
+function clusterHome(){
+ const box=el('map'),choices=el('choices');
+ box.className='network';
+ const palette={topic:'#156455',region:'#46558c'};
+ const groups=['topic','region'].flatMap(field=>Array.from(new Set(items.flatMap(x=>field==='topic'?x.topics:[x.region])),name=>{
+   const members=items.filter(x=>field==='topic'?x.topics.includes(name):x.region===name);
+   return {name,field,members,n:members.length,open:()=>field==='topic'?go('',name):go(name)};
+ })).sort((a,b)=>b.n-a.n);
+ const hubs=groups.filter(g=>g.name!=='地區待核實'&&g.n>=Math.max(2,items.length*.05)).slice(0,10);
+ const overlap=(a,b)=>a.field===b.field?0:a.members.filter(x=>b.members.includes(x)).length;
+ const w=box.clientWidth,h=box.clientHeight;
+ // Place larger hubs first. Minimize free space between related circles.
+ let scale=Math.min(1.2,Math.sqrt(w*h/320000));
+ for(let attempt=0;attempt<30;attempt++,scale*=.945){
+  const placed=[];
+  for(const g of hubs){
+   const r=Math.round((27+12*Math.sqrt(g.n))*scale);
+   let best=Infinity,pos;
+   const ties=placed.map(p=>overlap(g,p));
+   for(let y=r+4;y<=h-r-4;y+=5)for(let x=r+4;x<=w-r-4;x+=5){
+    let cost=Math.hypot(x-w/2,y-h/2);
+    for(let j=0;j<placed.length;j++){
+     const p=placed[j],gap=Math.hypot(x-p.x,y-p.y)-p.r-r;
+     if(gap<10){cost=Infinity;break}
+     cost+=Math.sqrt(ties[j])*Math.abs(gap-24)*2;
+    }
+    if(cost<best){best=cost;pos={x,y,r}}
+   }
+   if(!pos)break;
+   Object.assign(g,pos);placed.push(g);
+  }
+  if(placed.length===hubs.length)break;
+ }
+ const edges=hubs.flatMap(a=>hubs.filter(b=>a.field==='topic'&&overlap(a,b)).map(b=>({a,b,n:overlap(a,b)})));
+ box.innerHTML='<svg aria-hidden="true">'+edges.map(({a,b,n})=>'<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="#84a69b" stroke-width="'+(1+Math.sqrt(n)*1.8)+'"/>').join('')+'</svg>';
+ const hint=document.createElement('div');hint.id='hint';hint.style.width='100%';choices.append(hint);
+ function highlight(g){
+  const near=hubs.filter(p=>g&&overlap(g,p)).sort((a,b)=>overlap(g,b)-overlap(g,a));
+  hint.textContent=g?g.name+'　'+near.map(p=>p.name+' '+overlap(g,p)+' 項').join(' · '):'所有入口 · 按項目數排列';
+  hubs.forEach(p=>p.button.classList.toggle('dim',!!g&&p!==g&&!near.includes(p)));
+  box.querySelectorAll('line').forEach((line,i)=>line.style.opacity=!g||[edges[i].a,edges[i].b].includes(g)?1:.09);
+ }
+ for(const g of hubs){
+  const b=g.button=button(box,g.name,g.open);
+  b.insertAdjacentHTML('beforeend','<span>'+g.n+' 項</span>');
+  Object.assign(b.style,{background:palette[g.field],width:g.r*2+'px',height:g.r*2+'px',left:g.x-g.r+'px',top:g.y-g.r+'px',fontSize:Math.min(30,Math.floor(g.r*(g.name.length>3?.34:.45)))+'px'});
+  b.onmouseenter=b.onfocus=()=>highlight(g);
+  b.onmouseleave=b.onblur=()=>highlight(null);
+ }
+ highlight(null);
+ for(const g of groups){
+   const b=button(choices,g.name+' '+g.n,g.open);
+   b.style.borderLeft='4px solid '+palette[g.field];
+ }
+}
+// A local projection of the selected items. Never join restaurants by post ID.
+function foodGraph(subset,dish=''){
+ const map=el('map'),path=el('path');
+ const visible=subset.filter(x=>!dish||x.facets.some(f=>f.label===dish));
+ const tags=x=>x.facets.map(f=>f.label);
+ const unique=a=>[...new Set(a)];
+ const groups=(kind,values,match)=>unique(values).map(name=>({
+   kind,name,rows:visible.filter(x=>match(x,name))
+ })).sort((a,b)=>b.rows.length-a.rows.length);
+ const regions=groups('region',visible.map(x=>x.region),(x,n)=>x.region===n);
+ const dishes=groups('dish',visible.flatMap(tags),(x,n)=>tags(x).includes(n));
+ const byItem=!!(region||dish);
+ const left=region?dishes.filter(d=>!dish||d.name===dish):regions;
+ const right=byItem?visible.map(x=>({kind:'item',name:x.name,rows:[x]})):dishes;
+ const matches=(a,b)=>a.rows.filter(x=>b.rows.includes(x));
+ const center=b=>left.reduce((s,a,i)=>s+i*matches(a,b).length,0)/b.rows.length;
+ right.sort((a,b)=>center(a)-center(b));
+ function drill(r,t){
+   region=r;
+   if(!r&&!t)el('query').value='';
+   const q=el('query').value.trim().toLowerCase();
+   foodGraph(items.filter(x=>x.topics.includes('美食')&&(!r||x.region===r)&&
+     [x.name,x.region,x.dish,x.extra,x.address,...x.refs,...x.facets.map(f=>f.label)].join(' ').toLowerCase().includes(q)),t);
+   scrollTo(0,0);
+ }
+ path.replaceChildren();
+ button(path,'全部群組',()=>go());
+ button(path,'› 美食',()=>drill('',''));
+ if(region)button(path,'› '+region,()=>go(region));
+ if(dish)button(path,'› '+dish,()=>drill('',dish));
+ if(region||dish)button(path,'清除篩選',()=>drill('',''));
+ el('title').textContent=[region,'美食',dish].filter(Boolean).join(' · ');
+ el('stats').textContent=visible.length+' 個項目 · '+unique(visible.flatMap(x=>x.refs)).length+
+   ' 份來源　'+(byItem?'連線表示項目所屬嘅地區或菜式。':'線越粗，地區同菜式之間共用嘅項目越多。');
+ map.className='food';
+ map.innerHTML='<section class="plot"><svg aria-hidden="true"></svg></section><aside aria-live="polite"></aside>';
+ const plot=map.querySelector('.plot'),panel=map.querySelector('aside'),svg=plot.querySelector('svg');
+ const links=[];
+ function show(x){
+   panel.innerHTML=card(x);
+   const article=panel.querySelector('article');
+   for(const f of x.facets){
+     const b=button(article,f.label+' ↗',()=>drill(region,f.label));
+
+   }
+   panel.scrollTop=0;
+ }
+ let selected=null;
+ function highlight(n){
+   const active=new Set([n]);
+   for(const {a,b,line} of links){
+     const on=n===a||n===b;
+     if(on){active.add(a);active.add(b)}
+     line.style.opacity=!n?'.58':on?'1':'.08';
+     line.style.stroke=on?'#b96b23':'#749d94';
+   }
+   for(const v of [...left,...right]){
+     v.btn.classList.toggle('muted',!!n&&!active.has(v));
+     v.btn.setAttribute('aria-pressed',String(v===selected));
+   }
+ }
+ function choose(n){
+   if(n.kind==='region')return drill(n.name,dish);
+   if(n.kind==='dish'&&!dish)return drill(region,n.name);
+   if(n.kind==='dish')return drill(region,'');
+   selected=n;highlight(n);show(n.rows[0]);
+   if(innerWidth<=780)panel.scrollIntoView({block:'start'});
+ }
+ const height=Math.max(420,48+Math.max(left.length,right.length)*(byItem?58:42));
+ plot.style.height=height+'px';
+ for(const [col,nodes] of [left,right].entries()){
+   const label=document.createElement('label');
+   label.textContent=({region:'地區',dish:'菜式與體驗',item:'餐廳與項目'})[nodes[0].kind];
+   const start=col?(byItem?51:60):3,width=col?(byItem?46:37):34;
+   Object.assign(label.style,{left:start+'%',width:width+'%'});plot.append(label);
+   nodes.forEach((n,i)=>{
+     n.y=36+(height-44)*(i+.5)/nodes.length;
+     const b=n.btn=button(plot,n.name+(n.kind==='item'?'':' · '+n.rows.length),()=>choose(n));
+     b.dataset.kind=n.kind;
+     Object.assign(b.style,{left:start+'%',width:width+'%',top:n.y+'px',transform:'translateY(-50%)',
+       height:n.kind==='item'?'48px':byItem?'40px':'34px'});
+     b.onmouseenter=b.onfocus=()=>highlight(n);
+     b.onmouseleave=b.onblur=()=>highlight(selected);
+   });
+ }
+ svg.setAttribute('viewBox','0 0 1000 '+height);
+ svg.setAttribute('preserveAspectRatio','none');
+ for(const a of left)for(const b of right){
+   const shared=matches(a,b);if(!shared.length)continue;
+   const line=document.createElementNS('http://www.w3.org/2000/svg','path');
+   const end=byItem?510:600,mid=(370+end)/2;
+   line.setAttribute('d','M369 '+a.y+' C'+mid+' '+a.y+' '+mid+' '+b.y+' '+(end+1)+' '+b.y);
+   line.setAttribute('fill','none');line.setAttribute('vector-effect','non-scaling-stroke');
+   line.setAttribute('stroke-width',1+Math.sqrt(shared.length)*1.35);
+   svg.append(line);links.push({a,b,line});
+ }
+ highlight(null);
+ if(byItem){
+   panel.innerHTML='<small>項目詳情</small><h3>揀一個餐廳或項目</h3><p>撳圖中嘅名稱，睇菜式、地址同簡介。</p>';
+   if(right.length===1){selected=right[0];highlight(selected);show(selected.rows[0])}
+ }else{
+   panel.innerHTML='<small>探索美食</small><h3>由地區或菜式開始</h3><p>揀東京睇當地美食，或者揀拉麵比較唔同地區。每個項目可以屬於多個群組。</p>';
+   for(const d of dishes.slice(0,5))button(panel,d.name+' · '+d.rows.length+' 項',()=>drill('',d.name));
+ }
+}
+
+function render(){
+ el('map').disconnectLayout?.();
+ delete el('map').disconnectLayout;
+ const q=el('query').value.trim().toLowerCase(), subset=items.filter(x=>q?[x.region,x.name,...x.topics,x.dish,x.address,x.extra,...x.refs,...(x.dish===undefined?x.refs.map(i=>src[i].summary):[])].join(' ').toLowerCase().includes(q):(!region||region===x.region)&&(!topic||x.topics.includes(topic)));
+ for(let id of ['path','choices','map','list'])el(id).replaceChildren();
+ el('map').className='';
+ if(region||topic||q)button(el('path'),'全部群組',()=>go());
+ if(topic==='美食'){
+   const food=items.filter(x=>x.topics.includes('美食')&&(!region||x.region===region)&&
+     [x.name,x.region,x.dish,x.extra,x.address,...x.refs,...x.facets.map(f=>f.label)].join(' ').toLowerCase().includes(q));
+   if(food.length)foodGraph(food);
+   else{
+     el('title').textContent=(region||'全部地區')+' · 美食';
+     el('stats').textContent='搵唔到相符嘅項目。';
+     button(el('path'),'清除搜尋',()=>go(region,topic));
+   }
+   return
+ }
+ if(region&&!q)button(el('path'),'› '+region,()=>go(region));
+ if(region&&!q){regionGraph(items.filter(x=>x.region===region),topic);return}
+ if(topic&&!q)button(el('path'),'› '+topic,()=>go(region,topic));
+ el('title').textContent=q?'搜尋結果':topic||region||'由興趣出發';
+ el('stats').textContent=subset.length+' 個項目 · '+new Set(subset.flatMap(x=>x.refs)).size+' 份來源';
+ if(!q&&!region&&!topic){
+   el('stats').innerHTML+='　<span style="color:#156455">● 主題</span>　<span style="color:#46558c">● 地區</span>　圓圈越大，項目越多。線越粗，共用項目越多。';
+   clusterHome();return
+ }
+ if(!q&&topic&&!region){
+   const rs=[...new Set(subset.map(x=>x.region))].map(r=>[r,subset.filter(x=>x.region===r).length]).sort((a,b)=>b[1]-a[1]);
+   for(const [r,n] of rs)button(el('choices'),r+' '+n,()=>go(r,topic));
+ }
+ el('list').innerHTML=subset.map(card).join('');
+}
+let resizeTimer;
+window.onresize=()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(!el('query').value&&!topic&&!region)render()},120)};
+el('query').oninput=render;render();
+</script></html>

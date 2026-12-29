@@ -4,6 +4,14 @@ Build an offline knowledge graph from Signal Buddio records and local text, expl
 
 ![The Observe the sky session ranks three fictional signals using weighted links to Telescope, Stars and Camera. Rooftop stargazing ranks first.](docs/session-ranking.png)
 
+## Website and branches
+
+[Open the live travel graph](https://sakanaousama.github.io/knowledge-graph-engine/). GitHub Pages serves `docs/` from `main`. The projects homepage links to this fixed address.
+
+1. Branch from the latest `main` for development. Test changes locally on a feature branch.
+2. For a website release, include the reviewed public build in `docs/index.html` on that branch. The local viewers under `dist/` contain private notes and are unsafe to publish. Inspect the embedded data and URLs as well as the visible UI.
+3. Merge the approved changes into `main` and push. Confirm the Pages build and the live website before sharing. Changes outside `docs/` do not regenerate the public viewer.
+
 ## Local pilot viewers
 
 The [50-record pilot](Pilot-v0.2.md) and [cluster automation plan](AUTOMATION_PLAN.md) document the experimental viewers. These builds require the local source snapshot and curated files under `private/`. The public repository excludes the original notes, Drive links and generated viewers.
