@@ -1,0 +1,46 @@
+#query{width: min(300px,100%)}
+/* The circles overlap only for topics sharing an item. Their areas are illustrative. */
+#map.atlas{display:grid;height:auto;grid-template-columns:minmax(0,2.15fr) minmax(305px,1fr);gap:18px;align-items:start;--chart:clamp(420px,55vh,580px)}
+.atlas .sky,.atlas aside{border:1px solid #d6dfd9;border-radius:24px;background:#fffefa}
+.atlas .sky{overflow:hidden;background:radial-gradient(circle at 50% 40%,#ffffff50,#f0f4ed88),radial-gradient(#c5d4ca 1px,transparent 1px) 0 0/19px 19px,#fcfdf9}
+.atlas .sky p{text-align:center;font-size:14px;color:#49665d;margin:0;padding:10px 14px 16px}
+#map.atlas .orbits{position:relative;isolation:isolate;display:block;height:var(--chart)}
+#map.atlas .orb,#map.atlas .lens{position:absolute;transform:translate(-50%,-50%);border-radius:50%;padding:0;overflow:visible;transition:filter .18s,box-shadow .18s}
+#map.atlas .orb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18em;
+ background:radial-gradient(ellipse 65% 44% at 35% 9%,#ffffff5e,transparent 82%),
+ radial-gradient(circle at 35% 29%,var(--light),var(--mid) 52%,var(--deep) 82%,var(--mid) 100%);
+ box-shadow:inset 1px 2px 4px #ffffff8c,inset -6px -10px 22px #001f3124,0 10px 20px -8px color-mix(in srgb,var(--mid) 48%,transparent);
+ mix-blend-mode:multiply;opacity:.94;line-height:1.12;letter-spacing:.04em;text-shadow:0 1px 5px #092b4399}
+.orb:after{content:'';position:absolute;inset:6%;border-radius:50%;border:1px solid #ffffff47;border-right-color:transparent;border-bottom-color:#ffffff16}
+.orb svg{width:1.28em;height:1.28em;order:-1;filter:drop-shadow(0 1px 2px #15364d75)}
+#map.atlas .orb span{font-size:max(12px,.6em);margin:0;font-weight:600}
+.orb.tiny svg{display:none}
+#map.atlas .orb:hover,#map.atlas .orb:focus-visible{filter:saturate(1.18) brightness(1.09)}
+#map.atlas .orb[aria-pressed=true]{outline:1.5px solid var(--mid);outline-offset:4px}
+#map.atlas .lens{width:40px;height:40px;font-size:17px;font-weight:750;background:linear-gradient(white,white) padding-box,linear-gradient(130deg,var(--a) 50%,var(--b) 50%) border-box;border:3px solid transparent;color:#18372f;box-shadow:0 0 0 2px #ffffffce,0 5px 13px #102e4350;z-index:2}
+#map.atlas .lens[aria-pressed=true],#map.atlas .lens:hover{box-shadow:0 0 0 3px #fff,0 0 0 8px #ffffff66,0 5px 15px #001f33a0;transform:translate(-50%,-50%) scale(1.12)}
+#map.atlas button:focus-visible{outline:3px solid #192736;outline-offset:4px}
+.atlas aside{max-height:calc(var(--chart) + 51px);overflow:auto;padding:22px 20px;position:relative}
+.atlas aside:before{content:'';position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--start),var(--end))}
+.atlas aside>small,.atlas aside h3{font-size:13px;letter-spacing:.08em;color:#53736b}
+.atlas aside h2{font-size:25px;margin:0 0 12px}
+.atlas aside h3{margin:20px 0 9px}
+.atlas aside section>details{margin:0;padding:0}
+.atlas aside section>details>summary{padding:12px 23px 12px 0;list-style:none;position:relative;line-height:1.5}
+.atlas aside section>details>summary:after{content:'+';position:absolute;right:2px;top:12px;font-size:19px}
+.atlas aside section>details[open]>summary:after{content:'−'}
+.atlas aside section>details>summary small{display:block;margin-top:3px}
+.atlas aside blockquote{margin:2px 0 10px;background:#f0f4ec;border-radius:10px;padding:12px;font-size:14px}
+#map.atlas aside button{font-size:14px;color:#26433b;padding:8px 11px;line-height:1.45;font-weight:550;margin:0 4px 6px 0}
+#map.atlas aside .pairChoice{border:1px solid #d9e1dd;border-radius:30px}
+.pairChoice:before{display:inline-block;content:'';width:10px;height:10px;border-radius:50%;background:var(--a);box-shadow:6px 0 var(--b);margin-right:12px}
+#map.atlas aside .pairChoice[aria-pressed=true]{background:#e8f1ed;border-color:#789f91}
+#map.atlas aside .openFood{background:#17574c;color:white}
+.atlas aside article{padding:0 0 12px;border:0;font-size:14px}
+.atlas aside article h3{display:none}
+@media(max-width:780px){
+ #map.atlas{grid-template-columns:1fr;--chart:clamp(335px,103vw,440px)}
+ #map.atlas .lens{height:31px;width:31px;font-size:14px}
+ .atlas aside{max-height:none;scroll-margin:14px}
+ .atlas .sky p{font-size:12px}
+}

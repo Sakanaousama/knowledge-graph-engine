@@ -14,45 +14,49 @@
 #choices button{font-size:14px}
 #choices .tag{color:#fff}
 @media(max-width:580px){#map.network{height:480px}#map:not(.network){height:360px}}
-</style><main><header><b>Signal Buddio　/　探索 0.4</b><input id="query" type="search" placeholder="搜尋地區、餐廳、菜式或編號" aria-label="搜尋"></header>
+#map.food{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(280px,1fr);height:auto;gap:16px;align-items:start}
+#map.food .plot{display:block;position:relative;background:radial-gradient(#d2dfda 1px,transparent 1px) 0 0/17px 17px,#fcfdf9;border:1px solid #dae1db;border-radius:18px;overflow:hidden}
+.plot svg{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+#map.food .plot button{position:absolute;border-radius:32px;background:#21665b;font-size:14px;line-height:1.2;padding:4px 9px;box-shadow:0 2px 4px #132f2812}
+#map.food .plot button[data-kind=region]{background:#46558c}
+#map.food .plot button[data-kind=item]{color:#1b413d;background:white;border:1px solid #91bdb5}
+#map.food .plot button[aria-pressed=true]{outline:3px solid #ce8735;outline-offset:2px}
+.plot .muted{opacity:.28}
+.plot label{position:absolute;top:10px;text-align:center;font-size:12px;color:#4f6862}
+#map.food aside{position:sticky;top:12px;border:1px solid #dadfd7;background:white;border-radius:18px;padding:16px;max-height:78vh;overflow:auto;overflow-wrap:anywhere}
+#map.food aside button{color:#22544c;font-size:14px;text-align:left;display:block;width:100%;background:#eff5f1;margin:6px 0;padding:9px}
+#map.food aside article{border:0;padding:8px 0}
+#map.food aside h3{font-size:19px}
+@media(max-width:780px){#map.food{grid-template-columns:minmax(0,1fr)}#map.food aside{position:static;max-height:none}#map.food .plot button{font-size:12px;padding:3px}}
+/*REGION_STYLE*/
+</style><main><header><b>Signal Buddio　/　探索 0.6</b><input id="query" type="search" placeholder="搜尋地區、餐廳、菜式或編號" aria-label="搜尋"></header>
 <nav id="path"></nav><h1 id="title"></h1><small id="stats"></small><section id="map"></section><div id="choices" class="line"></div><section id="list"></section>
-<footer><small>同一項目可以同時屬於地區同主題，兩邊數量唔可以相加。合集拆開後逐項計，未拆細嘅合集只計一項。地址同餐牌可能更改，出發前請再核對。</small></footer></main>
+<footer><small>同一項目可以屬於多個主題，總數按項目去重。合集拆開後逐項計，未拆細嘅合集只計一項。地址同餐牌可能更改，出發前請再核對。</small></footer></main>
 <script>
 const {items,src}=/*DATA*/;
 const el=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const colors=['#18594f','#93502d','#405484','#69643b','#784867','#27657c','#715746','#385a35','#805656','#425f68','#5f5480','#824133'];
-let region='',topic='';
+
+let region=/*START_REGION*/,topic='';
 function go(r='',t=''){region=r;topic=t;el('query').value='';render();scrollTo(0,0)}
 function button(parent,label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;parent.append(b);return b}
-function tree(box,groups,w,h){
- if(groups.length===1){
-   let {name,n,color}=groups[0],b=button(box,name,()=>region?go(region,name):go(name));
-   b.style.background=color;b.insertAdjacentHTML('beforeend','<span>'+n+' 項</span>');return;
- }
- const sum=a=>a.reduce((s,x)=>s+x.n,0),total=sum(groups);
- let k=1;while(k<groups.length-1&&Math.abs(sum(groups.slice(0,k+1))-total/2)<Math.abs(sum(groups.slice(0,k))-total/2))k++;
- const horiz=w>=h;box.style.flexDirection=horiz?'row':'column';
- for(let part of [groups.slice(0,k),groups.slice(k)]){
-  let child=document.createElement('div'),p=sum(part)/total;child.style.flex=p+' 1 0';box.append(child);tree(child,part,horiz?w*p:w,horiz?h:h*p)
- }
-}
+/*REGION_GRAPH*/
 function card(x){
  let info=x.dish!==undefined?'<p>摘要菜式　'+esc(x.dish||'未列明')+'</p><p>另查資料　'+esc(x.extra||'未補充')+'</p><p>'+esc(x.address||'地址待核實')+'</p>'+
  (x.link?'<a target="_blank" rel="noopener" href="'+esc(x.link)+'">查閱地址及餐飲資料 ↗</a>':'')+
  (x.address&&x.id&&!x.name.includes('候選')?'　<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.name+' '+x.address)+'">地圖 ↗</a>':''):'';
- return '<article><small>'+esc(x.region+' / '+x.topic)+' · '+x.refs.length+' 個來源</small><h3>'+esc(x.name)+'</h3>'+info+(x.warning?'<em>'+esc(x.warning)+'</em>':'')+
+ return '<article><small>'+esc([x.region,...x.topics].join(' / '))+' · '+x.refs.length+' 個來源</small><h3>'+esc(x.name)+'</h3>'+info+(x.warning?'<em>'+esc(x.warning)+'</em>':'')+
  x.refs.map(id=>{let s=src[id];return '<details><summary>#'+id+' '+esc(s.label)+'</summary><p>'+esc(s.summary)+'</p><a target="_blank" rel="noopener" href="'+esc(s.driveUrl)+'">Drive 摘要 ↗</a>　'+(/^https?:/.test(s.sourceUrl)?'<a target="_blank" rel="noopener" href="'+esc(s.sourceUrl)+'">原帖 ↗</a>':'')+'<details><summary>完整筆記</summary><pre>'+esc(s.note)+'</pre></details></details>'}).join('')+'</article>'
 }
 function clusterHome(){
  const box=el('map'),choices=el('choices');
  box.className='network';
  const palette={topic:'#156455',region:'#46558c'};
- const groups=['topic','region'].flatMap(field=>Array.from(new Set(items.map(x=>x[field])),name=>{
-   const members=items.filter(x=>x[field]===name);
+ const groups=['topic','region'].flatMap(field=>Array.from(new Set(items.flatMap(x=>field==='topic'?x.topics:[x.region])),name=>{
+   const members=items.filter(x=>field==='topic'?x.topics.includes(name):x.region===name);
    return {name,field,members,n:members.length,open:()=>field==='topic'?go('',name):go(name)};
  })).sort((a,b)=>b.n-a.n);
  const hubs=groups.filter(g=>g.name!=='地區待核實'&&g.n>=Math.max(2,items.length*.05)).slice(0,10);
- const overlap=(a,b)=>a.field===b.field?0:a.members.filter(x=>x[b.field]===b.name).length;
+ const overlap=(a,b)=>a.field===b.field?0:a.members.filter(x=>b.members.includes(x)).length;
  const w=box.clientWidth,h=box.clientHeight;
  // Place larger hubs first. Minimize free space between related circles.
  let scale=Math.min(1.2,Math.sqrt(w*h/320000));
@@ -98,12 +102,27 @@ function clusterHome(){
    b.style.borderLeft='4px solid '+palette[g.field];
  }
 }
+/*FOOD_GRAPH*/
 function render(){
- const q=el('query').value.trim().toLowerCase(), subset=items.filter(x=>q?[x.id,x.dish,x.address,x.extra,...x.refs,...(x.dish===undefined?x.refs.map(i=>src[i].summary):[])].join(' ').toLowerCase().includes(q):(!region||region===x.region)&&(!topic||topic===x.topic));
+ el('map').disconnectLayout?.();
+ delete el('map').disconnectLayout;
+ const q=el('query').value.trim().toLowerCase(), subset=items.filter(x=>q?[x.id,...x.topics,x.dish,x.address,x.extra,...x.refs,...(x.dish===undefined?x.refs.map(i=>src[i].summary):[])].join(' ').toLowerCase().includes(q):(!region||region===x.region)&&(!topic||x.topics.includes(topic)));
  for(let id of ['path','choices','map','list'])el(id).replaceChildren();
  el('map').className='';
  if(region||topic||q)button(el('path'),'全部群組',()=>go());
+ if(topic==='美食'){
+   const food=items.filter(x=>x.topics.includes('美食')&&(!region||x.region===region)&&
+     [x.name,x.region,x.dish,x.extra,x.address,...x.refs,...x.facets.map(f=>f.label)].join(' ').toLowerCase().includes(q));
+   if(food.length)foodGraph(food);
+   else{
+     el('title').textContent=(region||'全部地區')+' · 美食';
+     el('stats').textContent='搵唔到相符嘅項目。';
+     button(el('path'),'清除搜尋',()=>go(region,topic));
+   }
+   return
+ }
  if(region&&!q)button(el('path'),'› '+region,()=>go(region));
+ if(region&&!q){regionGraph(items.filter(x=>x.region===region),topic);return}
  if(topic&&!q)button(el('path'),'› '+topic,()=>go(region,topic));
  el('title').textContent=q?'搜尋結果':topic||region||'由興趣出發';
  el('stats').textContent=subset.length+' 個項目 · '+new Set(subset.flatMap(x=>x.refs)).size+' 份來源';
@@ -115,12 +134,9 @@ function render(){
    const rs=[...new Set(subset.map(x=>x.region))].map(r=>[r,subset.filter(x=>x.region===r).length]).sort((a,b)=>b[1]-a[1]);
    for(const [r,n] of rs)button(el('choices'),r+' '+n,()=>go(r,topic));
  }
- if(q||topic){el('list').innerHTML=subset.map(card).join('');return}
- let field=region?'topic':'region',groups=[...new Set(subset.map(x=>x[field]))].map(name=>({name,n:subset.filter(x=>x[field]===name).length})).sort((a,b)=>b.n-a.n);
- groups.forEach((g,i)=>{g.color=colors[i%colors.length];button(el('choices'),g.name+' '+Math.round(g.n/subset.length*100)+'%',()=>region?go(region,g.name):go(g.name))});
- tree(el('map'),groups,el('choices').clientWidth,innerWidth<=580?680:400)
+ el('list').innerHTML=subset.map(card).join('');
 }
 let resizeTimer;
-window.onresize=()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(!el('query').value&&!topic)render()},120)};
+window.onresize=()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(!el('query').value&&!topic&&!region)render()},120)};
 el('query').oninput=render;render();
 </script></html>
