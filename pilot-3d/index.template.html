@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>日本旅行知識圖譜 · 01 節點與連線</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6ef;color:#183f37;font:16px/1.55 system-ui,"Microsoft JhengHei",sans-serif}
+main{max-width:1280px;margin:auto;padding:20px 4vw 40px}
+header,.row,nav,.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.head,.row{justify-content:space-between}
+header{border-bottom:1px solid #cfdad1;padding:0 0 16px}
+header b{font-size:18px;letter-spacing:.5px}
+mark{background:#e3ede7;color:#155c4d;font-size:13px;border-radius:50px;padding:5px 12px}
+.head{margin:20px 0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:1px;line-height:1.35}
+h2{font-size:20px}
+p{color:#44655e}
+small,#status{color:#55726a;font-size:14px}
+button{font:inherit;border:1px solid #437b70;background:transparent;color:#155346;padding:7px 16px;border-radius:40px;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#175f51;color:white}
+button:focus-visible,summary:focus-visible{outline:3px solid #ce7526;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,29%);gap:17px}
+figure,aside,.tutorial{margin:0;border-radius:22px;background:#fffefb;border:1px solid #cedbd4}
+figure{min-width:0;overflow:hidden;display:grid;grid-template-rows:1fr auto;background:radial-gradient(#cbdcd185 1px,transparent 1.2px) 0 0/23px 23px,radial-gradient(ellipse at 50% 40%,#ffffff,#ecf2ec)}
+#stage{position:relative;min-height:clamp(390px,54vh,610px)}
+canvas,#stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+figcaption{font-size:13px;padding:10px 18px;color:#46695e;display:flex;gap:9px;align-items:center;background:#ffffff85}
+figcaption:before{content:'';width:8px;height:8px;border-radius:50%;background:#1a7866}
+aside{padding:21px;display:flex;flex-direction:column;gap:14px}
+aside .row{padding:5px 0;font-size:15px}
+.row span{display:flex;align-items:center;gap:9px}
+.row i{width:14px;height:14px;border-radius:50%;background:var(--tint);box-shadow:inset 2px 2px 3px #ffffff75}
+ul{margin:0;padding:0;list-style:none}
+#pairs{border-top:1px solid #e2e9e4;padding-top:12px}
+li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;font-size:14px}
+#sample{padding:14px;background:#f1f5ef;border-radius:13px;font-size:15px;margin-top:auto}
+#sample strong{display:block;margin-bottom:6px}
+details{cursor:pointer}
+.tutorial{margin-top:18px;padding:14px 20px;border-radius:16px}
+summary{font-weight:650;color:#165849}
+pre{font:13px/1.6 Consolas,monospace;background:#112d2a;color:#dbf4ea;padding:16px;overflow:auto;border-radius:12px;cursor:text}
+.tutorial p{margin:12px 0}
+@media(max-width:830px){
+ .grid{grid-template-columns:1fr}#stage{min-height:clamp(246px,69vw,470px)}main{padding:14px}
+ header b{font-size:16px}nav{gap:6px}button{padding:6px 11px;font-size:15px}.head{margin:12px 0}aside{gap:8px}
+}
+</style>
+</head>
+<body><main>
+<header><b>日本旅行知識圖譜</b><mark>01　節點與連線</mark></header>
+<div class="head"><div><h1 id="title"></h1><p id="status" aria-live="polite"></p></div>
+<nav aria-label="切換範例"><button data-scene="home">全覽</button><button data-scene="tokyo">東京</button><button data-scene="osaka">大阪美食</button></nav></div>
+<div class="grid"><figure>
+<div id="stage" role="img" aria-labelledby="title" aria-describedby="status legend pairs"><canvas aria-hidden="true"></canvas></div>
+<figcaption id="mode"></figcaption>
+</figure>
+<aside><h2>點樣讀圖</h2><p id="hint"></p><div id="legend"></div><div id="pairs"></div><div id="sample"></div></aside></div>
+<details class="tutorial"><summary>第一步嘅程式碼同原理</summary>
+<p>每粒球代表一個節點。每條線用 source 同 target 指向兩個節點。群組之間嘅 weight 係共用項目數。</p>
+<pre id="example"></pre>
+<p>d3-force-3d 計算每個節點嘅 x、y、z 座標。Three.js 用呢啲座標擺低球體，然後喺兩個球心之間畫一條幼管。Scene 係場景，Camera 決定視野，Renderer 將場景畫出嚟。</p>
+<pre id="program"></pre>
+<p>試切換三個範例，對照球體同連線數量。今步嘅鏡頭固定，節點名稱喺右邊嘅關係清單。下一步先加圖上標籤。</p></details>
+<details class="tutorial"><summary>開源程式庫授權</summary><pre id="licenses"></pre></details>
+</main>
+<script>/*APP*/</script></body></html>

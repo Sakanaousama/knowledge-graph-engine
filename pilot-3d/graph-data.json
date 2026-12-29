@@ -1,0 +1,333 @@
+{
+  "home": {
+    "nodes": [
+      {
+        "id": "topic:美食",
+        "label": "美食",
+        "kind": "topic",
+        "count": 38
+      },
+      {
+        "id": "region:東京",
+        "label": "東京",
+        "kind": "region",
+        "count": 15
+      },
+      {
+        "id": "region:京都",
+        "label": "京都",
+        "kind": "region",
+        "count": 13
+      },
+      {
+        "id": "topic:文化",
+        "label": "文化",
+        "kind": "topic",
+        "count": 11
+      },
+      {
+        "id": "region:大阪",
+        "label": "大阪",
+        "kind": "region",
+        "count": 11
+      },
+      {
+        "id": "topic:購物",
+        "label": "購物",
+        "kind": "topic",
+        "count": 10
+      },
+      {
+        "id": "topic:觀賞",
+        "label": "觀賞",
+        "kind": "topic",
+        "count": 10
+      },
+      {
+        "id": "region:全國與跨區",
+        "label": "全國與跨區",
+        "kind": "region",
+        "count": 7
+      },
+      {
+        "id": "topic:體驗",
+        "label": "體驗",
+        "kind": "topic",
+        "count": 6
+      },
+      {
+        "id": "topic:住宿",
+        "label": "住宿",
+        "kind": "topic",
+        "count": 5
+      }
+    ],
+    "links": [
+      {
+        "source": "region:東京",
+        "target": "topic:美食",
+        "weight": 10
+      },
+      {
+        "source": "region:大阪",
+        "target": "topic:美食",
+        "weight": 7
+      },
+      {
+        "source": "region:全國與跨區",
+        "target": "topic:美食",
+        "weight": 3
+      },
+      {
+        "source": "region:京都",
+        "target": "topic:美食",
+        "weight": 13
+      },
+      {
+        "source": "region:東京",
+        "target": "topic:文化",
+        "weight": 7
+      },
+      {
+        "source": "region:大阪",
+        "target": "topic:文化",
+        "weight": 1
+      },
+      {
+        "source": "region:東京",
+        "target": "topic:購物",
+        "weight": 2
+      },
+      {
+        "source": "region:大阪",
+        "target": "topic:購物",
+        "weight": 1
+      },
+      {
+        "source": "region:全國與跨區",
+        "target": "topic:購物",
+        "weight": 2
+      },
+      {
+        "source": "region:東京",
+        "target": "topic:觀賞",
+        "weight": 3
+      },
+      {
+        "source": "region:全國與跨區",
+        "target": "topic:觀賞",
+        "weight": 1
+      },
+      {
+        "source": "region:大阪",
+        "target": "topic:住宿",
+        "weight": 3
+      },
+      {
+        "source": "region:全國與跨區",
+        "target": "topic:住宿",
+        "weight": 1
+      },
+      {
+        "source": "region:大阪",
+        "target": "topic:體驗",
+        "weight": 3
+      }
+    ]
+  },
+  "tokyo": {
+    "nodes": [
+      {
+        "id": "topic:美食",
+        "label": "美食",
+        "kind": "topic",
+        "count": 10
+      },
+      {
+        "id": "topic:文化",
+        "label": "文化",
+        "kind": "topic",
+        "count": 7
+      },
+      {
+        "id": "topic:購物",
+        "label": "購物",
+        "kind": "topic",
+        "count": 2
+      },
+      {
+        "id": "topic:觀賞",
+        "label": "觀賞",
+        "kind": "topic",
+        "count": 3
+      }
+    ],
+    "links": [
+      {
+        "source": "topic:美食",
+        "target": "topic:文化",
+        "weight": 2
+      },
+      {
+        "source": "topic:美食",
+        "target": "topic:觀賞",
+        "weight": 1
+      },
+      {
+        "source": "topic:文化",
+        "target": "topic:購物",
+        "weight": 2
+      },
+      {
+        "source": "topic:文化",
+        "target": "topic:觀賞",
+        "weight": 2
+      }
+    ]
+  },
+  "osaka": {
+    "nodes": [
+      {
+        "id": "item:柏原市たかさ園摘葡萄",
+        "label": "柏原市たかさ園摘葡萄",
+        "kind": "item",
+        "count": 1
+      },
+      {
+        "id": "dish:放題",
+        "label": "放題",
+        "kind": "dish",
+        "count": 2
+      },
+      {
+        "id": "dish:水果",
+        "label": "水果",
+        "kind": "dish",
+        "count": 2
+      },
+      {
+        "id": "item:梅田ニクサカナ燒肉海鮮放題",
+        "label": "梅田ニクサカナ燒肉海鮮放題",
+        "kind": "item",
+        "count": 1
+      },
+      {
+        "id": "dish:燒肉",
+        "label": "燒肉",
+        "kind": "dish",
+        "count": 2
+      },
+      {
+        "id": "dish:海鮮",
+        "label": "海鮮",
+        "kind": "dish",
+        "count": 1
+      },
+      {
+        "id": "item:CR3° 炸三文治",
+        "label": "CR3° 炸三文治",
+        "kind": "item",
+        "count": 1
+      },
+      {
+        "id": "dish:甜品・咖啡",
+        "label": "甜品・咖啡",
+        "kind": "dish",
+        "count": 1
+      },
+      {
+        "id": "dish:三文治",
+        "label": "三文治",
+        "kind": "dish",
+        "count": 1
+      },
+      {
+        "id": "item:叙々苑ルクア大阪店",
+        "label": "叙々苑ルクア大阪店",
+        "kind": "item",
+        "count": 1
+      },
+      {
+        "id": "item:らぁめん涼虎醬油拉麵",
+        "label": "らぁめん涼虎醬油拉麵",
+        "kind": "item",
+        "count": 1
+      },
+      {
+        "id": "dish:拉麵",
+        "label": "拉麵",
+        "kind": "dish",
+        "count": 2
+      },
+      {
+        "id": "item:剛田商店三色草莓",
+        "label": "剛田商店三色草莓",
+        "kind": "item",
+        "count": 1
+      },
+      {
+        "id": "item:十三ら～めん担担豚骨拉麵",
+        "label": "十三ら～めん担担豚骨拉麵",
+        "kind": "item",
+        "count": 1
+      }
+    ],
+    "links": [
+      {
+        "source": "dish:放題",
+        "target": "item:柏原市たかさ園摘葡萄",
+        "weight": 1
+      },
+      {
+        "source": "dish:水果",
+        "target": "item:柏原市たかさ園摘葡萄",
+        "weight": 1
+      },
+      {
+        "source": "dish:燒肉",
+        "target": "item:梅田ニクサカナ燒肉海鮮放題",
+        "weight": 1
+      },
+      {
+        "source": "dish:海鮮",
+        "target": "item:梅田ニクサカナ燒肉海鮮放題",
+        "weight": 1
+      },
+      {
+        "source": "dish:放題",
+        "target": "item:梅田ニクサカナ燒肉海鮮放題",
+        "weight": 1
+      },
+      {
+        "source": "dish:甜品・咖啡",
+        "target": "item:CR3° 炸三文治",
+        "weight": 1
+      },
+      {
+        "source": "dish:三文治",
+        "target": "item:CR3° 炸三文治",
+        "weight": 1
+      },
+      {
+        "source": "dish:燒肉",
+        "target": "item:叙々苑ルクア大阪店",
+        "weight": 1
+      },
+      {
+        "source": "dish:拉麵",
+        "target": "item:らぁめん涼虎醬油拉麵",
+        "weight": 1
+      },
+      {
+        "source": "dish:水果",
+        "target": "item:剛田商店三色草莓",
+        "weight": 1
+      },
+      {
+        "source": "dish:拉麵",
+        "target": "item:十三ら～めん担担豚骨拉麵",
+        "weight": 1
+      }
+    ]
+  }
+}
