@@ -1,4 +1,4 @@
-import {items,src} from 'public-data';
+import {items,src} from './public-data.json';
 export {src};
 
 const keys={

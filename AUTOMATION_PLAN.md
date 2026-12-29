@@ -56,7 +56,7 @@
 
 ## 3D 開發版
 
-1. 喺開發分支執行 `node pilot-3d/build.mjs` 同 `node pilot-3d/build-explorer.mjs`。開發版從 `docs/index.html` 讀取已審核公開快照，驗證項目同摘要編號，將程式、資料同授權寫入本機 `dist/3d-explorer/index.html`。開發版唔會覆寫首頁。
+1. 喺開發分支執行 `node pilot-3d/build.mjs` 同 `node pilot-3d/build-explorer.mjs`。開發版同公開版都從 `pilot-3d/public-data.json` 讀取已審核公開資料。預設輸出到 `dist/3d-explorer/index.html`。準備發佈時執行 `node pilot-3d/build-explorer.mjs --pages` 生成 `docs/index.html`，核對全部群組同項目首頁連結，合併到 main 後檢查公開網址。
 2. 先按地區、主題、菜式同搜尋篩選，按項目求交集。同一項可以屬於多個主題。共用來源嘅合集只用每項本身嘅欄位搜尋，避免一間店嘅菜式套用到全篇。觀賞連接地區同項目，美食連接地區同菜式，揀地區後改為菜式連項目。
 3. 同一組資料可以用雙層圓環或力導向星系顯示。畫面較窄時外圈分頁，只顯示本頁有關嘅內圈節點。拖動更新顯示座標，保留原有關係、權重同來源。未支援 WebGL 2 時用平面顯示。
 4. 喺 Codex runtime 執行 `node pilot-3d/check.cjs` 同 `node pilot-3d/check-explorer.cjs`。核對首頁、觀賞 7 區 10 項、美食 6 區 18 類 33 條連線、東京交集、大阪美食、京都地址提示、跨區搜尋、分頁、觸控、鍵盤同重設。合併前再審核公開資料。GitHub Pages 繼續由 main 嘅 docs 發佈。

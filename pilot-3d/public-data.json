@@ -1,0 +1,1369 @@
+{
+  "items": [
+    {
+      "region": "東京",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "新宿西口美食樓層",
+      "address": "東京都新宿区西新宿1-9-1（待確認）",
+      "refs": [
+        "P01"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "拉麵"
+        },
+        {
+          "label": "燒肉"
+        }
+      ]
+    },
+    {
+      "region": "東京",
+      "topic": "美食",
+      "topics": [
+        "美食",
+        "文化"
+      ],
+      "name": "蒲田羽根餃子與月島文字燒",
+      "refs": [
+        "P02"
+      ],
+      "connections": [
+        {
+          "topic": "文化",
+          "reason": "月島文字燒老街嘅飲食文化"
+        }
+      ],
+      "facets": [
+        {
+          "label": "文字燒"
+        },
+        {
+          "label": "餃子"
+        }
+      ]
+    },
+    {
+      "region": "東京",
+      "topic": "購物",
+      "topics": [
+        "購物",
+        "文化"
+      ],
+      "name": "神保町古書與高圓寺古著",
+      "refs": [
+        "P02"
+      ],
+      "connections": [
+        {
+          "topic": "文化",
+          "reason": "古書街同二手書文化"
+        }
+      ]
+    },
+    {
+      "region": "東京",
+      "topic": "文化",
+      "topics": [
+        "文化"
+      ],
+      "name": "谷中、根津、千駄木老街",
+      "refs": [
+        "P02"
+      ],
+      "connections": []
+    },
+    {
+      "region": "東京",
+      "topic": "文化",
+      "topics": [
+        "文化",
+        "觀賞"
+      ],
+      "name": "根津美術館與東京慢旅行",
+      "refs": [
+        "P06"
+      ],
+      "connections": [
+        {
+          "topic": "觀賞",
+          "reason": "展覽同建築都係參觀重點"
+        }
+      ]
+    },
+    {
+      "region": "東京",
+      "topic": "觀賞",
+      "topics": [
+        "觀賞",
+        "文化"
+      ],
+      "name": "淺草雷門至地下街散步",
+      "refs": [
+        "P15"
+      ],
+      "connections": [
+        {
+          "topic": "文化",
+          "reason": "街景或地標承載地方歷史同文化"
+        }
+      ]
+    },
+    {
+      "region": "東京",
+      "topic": "美食",
+      "topics": [
+        "美食",
+        "觀賞"
+      ],
+      "name": "WILLER 夜景餐廳巴士",
+      "address": "丸之內大廈附近（以預訂安排為準）",
+      "refs": [
+        "P17"
+      ],
+      "connections": [
+        {
+          "topic": "觀賞",
+          "reason": "沿途觀景亦係用餐體驗一部分"
+        }
+      ],
+      "facets": [
+        {
+          "label": "特色餐飲"
+        }
+      ]
+    },
+    {
+      "region": "東京",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "白金和牛燒肉",
+      "address": "東京都港区白金2-2-2",
+      "refs": [
+        "P25"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "燒肉"
+        },
+        {
+          "label": "牛扒"
+        }
+      ]
+    },
+    {
+      "region": "東京",
+      "topic": "文化",
+      "topics": [
+        "文化",
+        "購物"
+      ],
+      "name": "駒形萬代總部",
+      "refs": [
+        "P26"
+      ],
+      "connections": [
+        {
+          "topic": "購物",
+          "reason": "參觀玩具品牌總部同附近購物路線"
+        }
+      ]
+    },
+    {
+      "region": "東京",
+      "topic": "美食",
+      "topics": [
+        "美食",
+        "文化"
+      ],
+      "name": "新橋雞繁總本店",
+      "address": "東京都港区新橋2-9-17 竹本ビル1F",
+      "refs": [
+        "P30"
+      ],
+      "connections": [
+        {
+          "topic": "文化",
+          "reason": "昭和時期開業嘅燒鳥老店"
+        }
+      ],
+      "facets": [
+        {
+          "label": "燒鳥"
+        }
+      ]
+    },
+    {
+      "region": "東京",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "池袋魚定食（店名未明）",
+      "refs": [
+        "P32"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "海鮮"
+        }
+      ]
+    },
+    {
+      "region": "東京",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "新宿厚切牛舌午餐",
+      "address": "東京都新宿区西新宿8-14-18 若菜ビル",
+      "refs": [
+        "P35"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "牛舌"
+        }
+      ]
+    },
+    {
+      "region": "大阪",
+      "topic": "住宿",
+      "topics": [
+        "住宿",
+        "體驗"
+      ],
+      "name": "阪神飯店房內溫泉",
+      "refs": [
+        "P03"
+      ],
+      "connections": [
+        {
+          "topic": "體驗",
+          "reason": "住宿期間可以體驗天然溫泉"
+        }
+      ]
+    },
+    {
+      "region": "大阪",
+      "topic": "體驗",
+      "topics": [
+        "體驗",
+        "美食"
+      ],
+      "name": "柏原市たかさ園摘葡萄",
+      "address": "大阪府柏原市安堂町405",
+      "refs": [
+        "P04"
+      ],
+      "connections": [
+        {
+          "topic": "美食",
+          "reason": "採摘同品嚐水果"
+        }
+      ],
+      "facets": [
+        {
+          "label": "放題"
+        },
+        {
+          "label": "水果"
+        }
+      ]
+    },
+    {
+      "region": "大阪",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "梅田ニクサカナ燒肉海鮮放題",
+      "refs": [
+        "P05"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "燒肉"
+        },
+        {
+          "label": "海鮮"
+        },
+        {
+          "label": "放題"
+        }
+      ]
+    },
+    {
+      "region": "大阪",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "CR3° 炸三文治",
+      "address": "大阪市西成区萩ノ茶屋3-8-24",
+      "refs": [
+        "P24"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "甜品・咖啡"
+        },
+        {
+          "label": "三文治"
+        }
+      ]
+    },
+    {
+      "region": "大阪",
+      "topic": "住宿",
+      "topics": [
+        "住宿"
+      ],
+      "name": "大阪雷本飯店",
+      "refs": [
+        "P33"
+      ],
+      "connections": []
+    },
+    {
+      "region": "大阪",
+      "topic": "住宿",
+      "topics": [
+        "住宿"
+      ],
+      "name": "艾思利德酒店難波大國町",
+      "refs": [
+        "P34"
+      ],
+      "connections": []
+    },
+    {
+      "region": "大阪",
+      "topic": "文化",
+      "topics": [
+        "文化",
+        "體驗"
+      ],
+      "name": "勝尾寺達摩集印",
+      "refs": [
+        "P39"
+      ],
+      "connections": [
+        {
+          "topic": "體驗",
+          "reason": "寺院參觀同集印活動"
+        }
+      ]
+    },
+    {
+      "region": "大阪",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "叙々苑ルクア大阪店",
+      "address": "大阪市北区梅田3-1-3 LUCUA 10F",
+      "refs": [
+        "P43"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "燒肉"
+        }
+      ]
+    },
+    {
+      "region": "大阪",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "らぁめん涼虎醬油拉麵",
+      "address": "大阪市旭区大宮1-17-13",
+      "refs": [
+        "P46"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "拉麵"
+        }
+      ]
+    },
+    {
+      "region": "大阪",
+      "topic": "購物",
+      "topics": [
+        "購物",
+        "美食"
+      ],
+      "name": "剛田商店三色草莓",
+      "address": "大阪市北区天神橋3-7-26",
+      "refs": [
+        "P47"
+      ],
+      "connections": [
+        {
+          "topic": "美食",
+          "reason": "以購買當地食品為主題"
+        }
+      ],
+      "facets": [
+        {
+          "label": "水果"
+        }
+      ]
+    },
+    {
+      "region": "大阪",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "十三ら～めん担担豚骨拉麵",
+      "refs": [
+        "P49"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "拉麵"
+        }
+      ]
+    },
+    {
+      "region": "全國與跨區",
+      "topic": "觀賞",
+      "topics": [
+        "觀賞"
+      ],
+      "name": "日本花火大會",
+      "refs": [
+        "P07"
+      ],
+      "connections": []
+    },
+    {
+      "region": "北海道・東北",
+      "topic": "交通",
+      "topics": [
+        "交通"
+      ],
+      "name": "雪地防滑鞋底",
+      "refs": [
+        "P08"
+      ],
+      "connections": []
+    },
+    {
+      "region": "全國與跨區",
+      "topic": "購物",
+      "topics": [
+        "購物",
+        "美食"
+      ],
+      "name": "明太子豉油",
+      "refs": [
+        "P09"
+      ],
+      "connections": [
+        {
+          "topic": "美食",
+          "reason": "以購買當地食品為主題"
+        }
+      ],
+      "facets": [
+        {
+          "label": "調味料"
+        }
+      ]
+    },
+    {
+      "region": "全國與跨區",
+      "topic": "交通",
+      "topics": [
+        "交通"
+      ],
+      "name": "平遊日本交通貼士",
+      "refs": [
+        "P10"
+      ],
+      "connections": []
+    },
+    {
+      "region": "富士山周邊",
+      "topic": "體驗",
+      "topics": [
+        "體驗",
+        "購物"
+      ],
+      "name": "富士急樂園木葉隱村",
+      "refs": [
+        "P11"
+      ],
+      "connections": [
+        {
+          "topic": "購物",
+          "reason": "主題樂園內嘅動漫商品"
+        }
+      ]
+    },
+    {
+      "region": "全國與跨區",
+      "topic": "購物",
+      "topics": [
+        "購物"
+      ],
+      "name": "PotatoShip 日本寄加拿大",
+      "refs": [
+        "P12",
+        "P18"
+      ],
+      "connections": []
+    },
+    {
+      "region": "網購與用品",
+      "topic": "購物",
+      "topics": [
+        "購物"
+      ],
+      "name": "ReFa 心形摺梳",
+      "refs": [
+        "P13"
+      ],
+      "connections": []
+    },
+    {
+      "region": "網購與用品",
+      "topic": "購物",
+      "topics": [
+        "購物"
+      ],
+      "name": "養髮產品（品牌未明）",
+      "refs": [
+        "P14"
+      ],
+      "connections": []
+    },
+    {
+      "region": "網購與用品",
+      "topic": "購物",
+      "topics": [
+        "購物"
+      ],
+      "name": "せんねん灸 太陽",
+      "refs": [
+        "P16"
+      ],
+      "connections": []
+    },
+    {
+      "region": "全國與跨區",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "しゃぶ葉松葉蟹放題",
+      "refs": [
+        "P19"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "蟹料理"
+        },
+        {
+          "label": "甜品・咖啡"
+        },
+        {
+          "label": "放題"
+        }
+      ]
+    },
+    {
+      "region": "地區待核實",
+      "topic": "文化",
+      "topics": [
+        "文化"
+      ],
+      "name": "寺廟內部（原帖無法讀取）",
+      "refs": [
+        "P20"
+      ],
+      "connections": []
+    },
+    {
+      "region": "全國與跨區",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "かにざんまい蟹與壽司放題",
+      "refs": [
+        "P21"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "蟹料理"
+        },
+        {
+          "label": "海鮮"
+        },
+        {
+          "label": "放題"
+        }
+      ]
+    },
+    {
+      "region": "地區待核實",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "預約制蟹飯盒",
+      "refs": [
+        "P23"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "蟹料理"
+        }
+      ]
+    },
+    {
+      "region": "地區待核實",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "車站限定厚切牛舌便當",
+      "refs": [
+        "P27"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "牛舌"
+        }
+      ]
+    },
+    {
+      "region": "關東近郊",
+      "topic": "體驗",
+      "topics": [
+        "體驗",
+        "交通"
+      ],
+      "name": "群馬吾妻峽鐵道單車",
+      "refs": [
+        "P28"
+      ],
+      "connections": [
+        {
+          "topic": "交通",
+          "reason": "由鐵道路線改建成體驗項目"
+        }
+      ]
+    },
+    {
+      "region": "中國・四國",
+      "topic": "觀賞",
+      "topics": [
+        "觀賞",
+        "文化"
+      ],
+      "name": "岡山倉敷美觀散步",
+      "refs": [
+        "P29"
+      ],
+      "connections": [
+        {
+          "topic": "文化",
+          "reason": "街景或地標承載地方歷史同文化"
+        }
+      ]
+    },
+    {
+      "region": "九州",
+      "topic": "體驗",
+      "topics": [
+        "體驗",
+        "交通"
+      ],
+      "name": "高千穗觀光列車",
+      "refs": [
+        "P31"
+      ],
+      "connections": [
+        {
+          "topic": "交通",
+          "reason": "由鐵道路線改建成體驗項目"
+        }
+      ]
+    },
+    {
+      "region": "網購與用品",
+      "topic": "購物",
+      "topics": [
+        "購物"
+      ],
+      "name": "蜂巢網枕頭",
+      "refs": [
+        "P36"
+      ],
+      "connections": []
+    },
+    {
+      "region": "全國與跨區",
+      "topic": "住宿",
+      "topics": [
+        "住宿"
+      ],
+      "name": "日本連鎖商務旅館比較",
+      "refs": [
+        "P37"
+      ],
+      "connections": []
+    },
+    {
+      "region": "關東近郊",
+      "topic": "觀賞",
+      "topics": [
+        "觀賞",
+        "交通"
+      ],
+      "name": "橫濱港未來夜景纜車",
+      "refs": [
+        "P38"
+      ],
+      "connections": [
+        {
+          "topic": "交通",
+          "reason": "搭纜車觀賞夜景"
+        }
+      ]
+    },
+    {
+      "region": "富士山周邊",
+      "topic": "住宿",
+      "topics": [
+        "住宿",
+        "觀賞"
+      ],
+      "name": "虹夕諾雅富士",
+      "refs": [
+        "P40"
+      ],
+      "connections": [
+        {
+          "topic": "觀賞",
+          "reason": "住宿本身提供觀景位置"
+        }
+      ]
+    },
+    {
+      "region": "地區待核實",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "帝王蟹腳放題",
+      "refs": [
+        "P41"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "蟹料理"
+        },
+        {
+          "label": "放題"
+        }
+      ]
+    },
+    {
+      "region": "地區待核實",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "食蟹表演體驗",
+      "refs": [
+        "P44"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "蟹料理"
+        }
+      ]
+    },
+    {
+      "region": "關西其他",
+      "topic": "觀賞",
+      "topics": [
+        "觀賞",
+        "文化"
+      ],
+      "name": "和歌山那智瀑布",
+      "refs": [
+        "P45"
+      ],
+      "connections": [
+        {
+          "topic": "文化",
+          "reason": "街景或地標承載地方歷史同文化"
+        }
+      ]
+    },
+    {
+      "region": "富士山周邊",
+      "topic": "觀賞",
+      "topics": [
+        "觀賞"
+      ],
+      "name": "富士山攝影（拍攝點未明）",
+      "refs": [
+        "P48"
+      ],
+      "connections": []
+    },
+    {
+      "region": "九州",
+      "topic": "美食",
+      "topics": [
+        "美食",
+        "觀賞"
+      ],
+      "name": "西鐵美食觀光列車",
+      "address": "西鉄福岡（天神）駅",
+      "refs": [
+        "P50"
+      ],
+      "connections": [
+        {
+          "topic": "觀賞",
+          "reason": "沿途觀景亦係用餐體驗一部分"
+        }
+      ],
+      "facets": [
+        {
+          "label": "特色餐飲"
+        }
+      ]
+    },
+    {
+      "region": "京都",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "糖太朗 TOTARO",
+      "dish": "甜品、抹茶",
+      "extra": "黑糖拿鐵",
+      "address": "京都市下京区塗師屋町六条通間之町西入101-2",
+      "link": "https://mahou-contents.mbs.jp/shops/a9710c8b-2438-4484-ba47-5cd440e655c9",
+      "warning": "摘要記錄原帖寫 101-22，外部資料為 101-2",
+      "refs": [
+        "P22"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "甜品・咖啡"
+        }
+      ]
+    },
+    {
+      "region": "京都",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "旬菜 よし田",
+      "dish": "",
+      "extra": "京料理",
+      "address": "京都市東山区祇園町北側281-1-1 祇園ファーストビル B1F",
+      "link": "https://gion-yoshida.jp/",
+      "refs": [
+        "P22"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "京料理"
+        }
+      ]
+    },
+    {
+      "region": "京都",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "和醸良麺 すがり",
+      "dish": "拉麵",
+      "extra": "",
+      "address": "京都市中京区観音堂町471-1",
+      "link": "https://tabelog.com/kyoto/A2601/A260201/26006820",
+      "refs": [
+        "P22"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "拉麵"
+        }
+      ]
+    },
+    {
+      "region": "京都",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "Panel Cafe 京都店",
+      "dish": "",
+      "extra": "班戟",
+      "address": "京都市東山区常盤町165 みかくビル1F",
+      "link": "https://kefg600.gorp.jp/",
+      "refs": [
+        "P22"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "甜品・咖啡"
+        }
+      ]
+    },
+    {
+      "region": "京都",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "ぎをん 小森",
+      "dish": "日式甜品",
+      "extra": "蕨餅芭菲",
+      "address": "京都市東山区新橋通大和大路東入元吉町61",
+      "link": "https://r.gnavi.co.jp/3e1bvkkg0000/map/",
+      "refs": [
+        "P22"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "甜品・咖啡"
+        }
+      ]
+    },
+    {
+      "region": "京都",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "こま井亭",
+      "dish": "",
+      "extra": "近江牛壽喜燒",
+      "address": "京都市中京区木屋町通三条上ル上大阪町532",
+      "link": "https://www.kyoto-yuka.com/shop/shop-20.php",
+      "refs": [
+        "P22"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "壽喜燒"
+        }
+      ]
+    },
+    {
+      "region": "京都",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "五木茶屋 伏見稲荷店",
+      "dish": "",
+      "extra": "五款京丼套餐",
+      "address": "京都市伏見区深草開土口町20",
+      "link": "https://www.itsukichaya.com/",
+      "refs": [
+        "P22"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "丼飯"
+        }
+      ]
+    },
+    {
+      "region": "京都",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "焼肉やまちゃん",
+      "dish": "燒肉",
+      "extra": "燒肉",
+      "address": "京都市中京区蛸屋町157-11",
+      "link": "https://www.tominokoji-yamagishi.com/shoplist/yakinikuyamachan/",
+      "refs": [
+        "P22"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "燒肉"
+        }
+      ]
+    },
+    {
+      "region": "京都",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "麺屋 練之助",
+      "dish": "拉麵",
+      "extra": "拉麵",
+      "address": "京都市上京区東竪町116-2",
+      "link": "https://tabelog.com/kyoto/A2601/A260501/26045576/",
+      "warning": "摘要指北區，食べログ列舊址北区紫野下柏野町56-32，已搬遷",
+      "refs": [
+        "P22"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "拉麵"
+        }
+      ]
+    },
+    {
+      "region": "京都",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "草喰なかひがし",
+      "dish": "",
+      "extra": "京料理",
+      "address": "京都市左京区浄土寺石橋町32-3",
+      "link": "https://soujiki-nakahigashi.jp/access/",
+      "refs": [
+        "P22"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "京料理"
+        }
+      ]
+    },
+    {
+      "region": "京都",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "鳥岩楼",
+      "dish": "家常菜",
+      "extra": "親子丼、雞肉水炊鍋",
+      "address": "京都市上京区五辻智恵光院西入ル五辻町75",
+      "link": "https://www.kyoto-navi.com/detail/10120703/",
+      "refs": [
+        "P22"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "丼飯"
+        }
+      ]
+    },
+    {
+      "region": "京都",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "Botanic Coffee Kyoto",
+      "dish": "咖啡",
+      "extra": "食客提及法式多士",
+      "address": "京都市左京区鹿ケ谷上宮ノ前町54-7 M House 1F",
+      "link": "https://tabelog.com/kyoto/A2601/A260301/26035307/",
+      "refs": [
+        "P22"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "甜品・咖啡"
+        }
+      ]
+    },
+    {
+      "region": "京都",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "西院焼肉 KINOE",
+      "dish": "燒肉",
+      "extra": "牛扒、ユッケ",
+      "address": "京都市右京区西院西三蔵町24-1 1F",
+      "link": "https://kinoe-yd.com/saiin/",
+      "refs": [
+        "P22"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "燒肉"
+        },
+        {
+          "label": "牛扒"
+        }
+      ]
+    },
+    {
+      "region": "東京",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "マグロマート（候選）",
+      "dish": "吞拿魚八道菜、拖羅、面頰肉",
+      "extra": "",
+      "address": "東京都中野区新井1-10-12 久栄第二ビル1F",
+      "link": "https://nakanocchi.com/shop/maguromart",
+      "warning": "留言推測，地址只屬候選店，未證實片中店舖",
+      "refs": [
+        "P42"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "海鮮"
+        }
+      ]
+    },
+    {
+      "region": "東京",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "いきなり！ステーキ",
+      "dish": "厚切炭燒牛扒",
+      "extra": "",
+      "address": "",
+      "link": "",
+      "warning": "分店未明",
+      "refs": [
+        "P42"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "牛扒"
+        }
+      ]
+    },
+    {
+      "region": "東京",
+      "topic": "美食",
+      "topics": [
+        "美食"
+      ],
+      "name": "牛たん炭焼 利久",
+      "dish": "鹽味牛舌定食、麥飯、綠茶雪糕",
+      "extra": "",
+      "address": "",
+      "link": "",
+      "warning": "分店未明",
+      "refs": [
+        "P42"
+      ],
+      "connections": [],
+      "facets": [
+        {
+          "label": "牛舌"
+        },
+        {
+          "label": "甜品・咖啡"
+        }
+      ]
+    }
+  ],
+  "src": {
+    "P01": {
+      "summary": "新宿站西口一帶嘅美食樓層，有拉麵、燒肉同烘焙店。地址有不同說法，請先確認。"
+    },
+    "P02": {
+      "summary": "東京街區散步路線，穿過月島文字燒老街、神保町古書街同谷根千老街。"
+    },
+    "P03": {
+      "summary": "大阪福島站附近嘅住宿選擇，特色係客房內可浸天然溫泉。"
+    },
+    "P04": {
+      "summary": "柏原市安堂町嘅葡萄園，可體驗採摘同品嚐葡萄。開放期視乎收成。"
+    },
+    "P05": {
+      "summary": "大阪梅田嘅放題餐廳，提供黑毛和牛、海鮮同壽司。"
+    },
+    "P06": {
+      "summary": "東京慢遊路線，包括根津美術館、墨田北齋美術館同明治神宮博物館，沿途睇展覽同建築。"
+    },
+    "P07": {
+      "summary": "日本各地花火大會嘅旅行靈感，實際舉行日期請查當年公告。"
+    },
+    "P08": {
+      "summary": "北海道冬季行李清單，留意雪地鞋底嘅防滑設計。"
+    },
+    "P09": {
+      "summary": "日本食品手信靈感，明太子豉油可以配飯。"
+    },
+    "P10": {
+      "summary": "日本旅行交通比較，包括普通列車、特急同夜船。"
+    },
+    "P11": {
+      "summary": "富士急樂園內嘅動漫主題區，有遊樂設施同主題商品。"
+    },
+    "P12": {
+      "summary": "日本網購轉運往加拿大，涉及代收同合箱服務。"
+    },
+    "P13": {
+      "summary": "旅行購物小物，ReFa Aira Heart 心形摺梳。"
+    },
+    "P14": {
+      "summary": "日本個人護理產品，品牌資料未能確認。"
+    },
+    "P15": {
+      "summary": "由雷門沿仲見世通行到淺草地下街，睇商店街保留下來嘅昭和時代裝潢。"
+    },
+    "P16": {
+      "summary": "日本藥妝購物項目，せんねん灸 太陽。"
+    },
+    "P17": {
+      "summary": "乘坐雙層開篷餐廳巴士，沿途享用和風晚餐同欣賞東京夜景。出發點以訂位資料為準。"
+    },
+    "P18": {
+      "summary": "日本至加拿大集運服務，運費同包裝安排請向服務商確認。"
+    },
+    "P19": {
+      "summary": "しゃぶ葉嘅季節限定松葉蟹放題，供應視乎分店同時期。"
+    },
+    "P20": {
+      "summary": "日本寺廟參觀線索，未能確認寺名同地點。"
+    },
+    "P21": {
+      "summary": "かにざんまい係主打蟹料理同壽司放題嘅連鎖餐廳。"
+    },
+    "P22": {
+      "summary": "京都美食選集，涵蓋祇園、伏見稻荷等地嘅甜品、拉麵、咖啡同京料理。"
+    },
+    "P23": {
+      "summary": "預約制蟹飯盒，店名同地點待確認。"
+    },
+    "P24": {
+      "summary": "大阪西成區嘅炸三文治，以熱脆麵包配凍忌廉同水果。"
+    },
+    "P25": {
+      "summary": "東京白金嘅和牛燒肉，特色有山形牛、炸牛排同鍋飯。"
+    },
+    "P26": {
+      "summary": "駒形萬代總部嘅玩具文化展覽，可以連同淺草同秋葉原嘅玩具店一齊探索。"
+    },
+    "P27": {
+      "summary": "車站限定厚切牛舌便當，車站同品牌未明。"
+    },
+    "P28": {
+      "summary": "群馬吾妻峽嘅鐵道單車，沿舊鐵路線體驗踩車。"
+    },
+    "P29": {
+      "summary": "岡山倉敷美觀地區保留江戶街景，可以沿運河散步，參觀神社同美術館。"
+    },
+    "P30": {
+      "summary": "新橋雞繁總本店於昭和初年開業，以炭燒雞串聞名。"
+    },
+    "P31": {
+      "summary": "沿高千穗舊鐵路路線乘坐觀光列車，途經鐵橋。"
+    },
+    "P32": {
+      "summary": "池袋魚定食線索，店名同地址待確認。"
+    },
+    "P33": {
+      "summary": "大阪心齋橋附近嘅酒店，有空間較寬敞嘅客房。"
+    },
+    "P34": {
+      "summary": "大阪難波大國町一帶嘅公寓式住宿，有廚房同洗衣設施。"
+    },
+    "P35": {
+      "summary": "西新宿嘅厚切牛舌午餐，配熱石同烤蔥。"
+    },
+    "P36": {
+      "summary": "蜂巢網狀枕頭，特點係回彈力高。"
+    },
+    "P37": {
+      "summary": "日本連鎖商務旅館比較，留意車站距離、房間設備同會員價格。"
+    },
+    "P38": {
+      "summary": "橫濱港未來都市纜車，沿途可以欣賞運河、摩天輪同海濱夜景。"
+    },
+    "P39": {
+      "summary": "大阪勝尾寺以達摩聞名，可以沿途收集印章製作明信片。"
+    },
+    "P40": {
+      "summary": "河口湖畔嘅露營度假村，部分客房可眺望富士山。"
+    },
+    "P41": {
+      "summary": "帝王蟹腳放題線索，店名同地點未明。"
+    },
+    "P42": {
+      "summary": "東京餐飲選集，包含炭燒牛扒、牛舌同吞拿魚料理。分店仍待確認。"
+    },
+    "P43": {
+      "summary": "大阪梅田 LUCUA 嘅叙々苑分店，提供燒肉午餐。"
+    },
+    "P44": {
+      "summary": "以表演形式享用蟹料理嘅線索，餐廳未確認。"
+    },
+    "P45": {
+      "summary": "和歌山那智瀑布，兼具自然景觀同飛瀧神社信仰文化。"
+    },
+    "P46": {
+      "summary": "大阪旭區拉麵店，主打醬油拉麵。"
+    },
+    "P47": {
+      "summary": "大阪天神橋筋商店街嘅青果店，可以搵到奈良草莓。"
+    },
+    "P48": {
+      "summary": "富士山觀景同攝影靈感，確實拍攝位置未明。"
+    },
+    "P49": {
+      "summary": "大阪十三嘅豚骨拉麵老店，店址有新舊版本，請先核對。"
+    },
+    "P50": {
+      "summary": "西鐵觀光餐車由福岡天神出發，沿途欣賞風景同品嚐九州食材。"
+    }
+  }
+}

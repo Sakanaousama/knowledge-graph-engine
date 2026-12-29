@@ -34,7 +34,7 @@ function go(params){
   else location.hash=hash;
 }
 function readRoute(){
-  const hash=location.hash.slice(1)||'sights';
+  const hash=location.hash.slice(1)||DEFAULT_VIEW;
   const p=Object.hasOwn(shortcuts,hash)?shortcuts[hash]:Object.fromEntries(new URLSearchParams(hash));
   const next={topic:p.topic||'',region:p.region||'',dish:p.dish||''};
   const target=shown?.nodes.find(n=>next[n.kind]===n.label&&scope[n.kind]!==n.label);

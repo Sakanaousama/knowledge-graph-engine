@@ -9,7 +9,7 @@ Build an offline knowledge graph from Signal Buddio records and local text, expl
 [Open the live travel graph](https://sakanaousama.github.io/knowledge-graph-engine/). GitHub Pages serves `docs/` from `main`. The projects homepage links to this fixed address.
 
 1. Branch from the latest `main` for development. Test changes locally on a feature branch.
-2. For a website release, include the reviewed public build in `docs/index.html` on that branch. The local viewers under `dist/` contain private notes and are unsafe to publish. Inspect the embedded data and URLs as well as the visible UI.
+2. For a website release, review `pilot-3d/public-data.json` and its links. From `pilot-3d/`, run `pnpm install --frozen-lockfile --ignore-scripts`, `pnpm run build`, `pnpm run check` and `pnpm run pages`. Inspect the generated `docs/index.html` on the feature branch. Keep `dist/` local because it also contains private viewers.
 3. Merge the approved changes into `main` and push. Confirm the Pages build and the live website before sharing. Changes outside `docs/` do not regenerate the public viewer.
 
 ## Local pilot viewers
