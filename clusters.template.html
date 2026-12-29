@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-HK"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Signal Buddio · 主題與地區</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#18372f;font:16px/1.65 system-ui,sans-serif}main{max-width:1120px;padding:22px;margin:auto}header,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;padding-bottom:18px;border-bottom:1px solid #c5cec5}b{letter-spacing:.04em}input,button{font:inherit;color:inherit;border:none;border-radius:8px;padding:8px 12px;background:white}input{max-width:100%;border:1px solid #bbc9c0}button,summary{cursor:pointer}button:hover{filter:brightness(.91)}nav{margin:20px 0}h1{font-size:clamp(26px,5vw,44px);margin:8px 0}h2,h3,p{margin:6px 0}small{color:#50655c}#map{display:flex;height:400px;margin:18px 0;gap:4px}#map div{display:flex;gap:4px;min-height:0;min-width:0}#map button{flex:1;min-width:0;min-height:0;overflow:hidden;padding:5px;line-height:1.3;color:white;font-weight:650;overflow-wrap:anywhere}#map span{display:block;font-size:14px;font-weight:400;margin-top:4px}#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:start;margin-top:16px}article{border:1px solid #dbe1da;border-radius:14px;background:white;padding:18px;overflow-wrap:anywhere}summary,a{color:#006656}details{margin-top:12px;border-top:1px solid #dde5df;padding-top:9px}pre{font:inherit;white-space:pre-wrap}em{display:block;color:#924310;font-style:normal;background:#fff2df;padding:8px}#map:empty{display:none}.line button{border:1px solid #d6ded7}footer{margin-top:30px} @media(max-width:580px){main{padding:14px}#map{height:680px}#map button{font-size:12px;line-height:1.12;padding:2px}#map span{font-size:11px}}
+#map.network{display:block;position:relative;height:clamp(410px,52vh,580px);background:radial-gradient(#d8ded5 1px,transparent 1px) 0 0/18px 18px;border:1px solid #dde3d8;border-radius:24px}
+#map.network svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#map.network button{position:absolute;display:grid;align-content:center;justify-items:center;border-radius:50%;padding:4px;line-height:1.24;box-shadow:inset 0 0 0 3px #ffffff26,0 4px 10px #18372f14;transition:opacity .15s}
+#map.network button:focus-visible{outline:3px solid #1f2832;outline-offset:3px}
+#map.network span{font-size:clamp(11px,1vw,14px)}
+#map.network .dim{opacity:.35}
+#path:empty{display:none}
+#hint{min-height:2em;color:#375b50}
+#choices{gap:7px}
+#choices button{font-size:14px}
+#choices .tag{color:#fff}
+@media(max-width:580px){#map.network{height:480px}#map:not(.network){height:360px}}
+</style><main><header><b>Signal Buddio　/　探索 0.4</b><input id="query" type="search" placeholder="搜尋地區、餐廳、菜式或編號" aria-label="搜尋"></header>
+<nav id="path"></nav><h1 id="title"></h1><small id="stats"></small><section id="map"></section><div id="choices" class="line"></div><section id="list"></section>
+<footer><small>同一項目可以同時屬於地區同主題，兩邊數量唔可以相加。合集拆開後逐項計，未拆細嘅合集只計一項。地址同餐牌可能更改，出發前請再核對。</small></footer></main>
+<script>
+const {items,src}=/*DATA*/;
+const el=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const colors=['#18594f','#93502d','#405484','#69643b','#784867','#27657c','#715746','#385a35','#805656','#425f68','#5f5480','#824133'];
+let region='',topic='';
+function go(r='',t=''){region=r;topic=t;el('query').value='';render();scrollTo(0,0)}
+function button(parent,label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;parent.append(b);return b}
+function tree(box,groups,w,h){
+ if(groups.length===1){
+   let {name,n,color}=groups[0],b=button(box,name,()=>region?go(region,name):go(name));
+   b.style.background=color;b.insertAdjacentHTML('beforeend','<span>'+n+' 項</span>');return;
+ }
+ const sum=a=>a.reduce((s,x)=>s+x.n,0),total=sum(groups);
+ let k=1;while(k<groups.length-1&&Math.abs(sum(groups.slice(0,k+1))-total/2)<Math.abs(sum(groups.slice(0,k))-total/2))k++;
+ const horiz=w>=h;box.style.flexDirection=horiz?'row':'column';
+ for(let part of [groups.slice(0,k),groups.slice(k)]){
+  let child=document.createElement('div'),p=sum(part)/total;child.style.flex=p+' 1 0';box.append(child);tree(child,part,horiz?w*p:w,horiz?h:h*p)
+ }
+}
+function card(x){
+ let info=x.dish!==undefined?'<p>摘要菜式　'+esc(x.dish||'未列明')+'</p><p>另查資料　'+esc(x.extra||'未補充')+'</p><p>'+esc(x.address||'地址待核實')+'</p>'+
+ (x.link?'<a target="_blank" rel="noopener" href="'+esc(x.link)+'">查閱地址及餐飲資料 ↗</a>':'')+
+ (x.address&&x.id&&!x.name.includes('候選')?'　<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.name+' '+x.address)+'">地圖 ↗</a>':''):'';
+ return '<article><small>'+esc(x.region+' / '+x.topic)+' · '+x.refs.length+' 個來源</small><h3>'+esc(x.name)+'</h3>'+info+(x.warning?'<em>'+esc(x.warning)+'</em>':'')+
+ x.refs.map(id=>{let s=src[id];return '<details><summary>#'+id+' '+esc(s.label)+'</summary><p>'+esc(s.summary)+'</p><a target="_blank" rel="noopener" href="'+esc(s.driveUrl)+'">Drive 摘要 ↗</a>　'+(/^https?:/.test(s.sourceUrl)?'<a target="_blank" rel="noopener" href="'+esc(s.sourceUrl)+'">原帖 ↗</a>':'')+'<details><summary>完整筆記</summary><pre>'+esc(s.note)+'</pre></details></details>'}).join('')+'</article>'
+}
+function clusterHome(){
+ const box=el('map'),choices=el('choices');
+ box.className='network';
+ const palette={topic:'#156455',region:'#46558c'};
+ const groups=['topic','region'].flatMap(field=>Array.from(new Set(items.map(x=>x[field])),name=>{
+   const members=items.filter(x=>x[field]===name);
+   return {name,field,members,n:members.length,open:()=>field==='topic'?go('',name):go(name)};
+ })).sort((a,b)=>b.n-a.n);
+ const hubs=groups.filter(g=>g.name!=='地區待核實'&&g.n>=Math.max(2,items.length*.05)).slice(0,10);
+ const overlap=(a,b)=>a.field===b.field?0:a.members.filter(x=>x[b.field]===b.name).length;
+ const w=box.clientWidth,h=box.clientHeight;
+ // Place larger hubs first. Minimize free space between related circles.
+ let scale=Math.min(1.2,Math.sqrt(w*h/320000));
+ for(let attempt=0;attempt<30;attempt++,scale*=.945){
+  const placed=[];
+  for(const g of hubs){
+   const r=Math.round((27+12*Math.sqrt(g.n))*scale);
+   let best=Infinity,pos;
+   const ties=placed.map(p=>overlap(g,p));
+   for(let y=r+4;y<=h-r-4;y+=5)for(let x=r+4;x<=w-r-4;x+=5){
+    let cost=Math.hypot(x-w/2,y-h/2);
+    for(let j=0;j<placed.length;j++){
+     const p=placed[j],gap=Math.hypot(x-p.x,y-p.y)-p.r-r;
+     if(gap<10){cost=Infinity;break}
+     cost+=Math.sqrt(ties[j])*Math.abs(gap-24)*2;
+    }
+    if(cost<best){best=cost;pos={x,y,r}}
+   }
+   if(!pos)break;
+   Object.assign(g,pos);placed.push(g);
+  }
+  if(placed.length===hubs.length)break;
+ }
+ const edges=hubs.flatMap(a=>hubs.filter(b=>a.field==='topic'&&overlap(a,b)).map(b=>({a,b,n:overlap(a,b)})));
+ box.innerHTML='<svg aria-hidden="true">'+edges.map(({a,b,n})=>'<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="#84a69b" stroke-width="'+(1+Math.sqrt(n)*1.8)+'"/>').join('')+'</svg>';
+ const hint=document.createElement('div');hint.id='hint';hint.style.width='100%';choices.append(hint);
+ function highlight(g){
+  const near=hubs.filter(p=>g&&overlap(g,p)).sort((a,b)=>overlap(g,b)-overlap(g,a));
+  hint.textContent=g?g.name+'　'+near.map(p=>p.name+' '+overlap(g,p)+' 項').join(' · '):'所有入口 · 按項目數排列';
+  hubs.forEach(p=>p.button.classList.toggle('dim',!!g&&p!==g&&!near.includes(p)));
+  box.querySelectorAll('line').forEach((line,i)=>line.style.opacity=!g||[edges[i].a,edges[i].b].includes(g)?1:.09);
+ }
+ for(const g of hubs){
+  const b=g.button=button(box,g.name,g.open);
+  b.insertAdjacentHTML('beforeend','<span>'+g.n+' 項</span>');
+  Object.assign(b.style,{background:palette[g.field],width:g.r*2+'px',height:g.r*2+'px',left:g.x-g.r+'px',top:g.y-g.r+'px',fontSize:Math.min(30,Math.floor(g.r*(g.name.length>3?.34:.45)))+'px'});
+  b.onmouseenter=b.onfocus=()=>highlight(g);
+  b.onmouseleave=b.onblur=()=>highlight(null);
+ }
+ highlight(null);
+ for(const g of groups){
+   const b=button(choices,g.name+' '+g.n,g.open);
+   b.style.borderLeft='4px solid '+palette[g.field];
+ }
+}
+function render(){
+ const q=el('query').value.trim().toLowerCase(), subset=items.filter(x=>q?[x.id,x.dish,x.address,x.extra,...x.refs,...(x.dish===undefined?x.refs.map(i=>src[i].summary):[])].join(' ').toLowerCase().includes(q):(!region||region===x.region)&&(!topic||topic===x.topic));
+ for(let id of ['path','choices','map','list'])el(id).replaceChildren();
+ el('map').className='';
+ if(region||topic||q)button(el('path'),'全部群組',()=>go());
+ if(region&&!q)button(el('path'),'› '+region,()=>go(region));
+ if(topic&&!q)button(el('path'),'› '+topic,()=>go(region,topic));
+ el('title').textContent=q?'搜尋結果':topic||region||'由興趣出發';
+ el('stats').textContent=subset.length+' 個項目 · '+new Set(subset.flatMap(x=>x.refs)).size+' 份來源';
+ if(!q&&!region&&!topic){
+   el('stats').innerHTML+='　<span style="color:#156455">● 主題</span>　<span style="color:#46558c">● 地區</span>　圓圈越大，項目越多。線越粗，共用項目越多。';
+   clusterHome();return
+ }
+ if(!q&&topic&&!region){
+   const rs=[...new Set(subset.map(x=>x.region))].map(r=>[r,subset.filter(x=>x.region===r).length]).sort((a,b)=>b[1]-a[1]);
+   for(const [r,n] of rs)button(el('choices'),r+' '+n,()=>go(r,topic));
+ }
+ if(q||topic){el('list').innerHTML=subset.map(card).join('');return}
+ let field=region?'topic':'region',groups=[...new Set(subset.map(x=>x[field]))].map(name=>({name,n:subset.filter(x=>x[field]===name).length})).sort((a,b)=>b.n-a.n);
+ groups.forEach((g,i)=>{g.color=colors[i%colors.length];button(el('choices'),g.name+' '+Math.round(g.n/subset.length*100)+'%',()=>region?go(region,g.name):go(g.name))});
+ tree(el('map'),groups,el('choices').clientWidth,innerWidth<=580?680:400)
+}
+let resizeTimer;
+window.onresize=()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(!el('query').value&&!topic)render()},120)};
+el('query').oninput=render;render();
+</script></html>

@@ -224,3 +224,14 @@ dialog.gallery{width:min(92vw,1000px)}
   #stats{font-size:11px}
 }
 @media(max-width:360px){nav button span{display:none}.tabs{gap:11px}.tabs button{font-size:12px}}
+
+.kgBrowse{overflow-wrap:anywhere}
+.kgTabs{display:flex;gap:6px;flex-wrap:wrap}
+.kgBrowse button,#explore{padding:6px 10px;border-radius:8px;background:#edf2ff;color:#234dbe;font-size:13px;white-space:normal;text-align:left}
+.kgBrowse button:hover,.kgTabs button[aria-pressed=true]{background:#234dbe;color:white}
+#kgQuery{margin:16px 0 8px;width:100%;border:1px solid var(--line);border-radius:8px;padding:10px}
+#kgList section{padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+#kgList summary{cursor:pointer;color:#286459}
+#kgList small{color:#576889}
+#kgList div{margin-top:6px}
+@media(max-width:480px){#explore{padding:5px;font-size:12px}.brand span{display:none}}

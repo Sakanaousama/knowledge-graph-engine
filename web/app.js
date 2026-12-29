@@ -307,6 +307,15 @@ function inspection(n) {
 }
 function sessionPanel() {
   const session=state.session;
+  const suggestions=graph.pilot ? graph.edges.filter(e=>e.semantic &&
+    session.interests.has(e.source)!==session.interests.has(e.target)) : [];
+  const discovery=suggestions.length ? `<details id="kgDiscovery"><summary>Related interests · ${suggestions.length}</summary>
+    <p>Choose a connected concept to include it in this session.</p>
+    ${suggestions.map(e=>{
+      const id=session.interests.has(e.source)?e.target:e.source;
+      return `<section class="detail"><small>${esc(e.subject)} → ${esc(e.kind)} → ${esc(e.object)} · ${esc(e.signalId)}</small>
+        <p>${esc(e.evidence[0])}</p><button class="btn full" data-interest="${esc(id)}">Add ${esc(label(id))}</button></section>`;
+    }).join("")}</details>` : "";
   const options=signals.map(s=>`<optgroup label="${esc(s.label)}">${from(s.id,"suggests").map(e=>`<option value="${esc(e.target)}" ${session.id===e.target?"selected":""}>${esc(label(e.target))}</option>`).join("")}</optgroup>`).join("");
   const items=[...session.interests];
   panel.innerHTML=`<div class="heading"><h2>${icon("layers",20)} Session ranking</h2><button class="back" data-action="revert">Reset</button></div>
@@ -320,6 +329,7 @@ function sessionPanel() {
         <button class="icon" data-remove="${esc(id)}" aria-label="Remove ${esc(label(id))}">${icon("close",15)}</button></div></div>`).join("")}
       <label class="input compact">${icon("plus")}<input type="search" id="add-term" aria-label="Add a concept to this session" placeholder="Add a concept…"></label>
       <div id="add-matches"></div>
+      ${discovery}
       <details><summary>Category context</summary>
         <p>The source signal supplies the default category mix. Select one category to test a different context.</p>
         <select id="context" aria-label="Category context"><option value="">Source category mix</option>${engine.categories.map(n=>`<option ${session.context===n.id?"selected":""} value="${esc(n.id)}">${esc(label(n.id))}</option>`).join("")}</select>
@@ -530,3 +540,80 @@ $("#weights").onchange=$("#labels").onchange=()=>draw(false);
 $('[data-mode="sessions"]').disabled=!state.session;
 new ResizeObserver(()=>draw()).observe(stage);
 render();
+
+if(graph.pilot) {
+  const audit=graph.pilot;
+  const links=graph.edges.filter(e=>e.semantic);
+  const trigger=document.createElement("button");
+  trigger.className="btn";
+  trigger.id="explore";
+  trigger.textContent="Explore";
+  $(".actions").prepend(trigger);
+  const jump=(id,text)=>'<button class="kgJump" data-jump="'+esc(id)+'">'+esc(text)+'</button>';
+  const views=["Relations","Concepts","Evidence","Regions","Quality"];
+  function openExplorer(view="Relations",initialQuery=""){
+    dialog("Explore · v0.2.0",'<div class="body-text kgBrowse"><div class="kgTabs">'+
+      views.map(v=>'<button aria-pressed="'+(v===view)+'" data-view="'+v+'">'+v+'</button>').join("")+
+      '</div><input type="search" id="kgQuery" placeholder="Filter by name, type, ID or evidence…" aria-label="Filter explorer"><div id="kgList"></div></div>');
+    const input=$("#kgQuery"),list=$("#kgList");
+    input.value=initialQuery;
+    function update(){
+      const q=input.value.trim().toLowerCase();
+      const ok=(...values)=>values.join(" ").toLowerCase().includes(q);
+      let rows=[];
+      if(view==="Relations"){
+        rows=links.filter(e=>ok(e.subject,e.object,e.kind,e.signalId,e.evidence)).map(e=>
+          '<section>'+jump(e.source,e.subject)+' → <small>'+esc(e.kind)+'</small> → '+jump(e.target,e.object)+
+          '<div>'+jump(e.signalId,e.signalId)+' · '+esc(get(e.signalId).review)+' · support estimate '+fmt(e.weight)+'</div>'+
+          '<details><summary>Evidence</summary>'+esc(e.evidence[0])+'</details></section>');
+      }else if(view==="Concepts"){
+        const hits=engine.concepts.filter(n=>ok(n.label,n.aliases,n.types,n.id))
+          .sort((a,b)=>bindings(b.id).length-bindings(a.id).length);
+        rows=hits.map(n=>()=>'<section>'+jump(n.id,n.label)+' · '+bindings(n.id).length+' signals<br>'+
+          esc(n.types.join(" · "))+'<br><small>'+esc(n.aliases.join(" / "))+'</small></section>');
+      }else if(view==="Evidence"){
+        rows=signals.filter(s=>ok(s.id,s.label,s.note)).map(s=>'<section>'+jump(s.id,s.id+" · "+s.label)+
+          '<p>'+esc(s.summary)+'</p><details><summary>Full source note</summary><pre>'+esc(s.note)+'</pre></details></section>');
+      }else if(view==="Regions"){
+        for(const region of new Set(signals.map(s=>s.region))){
+          const group=signals.filter(s=>s.region===region&&ok(region,s.label,s.id,s.review));
+          if(group.length)rows.push('<section><b>'+esc(region)+' · '+group.length+'</b>'+
+            group.map(s=>'<div>'+jump(s.id,s.label)+' · '+esc(s.review)+'</div>').join("")+'</section>');
+        }
+      }else{
+        const issues=Object.entries(audit.ambiguous).filter(([name,ids])=>ok(name,ids));
+        rows=['<section><b>50 of 321 · seed '+esc(audit.seed)+'</b><p>'+
+          (graph.stats.edges.contains-audit.supplemental)+' source keywords · '+audit.supplemental+' added relation endpoints · '+audit.multi+' multi-type mentions · '+audit.aliases+' with aliases</p>'+
+          audit.relations+' relations across '+audit.covered+' signals · '+audit.images+' signals with images. Weights are source estimates. Distinctiveness uses sample frequency. Relation support is manually estimated from notes, not verified against original posts.</section>',
+          '<h3>Possible fragments or repeated words</h3>',
+          ...audit.reviewTerms.filter(t=>ok(...t)).map(([id,name])=>'<section>'+jump(id,id)+' '+esc(name)+'</section>'),
+          '<h3>Unverified claims and unscored suggestions</h3>',
+          ...signals.filter(s=>s.unscoredSessions.length||s.unverifiedInformation.length).filter(s=>ok(s.label,s.id,s.unverifiedInformation)).map(s=>'<section>'+jump(s.id,s.id+" · "+s.label)+'<br>'+esc(s.unverifiedInformation.join(" · "))+' '+esc(s.unscoredSessions.map(t=>t.session).join(" · "))+'</section>'),
+          '<h3>Same label, distinct IDs · '+issues.length+'</h3>',
+          ...issues.map(([name,ids])=>'<section>'+esc(name)+'<br>'+ids.map(id=>jump(id,id)).join(" ")+'</section>')];
+      }
+      list.innerHTML="";
+      let start=0;
+      function more(){
+        const batch=rows.slice(start,start+60);
+        list.insertAdjacentHTML("beforeend",batch.map(x=>typeof x==="function"?x():x).join(""));
+        start+=batch.length;
+        if(start<rows.length){
+          const button=document.createElement("button");
+          button.textContent="Show more · "+(rows.length-start)+" remaining";
+          button.onclick=()=>{button.remove();more();};
+          list.append(button);
+        }else if(!start)list.textContent="No results";
+      }
+      more();
+    }
+    input.oninput=update;
+    update();
+  }
+  trigger.onclick=()=>openExplorer();
+  modal.addEventListener("click",event=>{
+    const b=event.target.closest("button");
+    if(b?.dataset.view)openExplorer(b.dataset.view);
+    if(b?.dataset.jump){modal.close();selectNode(b.dataset.jump,true);}
+  });
+}

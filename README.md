@@ -4,6 +4,14 @@ Build an offline knowledge graph from Signal Buddio records and local text, expl
 
 ![The Observe the sky session ranks three fictional signals using weighted links to Telescope, Stars and Camera. Rooftop stargazing ranks first.](docs/session-ranking.png)
 
+## Local pilot viewers
+
+The [50-record pilot](Pilot-v0.2.md) and [cluster automation plan](AUTOMATION_PLAN.md) document the experimental viewers. These builds require the local source snapshot and curated files under `private/`. The public repository excludes the original notes, Drive links and generated viewers.
+
+1. Run `python pilot_v2.py` to build the evidence and session explorer, then `node pilot-check.cjs`.
+2. Run `node clusters.cjs` with the curated item and restaurant files to build the topic and region explorer. Open `dist/pilot-v0.4.0/index.html` locally.
+3. Run `node cluster-check.cjs` to check navigation at four screen widths. The browser checks use Chrome and Playwright from the Codex runtime.
+
 ## Install the Codex skill
 
 Use Python 3.10+ for builds and Node.js 20+ for chat queries. No package manager or API key is needed for the graph engine. Choose one installation method per profile.
