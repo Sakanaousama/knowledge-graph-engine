@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import {position,confine,captions,tint} from './orbits.js';
-import {movable} from './move.js';
+import {position,captions,tint} from './orbits.js';
+import {GraphCamera,gestures} from './camera.js';
 
 const svg=(type,attrs)=>{
   const el=document.createElementNS('http://www.w3.org/2000/svg',type);
@@ -23,124 +23,250 @@ const fragmentShader=[
   '}'
 ].join('\n');
 
-export function createScene(stage,onOpen){
+export function createScene(stage,onOpen,onClear){
   const canvas=stage.querySelector('canvas'),curves=stage.querySelector('svg'),buttons=stage.querySelector('#buttons');
   const gl=canvas.getContext('webgl2',{alpha:true,antialias:true});
   const renderer=gl&&new THREE.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true});
   stage.classList.toggle('fallback',!renderer);
   document.getElementById('mode').textContent=renderer?'3D · WebGL':'2D · 相容模式';
-  const camera=new THREE.OrthographicCamera(0,1,1,0,1,2000);
-  camera.position.z=800;
-  const scene=new THREE.Scene(),unit=new THREE.SphereGeometry(1,48,32);
-  const materials=new Map();
-  let graph,w,h,held,selected,hovered;
-  const nodeOf=e=>e.target.closest('.node')?.node;
+  const view=new GraphCamera(),scene=new THREE.Scene(),unit=new THREE.SphereGeometry(1,48,32);
+  const materials=new Map(),calm=matchMedia('(prefers-reduced-motion: reduce)');
+  const spin=document.getElementById('spin'),zoomText=document.getElementById('zoom');
+  const less=document.getElementById('less'),more=document.getElementById('more');
+  let graph,w,h,held,selected,hovered,orbits,stars;
+  let autoplay=false,spinChoice=null,transition=null,frame=0,last=0;
+
+  function material(n,dim){
+    const key=tint(n)+(dim?'D':'');
+    if(!materials.has(key)){
+      const ink=new THREE.Color(tint(n));
+      if(dim)ink.lerp(new THREE.Color('#fbfff8'),.68);
+      materials.set(key,new THREE.ShaderMaterial({vertexShader,fragmentShader,uniforms:{ink:{value:ink}}}));
+    }
+    return materials.get(key);
+  }
   function paint(){
+    for(const star of stars){
+      const p=view.project(star.world);
+      star.dot.setAttribute('cx',p.x);star.dot.setAttribute('cy',p.y);
+    }
+    for(const ring of orbits){
+      const points=ring.points.map(world=>{
+        const p=view.project(world);return p.x.toFixed(1)+' '+p.y.toFixed(1);
+      });
+      ring.path.setAttribute('d','M'+points.join('L')+'Z');
+      ring.path.style.opacity=transition?'0':'.65';
+    }
     for(const n of graph.nodes){
-      n.button.style.left=n.x+'px';
-      n.button.style.top=n.y+'px';
-      // Use one world unit per CSS pixel. Screen Y increases downwards.
-      n.ball?.position.set(n.x,h-n.y,held===n?220:n.z);
+      const p=view.project(n.world);
+      n.x=p.x;n.y=p.y;n.depth=p.depth;n.radius=n.size*p.scale;
+      const b=n.button;
+      b.style.left=n.x+'px';b.style.top=n.y+'px';
+      b.style.setProperty('--diam',2*n.radius+'px');
+      b.style.zIndex=held===n?10000:Math.round(1000*p.scale);
+      const off=n.x<0||n.x>w||n.y<0||n.y>h;
+      b.classList.toggle('offstage',off);
+      if(n.ball){
+        n.ball.position.copy(n.world);
+        n.ball.scale.setScalar(n.size);
+      }
     }
     for(const edge of graph.links){
       const {source:a,target:b}=edge;
       const cx=(a.x+b.x)/2+(b.y-a.y)*.12,cy=(a.y+b.y)/2+(a.x-b.x)*.12;
-      edge.path.setAttribute('d','M'+a.x+' '+a.y+' Q'+cx+' '+cy+' '+b.x+' '+b.y);
+      const arc='M'+a.x+' '+a.y+' Q'+cx+' '+cy+' '+b.x+' '+b.y;
+      edge.path.setAttribute('d',arc);
+      edge.flow.setAttribute('d',arc);
     }
     captions(graph.nodes,w,h);
-    renderer?.render(scene,camera);
+    renderer?.render(scene,view.camera);
   }
   function highlight(){
-    const current=held||hovered||selected;
+    const current=held||selected||hovered;
     const adjacent=new Set([current]);
     const item=current?.kind==='item'&&!graph.nodes.includes(current)?current.rows[0]:null;
     for(const e of graph.links){
       const hot=e.source===current||e.target===current||(item&&e.rows.includes(item));
       if(hot){adjacent.add(e.source);adjacent.add(e.target)}
-      e.path.classList.toggle('hot',hot);
+      e.path.classList.toggle('hot',!!hot);
       e.path.classList.toggle('dim',!!current&&!hot);
     }
     for(const n of graph.nodes){
       const active=n===current||!!(item&&n.rows.includes(item));
+      const dim=!!current&&!active&&!adjacent.has(n);
       n.button.classList.toggle('active',active);
-      n.button.classList.toggle('dim',!!current&&!active&&!adjacent.has(n));
+      n.button.classList.toggle('dim',dim);
       n.button.classList.toggle('dragged',held===n);
+      if(n.ball)n.ball.material=material(n,dim);
     }
+    renderer?.render(scene,view.camera);
+    schedule();
   }
-  function show(g,layout){
-    // Removing a focused button fires blur synchronously against the old scene.
+  function controls(){
+    const z=view.camera.zoom;
+    zoomText.textContent=Math.round(z*100)+'%';
+    less.disabled=z<=.5;more.disabled=z>=2.5;
+    spin.setAttribute('aria-pressed',autoplay);
+    spin.firstElementChild.textContent=autoplay?'Ⅱ':'▶';
+    spin.title=autoplay?'暫停自動旋轉':'開始自動旋轉';
+    spin.setAttribute('aria-label',spin.title);
+  }
+  function schedule(){
+    if(!frame&&(transition||(autoplay&&!selected&&!hovered&&!held))&&!document.hidden)
+      frame=requestAnimationFrame(tick);
+  }
+  function tick(t){
+    frame=0;
+    const dt=Math.min(50,Math.max(0,t-last));
+    if(transition){
+      const u=Math.min(1,Math.max(0,(t-transition.start)/480));
+      const k=u*u*(3-2*u);
+      for(const {n,from,to,r0,r1} of transition.frames){
+        n.world.lerpVectors(from,to,k);n.size=r0+(r1-r0)*k;
+      }
+      if(u>=1){transition=null;stage.classList.remove('changing')}
+      paint();
+    }else if(autoplay&&!selected&&!hovered&&!held&&!input.busy()&&t>=last+30){
+      view.turn(dt*.018,0,graph.nodes);paint();
+    }else{schedule();return}
+    last=t;schedule();
+  }
+  function stopSpin(){
+    autoplay=false;spinChoice=false;controls();
+  }
+  function rotate(dx,dy){
+    stopSpin();view.turn(dx,dy,graph.nodes);paint();
+  }
+  function zoom(factor,x,y){
+    stopSpin();view.scale(factor,x,y);controls();paint();
+  }
+  function home(){
+    stopSpin();view.home();controls();paint();
+  }
+  spin.onclick=()=>{
+    spinChoice=autoplay=!autoplay;
+    if(autoplay){hovered=null;if(selected)onClear()}
+    last=performance.now();controls();schedule();
+  };
+  less.onclick=()=>zoom(1/1.2);more.onclick=()=>zoom(1.2);zoomText.onclick=home;
+  calm.addEventListener('change',()=>{if(calm.matches)stopSpin()});
+  document.addEventListener('visibilitychange',schedule);
+
+  function makeButton(n){
+    const b=n.button=document.createElement('button');
+    b.className='node';b.node=n;b.dataset.id=n.id;
+    b.style.setProperty('--color',tint(n));
+    b.style.width=b.style.height='var(--diam)';
+    b.title=n.label;
+    b.setAttribute('aria-label',n.label+(n.kind==='item'?'':'，'+n.rows.length+' 項'));
+    const text=n.text=document.createElement('span');
+    n.metrics=null;
+    text.className='caption';
+    text.textContent=n.kind==='item'?clampLength(n.label,w<530?7:w<800?10:14):n.label;
+    if(n.kind!=='item'){
+      const count=document.createElement('em');count.textContent=n.rows.length;text.append(count);
+    }
+    b.append(text);
+    b.onclick=()=>onOpen(n);
+    b.onpointerenter=e=>{if(e.pointerType==='mouse'&&!held&&!input.busy()){hovered=n;highlight()}};
+    b.onpointerleave=()=>{hovered=null;highlight()};
+    b.onfocus=()=>{
+      if(b.matches(':focus-visible')){
+        if(b.classList.contains('offstage'))home();
+        hovered=n;highlight();
+      }
+    };
+    b.onblur=()=>{hovered=null;highlight()};
+    b.onkeydown=e=>{
+      const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+      if(!dir)return;
+      e.preventDefault();
+      const step=e.shiftKey?24:6;
+      stopSpin();view.move(n,n.x+step*dir[0],n.y+step*dir[1]);paint();
+    };
+    buttons.append(b);
+  }
+
+  function show(g,layout,animate=false){
+    input.reset();
+    const previous=graph;
     buttons.replaceChildren();
     graph=g;held=selected=hovered=null;
-    stage.classList.remove('moving');
+    stage.classList.remove('moving','changing');
     w=stage.clientWidth;h=stage.clientHeight;
-    const orbits=position(g,w,h,layout);
-    camera.right=w;camera.top=h;camera.updateProjectionMatrix();
+    const tween=animate&&!calm.matches&&g.nodes.length&&g.nodes.every(n=>previous?.nodes.includes(n));
+    // Start in the user's current projection, even after orbiting or zooming.
+    const start=tween&&g.nodes.map(n=>({x:n.x,y:n.y,r:n.radius}));
+    const rings=position(g,w,h,layout);
+    // Spin the layered rings about their shared tilted axis. A horizontal
+    // drag then circles the rings without turning them edge-on halfway through.
+    const slope=.74;
+    if(layout==='rings')view.axis.set(0,slope,-1).normalize();
+    else view.axis.set(0,1,0);
+    if(!animate)view.resize(w,h);
+    else view.home();
+    autoplay=spinChoice??(layout==='galaxy'&&!calm.matches);
+    controls();
     if(renderer){
       renderer.setPixelRatio(Math.min(devicePixelRatio,2));
       renderer.setSize(w,h,false);
     }
     scene.clear();curves.replaceChildren();
-    for(const ring of orbits)curves.append(svg('ellipse',{class:'orbit',cx:w/2,cy:h/2,...ring}));
+    const extent=Math.min(w,h);
+    stars=Array.from({length:60},(_,i)=>{
+      const dot=svg('circle',{class:'star',r:.65+i%4*.23,fill:'#69998c',opacity:.24});
+      curves.append(dot);
+      return {dot,world:new THREE.Vector3(
+        w*(i*0.618034%1-.5),h*(i*.414214%1-.5),extent*Math.sin(i*2.36)*.58)};
+    });
+    const layer=(y,core)=>(core?.13:-.10)*extent+(h/2-y)*slope;
+    orbits=rings.map(({rx,ry,core})=>{
+      const path=svg('path',{class:'orbit'});curves.append(path);
+      const points=Array.from({length:80},(_,i)=>{
+        const a=i*Math.PI/40,y=h/2+ry*Math.sin(a);
+        return view.fromLayout(w/2+rx*Math.cos(a),y,layer(y,core));
+      });
+      return {path,points};
+    });
     for(const e of g.links){
       e.path=svg('path',{class:'edge','stroke-width':1.55*Math.sqrt(e.weight)});
-      curves.append(e.path);
+      e.flow=svg('path',{class:'flow',pathLength:100});
+      curves.append(e.path,e.flow);
     }
-    for(const n of g.nodes){
+    const frames=[];
+    for(const [i,n] of g.nodes.entries()){
+      const z=layout==='rings'?layer(n.y,n.core):extent*.32*Math.sin((i+1)*2.4)+n.z;
+      const to=view.fromLayout(n.x,n.y,z),r1=n.radius*(1-z/view.distance);
+      if(tween){
+        n.world=view.fromLayout(start[i].x,start[i].y,0);n.size=start[i].r;
+        frames.push({n,from:n.world.clone(),to,r0:n.size,r1});
+      }
+      else{n.world=to;n.size=r1}
       if(renderer){
-        if(!materials.has(tint(n)))materials.set(tint(n),new THREE.ShaderMaterial({
-          vertexShader,fragmentShader,uniforms:{ink:{value:new THREE.Color(tint(n))}}
-        }));
-        n.ball=new THREE.Mesh(unit,materials.get(tint(n)));
-        n.ball.scale.setScalar(n.radius);
+        n.ball=new THREE.Mesh(unit,material(n,false));
         scene.add(n.ball);
       }
-      const b=n.button=document.createElement('button');
-      b.className='node';b.node=n;b.dataset.id=n.id;
-      b.style.setProperty('--diam',n.radius*2+'px');
-      b.style.setProperty('--color',tint(n));
-      b.style.width=b.style.height='var(--diam)';
-      b.title=n.label;
-      b.setAttribute('aria-label',n.label+(n.kind==='item'?'':'，'+n.rows.length+' 項'));
-      const text=n.text=document.createElement('span');
-      n.metrics=null;
-      text.className='caption';
-      text.textContent=n.kind==='item'?clampLength(n.label,w<530?7:w<800?10:14):n.label;
-      if(n.kind!=='item'){
-        const count=document.createElement('em');count.textContent=n.rows.length;text.append(count);
-      }
-      b.append(text);
-      b.onclick=()=>onOpen(n);
-      b.onpointerenter=e=>{if(e.pointerType==='mouse'&&!held){hovered=n;highlight()}};
-      b.onpointerleave=()=>{hovered=null;highlight()};
-      b.onfocus=()=>{if(b.matches(':focus-visible')){hovered=n;highlight()}};
-      b.onblur=()=>{hovered=null;highlight()};
-      b.onkeydown=e=>{
-        const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
-        if(!dir)return;
-        e.preventDefault();
-        const step=e.shiftKey?24:6;
-        confine(n,n.x+step*dir[0],n.y+step*dir[1],w,h);paint();
-      };
-      buttons.append(b);
+      makeButton(n);
     }
     if(!g.nodes.length){
       const empty=document.createElement('div');empty.className='empty';
       empty.textContent='搵唔到相符嘅項目';buttons.append(empty);
     }
-    paint();
+    transition=tween?{frames,start:performance.now()}:null;
+    stage.classList.toggle('changing',!!transition);
+    last=performance.now();
+    paint();schedule();
   }
-  movable(buttons,{
-    locate(e){
-      const n=nodeOf(e);
-      return n&&{n,x:n.x,y:n.y};
+  const input=gestures(stage,{
+    rotate,zoom,home,clear:onClear,
+    grab(n){
+      stopSpin();held=n;
+      if(transition)transition.frames=transition.frames.filter(f=>f.n!==n);
+      stage.classList.add('moving');highlight();
     },
-    move({n,x,y},dx,dy){
-      if(n.button.parentElement!==buttons)return;
-      if(!held){held=n;stage.classList.add('moving');highlight()}
-      confine(n,x+dx,y+dy,w,h);paint();
-    },
-    finish({n,x,y},cancelled){
-      if(cancelled)confine(n,x,y,w,h);
+    drag(n,x,y){view.move(n,x,y);paint()},
+    release({node,from},cancelled){
+      if(cancelled)node.world.copy(from);
       held=hovered=null;stage.classList.remove('moving');highlight();paint();
     }
   });

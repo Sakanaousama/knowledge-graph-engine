@@ -14,7 +14,7 @@ export function position(graph,w,h,layout){
   function place(group,rx,ry,core){
     if(!group.length)return;
     if(group.length===1&&core)rx=ry=0;
-    if(rx&&layout==='rings')guide.push({rx,ry});
+    if(rx&&layout==='rings')guide.push({rx,ry,core});
     group.forEach((n,i)=>{
       const a=(i+(group.length%2===0?.5:0))*tau/group.length-Math.PI/2;
       n.x=w/2+Math.cos(a)*rx;
@@ -85,17 +85,17 @@ export function captions(nodes,w,h){
   const overlap=(a,b)=>Math.max(0,Math.min((a.w+b.w)/2-Math.abs(a.x-b.x),a.w,b.w))*
     Math.max(0,Math.min((a.h+b.h)/2-Math.abs(a.y-b.y),a.h,b.h));
   for(const n of nodes){
-    if(n.metrics)continue;
     const inside=n.kind!=='item'&&((n.radius>=23&&n.label.length<=2&&(n.core||n.kind==='topic'))||
       (n.radius>=31&&n.label.length<=3)||(n.radius>=36&&n.label.length<=5));
+    if(n.metrics?.inside===inside)continue;
     n.text.classList.toggle('inside',inside);
-    if(inside&&n.label.length>3)n.text.style.fontSize=Math.min(15,Math.floor(n.radius*1.76/n.label.length))+'px';
-    n.metrics={inside,width:n.text.offsetWidth,height:n.text.offsetHeight,bw:n.button.offsetWidth,bh:n.button.offsetHeight};
+    n.text.style.fontSize=inside&&n.label.length>3?'12px':'';
+    n.metrics={inside,width:n.text.offsetWidth,height:n.text.offsetHeight};
   }
   for(const n of nodes.slice().reverse()){
     const {text}=n;
-    const {inside,width,height,bw,bh}=n.metrics;
-    if(inside)continue;
+    const {inside,width,height}=n.metrics;
+    if(inside){text.style.left='';text.style.top='';continue}
     const rx=width/2+n.radius+6,ry=height/2+n.radius+6;
     const sign=n.y<h*.37?-1:1,side=n.x<w/2?-1:1;
     const spots=[[0,sign*ry],[0,-sign*ry],[side*rx,0],[-side*rx,0],
@@ -107,8 +107,8 @@ export function captions(nodes,w,h){
       if(cost<best){best=cost;box=b}
       if(best===0)break;
     }
-    text.style.left=(bw/2+box.x-n.x-width/2)+'px';
-    text.style.top=(bh/2+box.y-n.y-height/2)+'px';
+    text.style.left='calc(50% + '+(box.x-n.x-width/2)+'px)';
+    text.style.top='calc(50% + '+(box.y-n.y-height/2)+'px)';
     occupied.push(box);
   }
 }

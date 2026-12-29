@@ -6,8 +6,8 @@ const $=id=>document.getElementById(id);
 const labels={region:'地區',topic:'主題',dish:'菜式與體驗',item:'項目'};
 const shortcuts={home:{},food:{topic:'美食'},sights:{topic:'觀賞'},tokyo:{region:'東京'}};
 const query=$('query'),stage=$('space'),aside=$('details');
-const scene=createScene(stage,openNode);
-let scope,graph,shown,layout='rings',page=0,selected;
+const scene=createScene(stage,chooseNode,clearSelection);
+let scope,graph,shown,layout='rings',page=0,selected,relating=false;
 function element(parent,tag,txt,cls){
   const el=document.createElement(tag);
   if(txt!==undefined)el.textContent=txt;
@@ -43,6 +43,35 @@ function readRoute(){
 for(const a of document.querySelectorAll('#nav a,.brand')){
   a.onclick=()=>{if(location.hash===a.hash)readRoute()};
 }
+function clearSelection(){
+  if(!selected)return;
+  selected=null;scene.select(null);panel(false);
+}
+function chooseNode(n){
+  if(!relating){openNode(n);return}
+  if(n===selected){clearSelection();return}
+  if(!shown.nodes.includes(n)){
+    for(let i=0;i<shown.pages;i++){
+      if(pageOf(graph,stage.clientWidth,i).nodes.includes(n)){page=i;draw();break}
+    }
+  }
+  selected=n;scene.select(n);
+  const edges=graph.links.filter(e=>e.source===n||e.target===n);
+  head('直接相連 · '+edges.length+' 個節點',n.label);
+  button(aside,n.kind==='item'?'查看項目詳情 →':'深入探索 · '+n.rows.length+' 項 →',()=>openNode(n),'back');
+  element(aside,'p','揀另一粒球追蹤關係，撳圖中空白位置取消。');
+  for(const e of edges){
+    const other=e.source===n?e.target:e.source;
+    const b=button(aside,other.label,()=>chooseNode(other),'entry');
+    element(b,'span',e.weight,'count');icon(b,'arrow');
+  }
+}
+$('relate').onclick=()=>{
+  relating=!relating;
+  $('relate').setAttribute('aria-pressed',relating);
+  clearSelection();
+  $('help').lastChild.textContent=relating?'揀球睇直接連線 · 撳空白位置取消':'拖背景旋轉 · 拖球移位 · 滾輪或雙指縮放';
+};
 function openNode(n){
   if(n.kind==='item'){
     if(graph.outer.includes(n)&&!shown.outer.includes(n)){
@@ -116,7 +145,7 @@ function itemPanel(n){
   }
   for(const c of x.connections||[])element(aside,'p',c.reason);
 }
-function panel(){
+function panel(autoSelect=true){
   const {topic,region,dish}=scope;
   if(!graph.rows.length){
     head('搜尋','未有結果');
@@ -138,7 +167,7 @@ function panel(){
     for(const n of graph.topics)entry(n);
     element(aside,'h3','所有地區');tags(graph.regions);return;
   }
-  if(graph.rows.length===1){
+  if(autoSelect&&graph.rows.length===1){
     selected=graph.places[0];scene.select(selected);itemPanel(selected);return;
   }
   if(!region&&!dish&&topic&&!query.value){
@@ -155,10 +184,10 @@ function panel(){
   element(aside,'h3','項目詳情');
   for(const n of graph.places)entry(n);
 }
-function draw(){
+function draw(animate=false){
   shown=pageOf(graph,stage.clientWidth,page);
   page=shown.page;
-  scene.show(shown,layout);
+  scene.show(shown,layout,animate);
   if(selected)scene.select(selected);
   for(const b of document.querySelectorAll('[data-layout]'))b.setAttribute('aria-pressed',b.dataset.layout===layout);
   $('pages').replaceChildren();
@@ -203,9 +232,9 @@ function render(){
   draw();panel();
 }
 
-$('restore').onclick=draw;
+$('restore').onclick=()=>draw();
 for(const b of document.querySelectorAll('[data-layout]'))b.onclick=()=>{
-  if(layout!==b.dataset.layout){layout=b.dataset.layout;draw()}
+  if(layout!==b.dataset.layout){layout=b.dataset.layout;draw(true)}
 };
 query.oninput=render;
 window.addEventListener('hashchange',readRoute);

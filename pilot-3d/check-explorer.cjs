@@ -152,7 +152,7 @@ async function check(page,width){
   const browser=await chromium.launch({channel:'chrome',headless:true});
   try{
     for(const width of [1366,768,390,320]){
-      const page=await browser.newPage({viewport:{width,height:900},offline:true,hasTouch:width<500,isMobile:width<500});
+      const page=await browser.newPage({viewport:{width,height:900},offline:true,hasTouch:width<500,isMobile:width<500,reducedMotion:'reduce'});
       await check(page,width);await page.close();
     }
   }finally{await browser.close()}

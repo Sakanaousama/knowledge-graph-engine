@@ -92,6 +92,35 @@ footer details[open]{width:100%}
 footer p{margin:10px 0}
 summary{cursor:pointer}
 pre{white-space:pre-wrap;word-break:break-word}
+.tools,.camera,.camera button,.zoom{display:flex;align-items:center}
+.tools{justify-content:space-between;gap:8px;flex-wrap:wrap;padding:14px 18px 0}
+.tools #legend{padding:0;height:auto;flex-wrap:wrap;gap:6px 16px}
+.camera{gap:7px;font-size:13px;color:#285e55}
+.camera>button,.zoom{gap:5px;background:#fffffddd;border:1px solid var(--border);border-radius:20px}
+.camera>button{padding:6px 11px;min-height:34px;font-weight:600}
+.camera button[aria-pressed=true]{background:#176b5a;color:white;border-color:#176b5a}
+.camera button:hover{box-shadow:0 0 0 2px #7bb3a344}
+.camera #spin span{font-size:11px;min-width:12px}
+.camera .zoom{gap:0}
+.zoom button{height:32px;min-width:31px;justify-content:center;font-size:18px;border-radius:16px}
+.zoom button:disabled{opacity:.35}
+.zoom #zoom{font:600 13px system-ui;min-width:43px;font-variant-numeric:tabular-nums}
+#space{overflow:hidden;touch-action:none;cursor:grab}
+#space:focus-visible{outline-offset:-3px}
+#space.moving,#space.turning{cursor:grabbing}
+#space.turning .node{pointer-events:none}
+.node.offstage .caption{visibility:hidden}
+.fallback .node.dim:before{opacity:.3}
+.tools{min-height:48px}
+#buttons .node.dim:not(:focus-visible) .caption{opacity:.55}
+.node.dim .inside{color:#3e585b;text-shadow:0 0 3px white}
+.node.dim .inside em{color:inherit}
+.flow{display:none;fill:none;stroke:#164e49;stroke-linecap:round;stroke-width:5;stroke-dasharray:.1 33.2333}
+.hot+.flow{display:block;animation:flow 2.5s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-33.3333}}
+@media(prefers-reduced-motion:reduce){.hot+.flow{display:none}}
+@media(max-width:760px){.tools{padding:12px 10px 0}.camera{width:100%;justify-content:space-between;gap:3px}.camera>button{padding:5px 8px}.camera svg:not(#curves){width:15px}}
+@media(max-width:350px){.camera>button{padding:5px 7px;font-size:12px}.camera svg:not(#curves){display:none}}
 @media(max-width:1090px){
  .bar,main{width:96%}.workspace{gap:12px;grid-template-columns:minmax(0,1fr) 282px}
  aside{padding:18px}.caption{font-size:14px}.inside{font-size:15px}
