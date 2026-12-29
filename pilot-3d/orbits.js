@@ -1,8 +1,13 @@
 import {forceSimulation,forceLink,forceManyBody,forceCollide,forceX,forceY,forceZ} from 'd3-force-3d';
 
-export const colors={region:'#495faf',dish:'#088671',item:'#d47940',topic:'#178470',
+export const colors={region:'#495faf',dish:'#088671',item:'#d47940',topic:'#178470',cluster:'#7651a8',
   文化:'#c66238',購物:'#9555aa',觀賞:'#427cd1',美食:'#078972',住宿:'#6478bb',體驗:'#b27627',交通:'#557375'};
 export const tint=n=>colors[n.kind==='topic'?n.label:n.kind]||colors.topic;
+export function branchRadius(n,w){
+  const base=n.kind==='item'?19:n.kind==='cluster'?27:n.level?20:31;
+  const r=base+(n.kind==='item'?0:Math.sqrt(n.rows.length)*3);
+  return Math.round(Math.min(47,r)*(w<530?.68:w<750?.84:1));
+}
 const clamp=(v,min,max)=>Math.max(min,Math.min(v,max));
 const tau=Math.PI*2;
 
@@ -28,6 +33,7 @@ export function position(graph,w,h,layout){
       if(!inner.length&&n.kind==='topic')radius=40+count*14;
       const limit=group.length<2?70:Math.min(rx,ry)*Math.sin(Math.PI/group.length)*(small?.8:1.05);
       n.radius=Math.max(12,Math.min(radius*(mobile?.68:small?.89:1),limit,!inner.length?92:sparse?64:56));
+      if(graph.branch)n.radius=branchRadius(n,w);
       n.core=core;
     });
   }
@@ -35,6 +41,13 @@ export function position(graph,w,h,layout){
   place(inner,w*(mobile?.213:.202),h*(mobile?.20:.19),true);
   if(inner.length)place(outer,w/2-(mobile?44:hasItems?Math.min(90,w*.12):70),ringY,false);
   else place(outer,w*.244,h*.285,false);
+  if(graph.branch&&nodes.length===1){nodes[0].x=w/2;nodes[0].y=h/2;guide.length=0}
+  if(graph.branch&&inner.length===0&&outer.length>7){
+    guide.length=0;
+    const split=Math.floor(outer.length*.35);
+    place(outer.slice(0,split),w*.18,h*.18,true);
+    place(outer.slice(split),w*.38,h*.37,false);
+  }
   const score=(n,p)=>links.reduce((s,e)=>e.target===n?
     s+Math.hypot(e.source.x-p.x,e.source.y-p.y)*Math.sqrt(e.weight):s,0);
   if(inner.length){

@@ -1,5 +1,6 @@
-import {items,src} from './public-data.json';
-export {src};
+import snapshot from './public-data.json' with {type:'json'};
+const {items,src}=snapshot;
+export {src,items};
 
 const keys={
   region:x=>[x.region],

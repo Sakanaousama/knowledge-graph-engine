@@ -1,13 +1,16 @@
 import {graphFor,pageOf,src} from './explorer-data.js';
 import {createScene} from './scene.js';
 import {tint} from './orbits.js';
+import {Branches} from './branches.js';
+import {appendLookups} from './lookups.js';
 
 const $=id=>document.getElementById(id);
-const labels={region:'地區',topic:'主題',dish:'菜式與體驗',item:'項目'};
+const labels={region:'地區',topic:'主題',dish:'菜式與體驗',item:'項目',cluster:'語意群組'};
 const shortcuts={home:{},food:{topic:'美食'},sights:{topic:'觀賞'},tokyo:{region:'東京'}};
 const query=$('query'),stage=$('space'),aside=$('details');
 const scene=createScene(stage,chooseNode,clearSelection);
 let scope,graph,shown,layout='rings',page=0,selected,relating=false;
+let view='browse',branches;
 function element(parent,tag,txt,cls){
   const el=document.createElement(tag);
   if(txt!==undefined)el.textContent=txt;
@@ -53,7 +56,7 @@ function clearSelection(){
   selected=null;scene.select(null);panel(false);
 }
 function chooseNode(n){
-  if(!relating){openNode(n);return}
+  if(branches||!relating){openNode(n);return}
   if(n===selected){clearSelection();return}
   if(!shown.nodes.includes(n)){
     for(let i=0;i<shown.pages;i++){
@@ -78,8 +81,20 @@ $('relate').onclick=()=>{
   $('help').lastChild.textContent=relating?'揀球睇直接連線 · 撳空白位置取消':'拖背景旋轉 · 拖球移位 · 滾輪或雙指縮放';
 };
 function openNode(n){
+  if(branches){
+    const hidden=!shown.nodes.includes(n);
+    if(hidden)branches.reveal(n,stage.clientWidth);
+    if(n.kind!=='item'){
+      branches.toggle(n);
+      refreshBranch();
+      if(matchMedia('(max-width:940px)').matches&&stage.getBoundingClientRect().top<0)
+        stage.scrollIntoView({block:'center'});
+      return;
+    }
+    if(hidden){selected=null;draw(false,false,true)}
+  }
   if(n.kind==='item'){
-    if(graph.outer.includes(n)&&!shown.outer.includes(n)){
+    if(!branches&&graph.outer.includes(n)&&!shown.outer.includes(n)){
       for(let i=0;i<shown.pages;i++){
         if(pageOf(graph,stage.clientWidth,i).outer.includes(n)){page=i;draw();break}
       }
@@ -110,14 +125,15 @@ function back(){
   },'back');
 }
 function entry(n){
-  const b=button(aside,'',()=>openNode(n),'entry');
+  const b=button(aside,'',()=>openNode(n),branches?'entry branch':'entry');
   const dot=element(b,'i','','dot');dot.style.setProperty('--color',tint(n));
   const text=element(b,'span');
   element(text,'b',n.label);
   if(n.kind==='item'){
     element(text,'small',[n.rows[0].region,...(n.rows[0].facets?.map(f=>f.label)||n.rows[0].topics)].join(' · '));
   }else element(b,'span',n.rows.length,'count');
-  icon(b,'arrow');
+  if(n.children?.length)element(b,'span','＋','action').setAttribute('aria-hidden','true');
+  else icon(b,'arrow');
 }
 function tags(groups){
   const line=element(aside,'div','','line');
@@ -130,7 +146,7 @@ function listPanel(title,rows){
 function itemPanel(n){
   const x=n.rows[0];
   head(x.region+'　/　'+x.topics.join('、'),x.name);
-  if(graph.rows.length>1)back();
+  if(branches||graph.rows.length>1)back();
   else button(aside,'← 返回'+(scope.topic||'全部群組'),()=>go({topic:scope.topic}),'back');
   const parts=[...new Set([x.dish,x.extra].filter(Boolean))];
   if(parts.length)element(aside,'p',parts.join('、'));
@@ -144,11 +160,84 @@ function itemPanel(n){
   }
   external('餐廳資料',x.link);
   if(x.warning)element(aside,'p',x.warning,'warning');
+  appendLookups(aside,x,x.refs.map(id=>src[id].summary));
+  if(branches?.semantic&&branches.current?.children.includes(n)){
+    const why=element(aside,'div','','why');
+    element(why,'b','同群項目 · 共用概念');
+    for(const e of branches.current.internal){
+      if(e.a!==n&&e.b!==n)continue;
+      const other=e.a===n?e.b:e.a;
+      const line=element(why,'div');
+      button(line,other.label,()=>openNode(other));
+      element(line,'span',e.evidence.map(t=>t.label).join('、'));
+    }
+  }
   for(const id of x.refs){
     element(aside,'h3','來源摘要 · '+id);
     element(aside,'p',src[id].summary);
   }
   for(const c of x.connections||[])element(aside,'p',c.reason);
+}
+function refreshBranch(){
+  selected=null;
+  draw(false,false,true);
+  panel();
+}
+function branchPath(){
+  const bar=$('branchPath');bar.replaceChildren();
+  if(!branches||!graph.rows.length)return;
+  if(!branches.path.length){
+    const r=branches.result;
+    element(bar,'span',r?r.groups.length+' 個群組 · '+r.singles.length+' 個獨立項目':'揀一粒有 ＋ 嘅球展開');
+    return;
+  }
+  element(bar,'span',branches.path.map(n=>n.label).join(' › '));
+  button(bar,'收合一層',()=>{branches.collapse();refreshBranch()});
+  if(branches.path.length>1)button(bar,'全部收合',()=>{branches.collapse(true);refreshBranch()});
+}
+function branchPanel(){
+  const {current,roots,result}=branches;
+  if(current){
+    head((result?'語意群組':'逐層展開')+' · '+current.rows.length+' 項',current.label);
+    if(result){
+      const why=element(aside,'div','','why');
+      element(why,'b','分群依據');
+      element(why,'p',current.terms.map(t=>t.label+' '+t.items.size+' 項').join(' · '));
+      const details=element(why,'details');
+      element(details,'summary','查看 '+current.internal.length+' 對關係');
+      for(const e of current.internal){
+        const row=element(details,'p');
+        element(row,'b',e.evidence.map(t=>t.label).join('、'));
+        element(row,'div',e.a.label+' ↔ '+e.b.label);
+      }
+    }
+    for(const n of current.children)entry(n);
+    if(result){
+      const links=result.bridges.filter(e=>e.source===current||e.target===current);
+      if(links.length)element(aside,'h3','跨群關係');
+      for(const e of links){
+        const other=e.source===current?e.target:e.source;
+        const names=new Set(e.evidence.flatMap(p=>p.evidence.map(t=>t.label)));
+        const b=button(aside,'',()=>openNode(other),'entry');
+        const text=element(b,'span');
+        element(text,'b',other.label);
+        element(text,'small',[...names].join('、')+' · '+e.weight+' 對');
+        icon(b,'arrow');
+      }
+    }
+  }else if(result){
+    head('語意分群 · '+result.groups.length+' 組','從共用概念探索');
+    element(aside,'p',result.groups.length
+      ?'按共用菜式同主題推算，較少見嘅概念權重較高。撳紫色球睇分群依據，虛線連住有共同概念嘅群組。'
+      :'目前範圍未有足夠嘅共同概念。可以查看獨立項目，或者放寬篩選。');
+    for(const n of result.groups)entry(n);
+    if(result.singles.length)element(aside,'h3','獨立項目');
+    for(const n of result.singles)entry(n);
+  }else{
+    head('逐層展開','揀個主題開始');
+    element(aside,'p','撳 ＋ 展開分支，撳 − 收合。上層球體會留喺原位，方便轉去另一個主題。');
+    for(const n of roots)entry(n);
+  }
 }
 function panel(autoSelect=true){
   const {topic,region,dish}=scope;
@@ -156,6 +245,7 @@ function panel(autoSelect=true){
     head('搜尋','未有結果');
     button(aside,'清除篩選',()=>go({topic}),'back');return;
   }
+  if(branches)return branchPanel();
   if(graph.related&&region){
     head('主題交集',region+'嘅共同點');
     element(aside,'p','揀一組主題，睇吓邊啲項目同時屬於兩邊。');
@@ -189,17 +279,26 @@ function panel(autoSelect=true){
   element(aside,'h3','項目詳情');
   for(const n of graph.places)entry(n);
 }
-function draw(animate=false,fromRoute=false){
+function draw(animate=false,fromRoute=false,incremental=false){
   // A resize or layout click during departure must use the latest URL.
   if(!fromRoute&&stage.classList.contains('departing'))return render();
-  shown=pageOf(graph,stage.clientWidth,page);
+  if(branches&&selected)branches.reveal(selected,stage.clientWidth);
+  shown=branches?branches.frame(stage.clientWidth):pageOf(graph,stage.clientWidth,page);
   page=shown.page;
-  scene.show(shown,layout,animate);
+  if(incremental)scene.expand(shown,branches.current);
+  else scene.show(shown,layout,animate);
   if(selected)scene.select(selected);
+  branchPath();
   for(const b of document.querySelectorAll('[data-layout]'))b.setAttribute('aria-pressed',b.dataset.layout===layout);
   $('pages').replaceChildren();
   if(shown.pages>1){
-    const turn=offset=>{page+=offset;selected=null;draw();panel()};
+    const turn=offset=>{
+      if(branches){
+        branches.pages[branches.path.length]=page+offset;
+        return refreshBranch();
+      }
+      page+=offset;selected=null;draw();panel();
+    };
     button($('pages'),'上一組',()=>turn(-1)).disabled=!page;
     element($('pages'),'span',(page+1)+' / '+shown.pages);
     button($('pages'),'下一組',()=>turn(1)).disabled=page+1===shown.pages;
@@ -213,13 +312,16 @@ function draw(animate=false,fromRoute=false){
     }
     const label=kind==='item'&&scope.topic==='觀賞'?'景點與活動':labels[kind];
     const visible=shown.nodes.filter(x=>x.kind===kind).length;
-    const total=graph.nodes.filter(x=>x.kind===kind).length;
+    const total=(branches?branches.levels.flat():graph.nodes).filter(x=>x.kind===kind).length;
     element(line,'span',label+' '+(visible===total?total:visible+' / '+total));
   }
 }
 function render(arrival=false){
   const {topic,region,dish}=scope;
   graph=graphFor({...scope,query:query.value});selected=null;page=0;
+  branches=view==='browse'?null:new Branches(graph,scope,view==='clusters');
+  $('relate').style.display=branches?'none':'';
+  for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',b.dataset.view===view);
   document.querySelector('h1').textContent=[region,topic,dish].filter(Boolean).join(' · ')||
     (query.value?'搜尋結果':'日本旅行圖譜');
   $('stats').textContent=graph.rows.length+' 個項目　·　'+new Set(graph.rows.flatMap(x=>x.refs)).size+' 份來源';
@@ -240,6 +342,12 @@ function render(arrival=false){
 }
 
 $('restore').onclick=()=>draw();
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{
+  if(view===b.dataset.view)return;
+  if(relating)$('relate').click();
+  view=b.dataset.view;
+  render();
+};
 for(const b of document.querySelectorAll('[data-layout]'))b.onclick=()=>{
   if(layout!==b.dataset.layout){layout=b.dataset.layout;draw(true)}
 };
@@ -248,6 +356,9 @@ window.addEventListener('hashchange',readRoute);
 readRoute();
 let size=[stage.clientWidth,stage.clientHeight].join();
 new ResizeObserver(()=>{
+  // Hidden tabs and full-page capture can temporarily report a zero viewport.
+  // Retain the current view until the stage has a usable projection again.
+  if(!stage.clientWidth||!stage.clientHeight)return;
   const next=[stage.clientWidth,stage.clientHeight].join();
   if(size!==next){size=next;draw()}
 }).observe(stage);

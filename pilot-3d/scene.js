@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {position,tint} from './orbits.js';
+import {position,tint,branchRadius} from './orbits.js';
 import {separate,captions} from './spacing.js';
 import {GraphCamera,gestures} from './camera.js';
 
@@ -197,6 +197,7 @@ export function createScene(stage,onOpen,onClear){
     b.style.setProperty('--color',tint(n));
     b.style.width=b.style.height='var(--diam)';
     b.title=n.label;
+    if(n.children?.length)b.setAttribute('aria-expanded',n.expanded);
     b.setAttribute('aria-label',n.label+(n.kind==='item'?'':'，'+n.rows.length+' 項'));
     const text=n.text=document.createElement('span');
     n.metrics=null;
@@ -226,6 +227,79 @@ export function createScene(stage,onOpen,onClear){
     buttons.append(b);
   }
 
+  function addLinks(links){
+    for(const e of links){
+      e.path=svg('path',{class:'edge'+(e.bridge?' bridge':e.similar?' similar':''),'stroke-width':1.55*Math.sqrt(e.weight)});
+      e.flow=svg('path',{class:'flow',pathLength:100});
+      curves.append(e.path,e.flow);
+    }
+  }
+  function attach(n){
+    if(renderer){
+      n.ball=new THREE.Mesh(unit,material(n,false));
+      scene.add(n.ball);
+    }
+    makeButton(n);
+    n.labelSlot=null;
+    n.leader=svg('path',{class:'leader',stroke:'#86a298',fill:'none','stroke-dasharray':'2 2'});
+    curves.append(n.leader);
+  }
+
+  // Keep the camera, meshes, user-moved positions and keyboard focus of the
+  // existing subgraph. Only newly visible neighbours need a destination.
+  function expand(g,parent){
+    input.reset();
+    if(transition)for(const f of transition.frames){f.n.world.copy(f.to);f.n.size=f.r1}
+    transition=null;held=hovered=selected=pinned=null;
+    stage.classList.remove('changing','arriving');
+    for(const e of graph.links){e.path.remove();e.flow.remove()}
+    const keep=new Set(graph.nodes.filter(n=>g.nodes.includes(n)));
+    for(const n of graph.nodes){
+      if(keep.has(n)){
+        if(n.children?.length)n.button.setAttribute('aria-expanded',n.expanded);
+      }else{
+        if(n.ball)scene.remove(n.ball);
+        n.button.remove();n.leader.remove();
+      }
+    }
+    graph=g;addLinks(g.links);
+    const anchor=keep.has(parent)?parent:null;
+    const ox=anchor?.x??w/2,oy=anchor?.y??h/2;
+    const occupied=[...keep].map(n=>({x:n.x,y:n.y,r:n.radius}));
+    const frames=[];
+    for(const n of g.nodes){
+      if(keep.has(n))continue;
+      const r=branchRadius(n,w);
+      // Search increasingly wide arcs near the parent for a free screen spot.
+      let best=-Infinity,x=w/2,y=h/2;
+      for(let i=0;i<320;i++){
+        const angle=i*2.399963,dist=56+Math.sqrt(i/320)*Math.hypot(w,h);
+        const px=ox+Math.cos(angle)*dist,py=oy+Math.sin(angle)*dist;
+        if(px<r+16||px>w-r-16||py<r+24||py>h-r-24)continue;
+        let gap=120;
+        for(const b of occupied)gap=Math.min(gap,Math.hypot(px-b.x,py-b.y)-b.r-r);
+        const score=Math.min(48,gap)-dist*.075;
+        if(score>best){best=score;x=px;y=py}
+      }
+      occupied.push({x,y,r});
+      const plane=view.project(new THREE.Vector3(0,0,Math.sin(occupied.length*2.4)*Math.min(w,h)*.14));
+      const to=new THREE.Vector3(),r1=r/plane.scale;
+      view.unproject(to,x,y,plane.depth);
+      n.world=to.clone();n.size=r1;n.offsetX=n.offsetY=0;
+      if(!calm.matches){
+        view.unproject(n.world,ox+(x-ox)*.17,oy+(y-oy)*.17,plane.depth);
+        n.size=r1*.36;
+        frames.push({n,from:n.world.clone(),to,r0:n.size,r1});
+      }
+      attach(n);
+    }
+    if(frames.length){
+      transition={frames,start:performance.now(),duration:370};
+      stage.classList.add('changing');
+    }
+    paint();highlight();
+  }
+
   function show(g,layout,animate=false){
     input.reset();
     flight=null;stage.inert=false;stage.style.opacity='';
@@ -233,7 +307,7 @@ export function createScene(stage,onOpen,onClear){
     buttons.replaceChildren();
     graph=g;held=selected=hovered=pinned=null;
     stage.classList.remove('moving','changing','departing','arriving');
-    w=stage.clientWidth;h=stage.clientHeight;
+    w=Math.max(1,stage.clientWidth);h=Math.max(1,stage.clientHeight);
     const arriving=!!animate?.shared&&!calm.matches&&g.nodes.length>0;
     const tween=arriving||(animate&&!calm.matches&&g.nodes.length&&g.nodes.every(n=>previous?.nodes.includes(n)));
     // Start in the user's current projection, even after orbiting or zooming.
@@ -268,11 +342,7 @@ export function createScene(stage,onOpen,onClear){
       });
       return {path,points};
     });
-    for(const e of g.links){
-      e.path=svg('path',{class:'edge','stroke-width':1.55*Math.sqrt(e.weight)});
-      e.flow=svg('path',{class:'flow',pathLength:100});
-      curves.append(e.path,e.flow);
-    }
+    addLinks(g.links);
     const frames=[];
     for(const [i,n] of g.nodes.entries()){
       const z=layout==='rings'?layer(n.y,n.core):extent*.32*Math.sin((i+1)*2.4)+n.z;
@@ -286,14 +356,7 @@ export function createScene(stage,onOpen,onClear){
         frames.push({n,from:n.world.clone(),to,r0:n.size,r1});
       }
       else{n.world=to;n.size=r1}
-      if(renderer){
-        n.ball=new THREE.Mesh(unit,material(n,false));
-        scene.add(n.ball);
-      }
-      makeButton(n);
-      n.labelSlot=null;
-      n.leader=svg('path',{class:'leader',stroke:'#86a298',fill:'none','stroke-dasharray':'2 2'});
-      curves.append(n.leader);
+      attach(n);
     }
     if(!g.nodes.length){
       const empty=document.createElement('div');empty.className='empty';
@@ -319,5 +382,5 @@ export function createScene(stage,onOpen,onClear){
       held=hovered=null;stage.classList.remove('moving');highlight();paint();
     }
   });
-  return {show,navigate,select(n){selected=n;highlight()}};
+  return {show,expand,navigate,select(n){selected=n;highlight()}};
 }

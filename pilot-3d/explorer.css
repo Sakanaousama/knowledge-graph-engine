@@ -23,7 +23,6 @@ input{border:none;width:clamp(162px,16vw,275px);font-size:14px;outline:none!impo
 #crumbs:not(:empty){gap:9px;margin-top:21px;flex-wrap:wrap;color:var(--quiet);font-size:14px}
 #crumbs button{text-decoration:underline;text-underline-offset:3px}
 .head{justify-content:space-between;gap:16px;margin:28px 0 21px;flex-wrap:wrap}
-#crumbs:not(:empty)+.head{margin-top:10px}
 .intro{gap:18px;align-items:baseline;flex-wrap:wrap}
 h1,h2,h3,p,figure{margin:0}
 h1{font-size:clamp(32px,3vw,46px);line-height:1.25;letter-spacing:.02em}
@@ -115,6 +114,47 @@ pre{white-space:pre-wrap;word-break:break-word}
 .node.offstage .caption{visibility:hidden}
 .fallback .node.dim:before{opacity:.3}
 .tools{min-height:48px}
+.viewbar,#views,#branchPath{display:flex;align-items:center;flex-wrap:wrap}
+.viewbar{justify-content:space-between;gap:6px 18px;margin-top:17px}
+#views{gap:6px;border-radius:12px;background:#e9eee7;padding:4px}
+#views button{font-weight:650;color:#47645e;padding:7px 17px;font-size:14px;border-radius:9px}
+#views [aria-pressed=true]{background:#fff;color:var(--teal);box-shadow:0 1px 4px #223c3024}
+#views button:hover{color:#0e4b43}
+#views [data-view=clusters][aria-pressed=true]{color:#664492}
+#branchPath{font-size:14px;gap:7px;color:var(--quiet)}
+#branchPath button{border:1px solid var(--border);border-radius:16px;padding:4px 10px;background:#fff}
+.viewbar+.head{margin:14px 0 16px}
+#space .node[aria-expanded]::after{content:'+';position:absolute;right:0;bottom:0;width:17px;height:17px;font:700 16px/16px system-ui;color:var(--color);background:#fff;border:1px solid currentColor;border-radius:50%;pointer-events:none}
+#space .node[aria-expanded=true]::after{content:'−';color:white;background:var(--color)}
+#space .node[aria-expanded=true]::before{outline:2px solid var(--color);outline-offset:3px}
+#curves .edge.bridge{stroke-dasharray:4 5}
+#curves .edge.bridge:not(.dim,.hot){opacity:.38}
+#curves .edge.similar{stroke:#9463be;stroke-dasharray:3 4}
+#curves .edge.similar:not(.dim,.hot){opacity:.32}
+.entry.branch .count{margin-left:auto;flex:none}
+.entry.branch span:first-of-type{min-width:0}
+.entry.branch .action{font-size:18px;font-weight:bold;line-height:1;color:#247161}
+.entry.branch small{display:block;margin-top:3px;font-weight:500}
+.why{margin:12px 0;padding:12px 15px;background:#f3eef8;border-radius:12px;font-size:14px;color:#513d71}
+.why p{font-size:14px;margin:6px 0;color:inherit}
+.why button{text-align:left;text-decoration:underline;text-underline-offset:3px;margin:4px 9px 3px 0}
+.why details{margin-top:7px}
+.why summary{font-weight:600}
+.lookups{margin:16px 0;padding:13px 0 16px;border-block:1px solid #e3e6dc}
+.lookups>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;margin-bottom:9px}
+.lookups strong{color:#91501d;font-size:14px}
+.lookups button{color:var(--teal);font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:26px}
+.lookups nav{gap:6px;flex-wrap:wrap}
+.lookups a{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;border-radius:12px;padding:9px 4px;min-height:42px;font-size:13px;font-weight:600;border:1px solid var(--border);background:white}
+.lookups a:hover,.lookups a:focus-visible{background:#eef7f2;border-color:#91b4ab}
+@media(max-width:360px){.lookups a{flex-direction:column;font-size:12px}}
+@media(max-width:650px){
+ .viewbar{margin-top:10px}#views{width:100%;gap:0}
+ #views button{padding:6px 2px;flex:1;font-size:13px}
+ #branchPath{font-size:12px}.viewbar+.head{margin:11px 0}
+ #branchPath button{padding:4px 8px}
+ #space .node[aria-expanded]::after{width:14px;height:14px;font:700 13px/13px system-ui}
+}
 #buttons .node.dim:not(:focus-visible) .caption{opacity:.55}
 .node.dim .inside{color:#3e585b;text-shadow:0 0 3px white}
 .node.dim .inside em{color:inherit}
@@ -144,8 +184,9 @@ pre{white-space:pre-wrap;word-break:break-word}
  .bar,main{width:calc(100% - 24px)}.bar{padding-top:8px}
  .brand{font-size:18px;gap:6px}.brand svg:not(#curves){width:31px;height:31px}
  .search{padding:6px 10px;min-width:0}.search input{width:100%;min-width:0;font-size:16px}
- .search:not(:focus-within){width:40px}.search:not(:focus-within) input{width:0;padding:0}
- .search:focus-within{width:100%;margin-top:5px}
+ .search:not(:focus-within):has(input:placeholder-shown){width:40px}
+ .search:not(:focus-within) input:placeholder-shown{width:0;padding:0}
+ .search:focus-within,.search:has(input:not(:placeholder-shown)){width:100%;margin-top:5px}
  #nav{justify-content:space-between;gap:10px}#nav a{line-height:38px}
  h1{font-size:28px}#stats{font-size:13px}.intro{width:100%;gap:5px 12px}
  .controls{font-size:13px;justify-content:space-between;width:100%;gap:4px}

@@ -7,7 +7,7 @@
     "build": "node build.mjs && node build-explorer.mjs",
     "explorer": "node build-explorer.mjs",
     "pages": "node build-explorer.mjs --pages",
-    "check": "node check.cjs && node check-explorer.cjs && node check-camera.cjs && node check-navigation.cjs"
+    "check": "node check.cjs && node check-explorer.cjs && node check-camera.cjs && node check-navigation.cjs && node check-branches.cjs"
   },
   "dependencies": {
     "d3-force-3d": "3.0.9",

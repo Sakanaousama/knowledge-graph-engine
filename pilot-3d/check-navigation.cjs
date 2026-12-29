@@ -117,7 +117,8 @@ async function check(browser,width){
   await page.close();
 }
 
-(async()=>{
+module.exports={collisions};
+if(require.main===module)(async()=>{
   const browser=await chromium.launch({channel:'chrome',headless:true});
   try{for(const width of [1366,768,390,320])await check(browser,width)}
   finally{await browser.close()}

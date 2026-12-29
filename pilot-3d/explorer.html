@@ -16,6 +16,25 @@
   <symbol id="move" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3m-6 14 3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></symbol>
   <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="logo-Google" viewBox="0 0 24 24">
+    <g stroke-width="4.4" stroke-linecap="butt" stroke-linejoin="miter">
+      <path stroke="#ea4335" d="M4.05 7.8A9 9 0 0 1 18 5.3"/>
+      <path stroke="#fbbc04" d="M4.1 16.3a9 9 0 0 1 0-8.6"/>
+      <path stroke="#34a853" d="M4 16.1a9 9 0 0 0 14.1 2.6"/>
+      <path stroke="#4285f4" d="M17.8 19a8.2 8.2 0 0 0 3-6.6H12"/>
+    </g>
+  </symbol>
+  <symbol id="logo-ChatGPT" viewBox="0 0 24 24">
+    <g stroke="#203331" stroke-width="1.7">
+      <path id="knot" d="M9 13.73V6.8l5.12-2.95a5.6 5.6 0 0 1 8 7.15"/>
+      <use href="#knot" transform="rotate(60 12 12)"/><use href="#knot" transform="rotate(120 12 12)"/>
+      <use href="#knot" transform="rotate(180 12 12)"/><use href="#knot" transform="rotate(240 12 12)"/>
+      <use href="#knot" transform="rotate(300 12 12)"/>
+    </g>
+  </symbol>
+  <symbol id="logo-Claude" viewBox="0 0 24 24">
+    <path stroke="#d06b42" stroke-width="2.25" d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5M2.8 8.2l18.4 7.6M8.2 2.8l7.6 18.4M15.8 2.8 8.2 21.2M2.8 15.8l18.4-7.6"/>
+  </symbol>
 </svg>
 <header><div class="bar">
   <a class="brand" href="#home" aria-label="Signal Buddio 全部群組">
@@ -28,6 +47,14 @@
 </div></header>
 <main>
   <nav id="crumbs" aria-label="目前範圍"></nav>
+  <div class="viewbar">
+    <nav id="views" aria-label="探索方式">
+      <button data-view="browse" aria-pressed="true">群組瀏覽</button>
+      <button data-view="expand" aria-pressed="false">逐層展開</button>
+      <button data-view="clusters" aria-pressed="false">語意分群</button>
+    </nav>
+    <div id="branchPath" aria-live="polite"></div>
+  </div>
   <div class="head">
     <div class="intro"><h1></h1><p id="stats" aria-live="polite"></p></div>
     <div class="controls">
@@ -67,6 +94,8 @@
   <footer>
     <span>日本旅行知識圖譜　·　同一項目可屬於多個群組，總數按項目計算。</span>
     <details><summary>圖譜點樣運作？</summary>
+      <p>「逐層展開」會保留上層節點。撳加號球體展開，撳減號球體收合。每層可以打開一個分支，虛線係共用項目或額外分類。</p>
+      <p>「語意分群」會按目前範圍重新計算。共用菜式同主題會連起兩個項目，較少見嘅關係權重較高。同一地區或同一來源唔會自行建立連線。紫色球代表推算群組，虛線表示跨群嘅關係。每項只計入一個主要群組，原本嘅分類全部保留。</p>
       <p>圓環用嚟分層，星系用連線拉近有關係嘅球體。球體位置唔代表地理距離。連線越粗，兩邊共用嘅項目越多。</p>
       <p>拖背景會改變觀察角度。拖一粒球就只會移動嗰粒球，連線同文字亦會跟住移動。撳縮放百分比可以還原視角，撳「重設位置」會連球體一齊還原。</p>
       <p>開啟「關係模式」再揀球，可以睇到直接相連嘅群組。撳空白位置取消。用 Tab 揀畫布，方向鍵旋轉，+ 同 − 縮放，Home 還原視角。揀球後，方向鍵移動球體，Enter 開啟。</p>
